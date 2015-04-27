@@ -1,3 +1,6 @@
+**Development wiki**
+- [[Home]]
+
 **User manual**
 - [[01_introduction]]
 - [[02_getting_started]]
