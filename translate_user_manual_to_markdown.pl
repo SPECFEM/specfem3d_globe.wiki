@@ -7,21 +7,26 @@
 #################################################################################
 ## USER PARAMETERS
 
+## pandoc tool
+$pandoc = 'pandoc';
+
 ## translation of LaTex files
 ## format markdown
 $format = markdown_github ;
 $ending = '.md' ;
+
 ## format html
 #$format = html ;
 #$ending = '.html' ;
+
+## additional options
+## table of content (toc)
+$addons = '--toc' ;
 
 ## input directory (LaTeX user manual)
 $indir = '../doc/USER_MANUAL';
 ## output directory for wiki pages
 $outdir = './USER_MANUAL';
-
-## pandoc tool
-$pandoc = 'pandoc';
 
 ## bibliography file
 $bibfile = 'bibliography.bib';
@@ -122,8 +127,27 @@ foreach $name (@objects) {
      #print STDOUT "  no citations\n";
   }
 
+  # pandoc doesn't like longtable in LaTeX input
+  # replaces it with tabular
+  $cit = `fgrep 'begin{longtable}' $tmp`;
+  chomp($cit);
+  if (length($cit) > 0){
+    print STDOUT "  replacing longtable with tabular environment\n";
+    open(FILE,"<$tmp") or die "Couldn't open temporary file: $tmp";
+    @text = <FILE>;
+    close(FILE);
+    # longtable -> tabular
+    for(@text){ s/{longtable}/{tabular}/g };
+    for(@text){ s/\\tabularnewline/\\\\/g };
+    # replaces file content
+    open(FILE,">$tmp") or die "Couldn't open temporary file: $tmp";
+    print FILE @text;
+    close(FILE);
+    #system("cp -v $tmp $tmp-longtable");
+  }
+
   # convert latex to markup
-  system("$pandoc -s $tmp -f latex -t $format -o $mkname -S --biblio $bib --filter pandoc-citeproc --toc");
+  system("$pandoc -s $tmp -f latex -t $format -o $mkname -S --biblio $bib --filter pandoc-citeproc $addons");
 
   # adds table of contents title
   if ( $format =~ /markdown/ ){

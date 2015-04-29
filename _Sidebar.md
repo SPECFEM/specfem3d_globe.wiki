@@ -26,6 +26,7 @@
 - [[authors]]
 - [[bug_reports]]
 - [[copyright_and_version]]
+- [[features]]
 - [[manual_SPECFEM3D_GLOBE]]
 - [[notes_and_acknowledgement]]
 - [[sponsors]]

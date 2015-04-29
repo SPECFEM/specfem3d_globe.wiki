@@ -12,6 +12,6 @@ The SPECFEM3D\_GLOBE package was first developed by Dimitri Komatitsch and Jean-
 
 Since then it has been developed and maintained by a development team: in alphabetical order, Michael Afanasiev, Ebru Bozdağ, Joseph Charles, Min Chen, Clément Durochat, Dominik Göddeke, Vala Hjörleifsdóttir, Sue Kientz, Dimitri Komatitsch, Jesús Labarta, Nicolas Le Goff, Pieyre Le Loher, Qinya Liu, Yang Luo, Alessia Maggi, Roland Martin, Dennis McRitchie, Matthias Meschede, Peter Messmer, David Michéa, Vadim Monteiller, Tarje Nissen-Meyer, Daniel Peter, Kevin Pouget, Max Rietmann, Elliott Sales de Andrade, Brian Savage, Bernhard Schuberth, Anne Sieminski, Leif Strand, Carl Tape, Jeroen Tromp, Brice Videau, Jean-Pierre Vilotte, Zhinan Xie, Hejun Zhu.
 
-The cover graphic of the manual was created by Santiago Lombeyda from Caltech’s Center for Advanced Computing Research (CACR), USA, with free satellite clipart pictures from `www.4vector.com` and `www.clker.com` added to it.
+The cover graphic of the manual was created by Santiago Lombeyda from Caltech’s Center for Advanced Computing Research (CACR), USA, with free satellite clipart pictures from <http://www.4vector.com> and <http://www.clker.com> added to it.
 
 The code is released open-source under the GNU version 2+ license, see the license at the end of this manual.

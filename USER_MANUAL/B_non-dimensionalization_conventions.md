@@ -10,6 +10,10 @@ Non-Dimensionalization Conventions
 
 All physical parameters used are non-dimensionalized internally in the code in order to work in a reference Earth of radius 1. In Table <span>[table:conventions] in the right column are the values by which we divide the parameters of the left column internally to perform the calculations. The values output and saved by the code (seismograms, sensitivity kernels...) are then scaled back to the right physical dimensions before being saved. </span>
 
-<span>|c|c|</span> quantity (units) & divided internally by distance (m) & `R_EARTH` time (s) & \(1/\sqrt{\texttt{PI}\times\texttt{GRAV}\times\texttt{RHOAV}}\) density (kg/m\(^{3}\)) & `RHOAV`
+|    quantity (units)    |                      divided internally by                      |
+|:----------------------:|:---------------------------------------------------------------:|
+|      distance (m)      |                            `R_EARTH`                            |
+|        time (s)        | \(1/\sqrt{\texttt{PI}\times\texttt{GRAV}\times\texttt{RHOAV}}\) |
+| density (kg/m\(^{3}\)) |                             `RHOAV`                             |
 
 <span>[table:conventions] </span>
