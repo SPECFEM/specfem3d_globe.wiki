@@ -1,13 +1,19 @@
+#
+# readthedocs - user manual documentation for SPECFEM3D_GLOBE
+#
+# see: http://specfem3d-globe.readthedocs.org/
+#
+
 site_name: SPECFEM3D_GLOBE
 site_url: https://geodynamics.org/cig/software/specfem3d_globe/
 site_description: Documentation for SPECFEM3D_GLOBE 
 
 repo_url: https://github.com/geodynamics/specfem3d_globe
 
-#theme: readthedocs 
-#theme: yeti
-#theme: cosmo
-theme: bootstrap
+# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
+# but bootstrap would be nicer...
+theme: readthedocs 
+#theme: bootstrap
 
 docs_dir: ./USER_MANUAL
 site_dir: ./site
