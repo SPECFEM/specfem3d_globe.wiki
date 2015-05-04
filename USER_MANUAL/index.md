@@ -6,6 +6,7 @@ User Manual
 >
 > For the current PDF version see: [manual_SPECFEM3D_GLOBE.pdf](https://github.com/geodynamics/specfem3d_globe/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_GLOBE.pdf)
 >
+
 ![SPECFEM3D_GLOBE](figures/specfem3d_globe.png 'SPECFEM3D_GLOBE screenshot')
 
 **Table of Contents**

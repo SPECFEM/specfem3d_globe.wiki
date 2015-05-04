@@ -100,6 +100,10 @@ $sidebar .= "**User manual**\n";
 # contents
 $contents = '';
 
+# pages
+$pages = '';
+
+# loops over .tex files
 foreach $name (@objects) {
   chomp $name;
   
@@ -247,8 +251,6 @@ foreach $name (@objects) {
 
     #adds to content
     if (length($title) > 0){ 
-      # pages format for mkdocs.yml
-      #$contents .= "- [[$newfilename, \'$title\']\n";
       # wiki link
       $name = $filename;
       # replaces underscore(_) with space(" ")
@@ -257,6 +259,8 @@ foreach $name (@objects) {
       $uppername = $name;
       $uppername =~ s/(\w+)/\u$1/g;
       $contents .= "- [$uppername]($newfilename)\n";
+      # pages format for mkdocs.yml
+      $pages .= "- [$newfilename, \'$uppername\']\n";
       #print STDOUT "  contents name $name renamed to $uppername\n";
     }
   }
@@ -273,12 +277,14 @@ if ( $format =~ /markdown/ ){
   open(FILE,">$name") or die "Couldn't open file: $name";
   print FILE $sidebar;
   close(FILE);
+
   # header in USER_MANUAL/
   #print STDOUT "creating Header ..\n";
   #$name = $outdir . '/' . "_Header.md";
   #open(FILE,">$name") or die "Couldn't open file: $name";
   #print FILE $info;
   #close(FILE);
+
   # index in USER_MANUAL/
   print STDOUT "creating index ..\n";
   $name = $outdir . '/' . "index.md";
@@ -293,7 +299,7 @@ if ( $format =~ /markdown/ ){
   $pdfinfo .= ">\n";
   $pdfinfo .= "> For the current PDF version see: ";
   $pdfinfo .= "[manual_SPECFEM3D_GLOBE.pdf](https://github.com/geodynamics/specfem3d_globe/raw/devel/doc/USER_MANUAL/manual_SPECFEM3D_GLOBE.pdf)\n";
-  $pdfinfo .= ">\n";
+  $pdfinfo .= ">\n\n";
   print FILE $pdfinfo;
   # figure
   print FILE "![SPECFEM3D_GLOBE](figures/specfem3d_globe.png 'SPECFEM3D_GLOBE screenshot')\n";
@@ -301,6 +307,12 @@ if ( $format =~ /markdown/ ){
   print FILE "\n**Table of Contents**\n\n";
   print FILE $contents;
   close(FILE);
+
+  # pages for mkdocs
+  print STDOUT "\nmkdocs configuration:\n";
+  print STDOUT "pages:\n";
+  print STDOUT "- [index.md, 'Home']\n";
+  print STDOUT $pages . "\n";
 }
 
 print STDOUT "\nCurrent directory is $current\n";

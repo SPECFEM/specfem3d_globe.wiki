@@ -10,4 +10,34 @@ docs_dir: ./USER_MANUAL/
 
 copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d_globe">SPECFEM3D_GLOBE</a>
 
+pages:
+- [index.md, 'Home']
+- [01_introduction.md, '01 Introduction']
+- [02_getting_started.md, '02 Getting Started']
+- [03_running_the_mesher.md, '03 Running The Mesher']
+- [04_running_the_solver.md, '04 Running The Solver']
+- [05_regional_simulations.md, '05 Regional Simulations']
+- [06_adjoint_simulations.md, '06 Adjoint Simulations']
+- [07_doing_tomography.md, '07 Doing Tomography']
+- [08_noise_simulations.md, '08 Noise Simulations']
+- [09_gravity_calculations.md, '09 Gravity Calculations']
+- [10_graphics.md, '10 Graphics']
+- [11_running_scheduler.md, '11 Running Scheduler']
+- [12_changing_the_model.md, '12 Changing The Model']
+- [13_post_processing.md, '13 Post Processing']
+- [14_informations_for_developers.md, '14 Informations For Developers']
+- [A_reference_frame.md, 'A Reference Frame']
+- [B_non-dimensionalization_conventions.md, 'B Non-Dimensionalization Conventions']
+- [C_benchmarks.md, 'C Benchmarks']
+- [D_SAC_headers.md, 'D SAC Headers']
+- [E_channel_codes.md, 'E Channel Codes']
+- [F_troubleshooting.md, 'F Troubleshooting']
+- [G_license.md, 'G License']
+- [authors.md, 'Authors']
+- [bug_reports.md, 'Bug Reports']
+- [copyright_and_version.md, 'Copyright And Version']
+- [features.md, 'Features']
+- [notes_and_acknowledgement.md, 'Notes And Acknowledgement']
+- [sponsors.md, 'Sponsors']
+
 
