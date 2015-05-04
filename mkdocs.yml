@@ -7,9 +7,6 @@ repo_url: https://github.com/geodynamics/specfem3d_globe
 theme: readthedocs 
 
 docs_dir: ./USER_MANUAL/
-site_dir: site/
-
-strict: true
 
 copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d_globe">SPECFEM3D_GLOBE</a>
 
