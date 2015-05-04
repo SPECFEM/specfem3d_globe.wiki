@@ -243,7 +243,7 @@ foreach $name (@objects) {
     }
   }
 
-  # gets chapter titles
+  # gets contents chapter titles
   if ( $format =~ /markdown/ ){
     # checks if chapter line exists
     $title = `fgrep '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
@@ -259,9 +259,21 @@ foreach $name (@objects) {
       $uppername = $name;
       $uppername =~ s/(\w+)/\u$1/g;
       $contents .= "- [$uppername]($newfilename)\n";
-      # pages format for mkdocs.yml
-      $pages .= "- [$newfilename, \'$uppername\']\n";
       #print STDOUT "  contents name $name renamed to $uppername\n";
+
+      # pages format for mkdocs.yml
+      # category
+      $category = '';
+      if ( $filename =~ /^[A-Z]_/){ 
+        $category = 'Appendix'; 
+      }elsif ( $filename =~ /^[0-9]{2}_/){ 
+        $category = 'User manual'; 
+      }else{
+        $category = 'About';
+      }
+      #$pages .= "- [$mkname, \'$category\', \'$uppername\']\n";
+      $pages .= "- [$newfilename, \'$category\', \'$uppername\']\n";
+      #print STDOUT "  file $mkname has category $category\n";
     }
   }
 
