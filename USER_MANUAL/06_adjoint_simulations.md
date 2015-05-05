@@ -7,7 +7,7 @@
 Adjoint Simulations
 ===================
 
-Adjoint simulations are generally performed for two distinct applications. First, they can be used for earthquake source inversions, especially earthquakes with large ruptures such as the Sumatra-Andaman event (Lay et al. 2005; C. J. Ammon et al. 2005; Park et al. 2005). Second, they can be used to generate finite-frequency sensitivity kernels that are a critical part of tomographic inversions based upon 3D reference models (J. Tromp, Tape, and Liu 2005; Liu and Tromp 2006; J. Tromp, Komatitsch, and Liu 2008; Q. Liu and Tromp 2008). In either case, source parameter or velocity structure updates are sought to minimize a specific misfit function (e.g., waveform or traveltime differences), and the adjoint simulation provides a means of computing the gradient of the misfit function and further reducing it in successive iterations. Applications and procedures pertaining to source studies and finite-frequency kernels are discussed in Sections [sec:Adjoint-simulation-sources] and [sec:Adjoint-simulation-finite], respectively. The two related parameters in the `Par_file` are `SIMULATION_TYPE` (1, 2 or 3) and `SAVE_FORWARD` (boolean).
+Adjoint simulations are generally performed for two distinct applications. First, they can be used for earthquake source inversions, especially earthquakes with large ruptures such as the Sumatra-Andaman event (Lay et al. 2005; C. J. Ammon et al. 2005; Park et al. 2005). Second, they can be used to generate finite-frequency sensitivity kernels that are a critical part of tomographic inversions based upon 3D reference models (J. Tromp, Tape, and Liu 2005; Liu and Tromp 2006; J. Tromp, Komatitsch, and Liu 2008; Q. Liu and Tromp 2008). In either case, source parameter or velocity structure updates are sought to minimize a specific misfit function (e.g., waveform or traveltime differences), and the adjoint simulation provides a means of computing the gradient of the misfit function and further reducing it in successive iterations. Applications and procedures pertaining to source studies and finite-frequency kernels are discussed in Sections [sec:Adjoint-simulation-sources] and [sec:Adjoint-simulation-finite], respectively. The two related parameters in the `Par_file` are `SIMULATION_TYPE` (1, 2 or 3) and `SAVE_FORWARD` (boolean).
 
 Adjoint Simulations for Sources Only (not for the Model)
 --------------------------------------------------------
@@ -18,13 +18,13 @@ In the case where a specific misfit function is minimized to invert for the eart
 
     1.  First, run a regular forward simlation (`SIMULATION_TYPE = 1` and `SAVE_FORWARD = .false.`). You can automatically set these two variables using the `UTILS/change_simulation_type.pl` script:
 
-        UTILS/change\_simulation\_type.pl -f 
+            UTILS/change_simulation_type.pl -f
 
         and then collect the recorded seismograms at all the stations given in `DATA/STATIONS`.
 
     2.  Then select the stations for which you want to compute the time-reversed adjoint sources and run the adjoint simulation, and compile them into the `DATA/STATIONS_ADJOINT` file, which has the same format as the regular `DATA/STATIONS` file.
 
-        -   Depending on what type of misfit function is used for the source inversion, adjoint sources need to be computed from the original recorded seismograms for the selected stations and saved in the `SEM/` directory with the format `NT.STA.?X?.adj`, where `STA`, `NT` are the station name and network code given in the `DATA/STATIONS_ADJOINT` file, and `?X?` represents the channel name of a particular adjoint seismogram where the first letter corresponds to the band code governed by the resolution of simulations, for example, generally `MX?` for the current resolution of global simulations (see Appendix [cha:channel-codes] for details). The last letter of channel names is the component name `E/N/Z`.
+        -   Depending on what type of misfit function is used for the source inversion, adjoint sources need to be computed from the original recorded seismograms for the selected stations and saved in the `SEM/` directory with the format `NT.STA.?X?.adj`, where `STA`, `NT` are the station name and network code given in the `DATA/STATIONS_ADJOINT` file, and `?X?` represents the channel name of a particular adjoint seismogram where the first letter corresponds to the band code governed by the resolution of simulations, for example, generally `MX?` for the current resolution of global simulations (see Appendix [cha:channel-codes] for details). The last letter of channel names is the component name `E/N/Z`.
 
         -   The adjoint seismograms are in the same format as the original seismogram (`NT.STA.?X?.sem?`), with the same start time, time interval and record length.
 
@@ -36,7 +36,6 @@ In the case where a specific misfit function is minimized to invert for the eart
     In the `DATA/Par_file`, set the two related parameters to be `SIMULATION_TYPE = 2` and `SAVE_FORWARD = .false.`. More conveniently, use the scripts `UTILS/change_simulation_type.pl` to modify the `Par_file` automatically (`change_simulation_type.pl -a`). Then run the solver to launch the adjoint simulation.
 
 3.  **Collect the seismograms at the original source location**
-
     After the adjoint simulation has completed successfully, get the seismograms from directory `OUTPUT_FILES`.
 
     -   These adjoint seismograms are recorded at the locations of the original earthquake sources given by the `DATA/CMTSOLUTION` file, and have names of the form `NT.S?????.S??.sem` for the six-component strain tensor (`SNN,SEE,SZZ,SNE,SNZ,SEZ`) at these locations, and `NT.S?????.?X?.sem` for the three-component displacements (i.e., `MXN,MXE,MXZ`) recorded at these locations.
@@ -64,17 +63,17 @@ Finite-frequency sensitivity kernels are computed in two successive simulations 
 
 2.  **Prepare the adjoint sources**
 
-    The adjoint sources need to be prepared the same way as described in Section [sec:Adjoint-simulation-sources], item [enu:Prepare-the-adjoint].
+    The adjoint sources need to be prepared the same way as described in Section [sec:Adjoint-simulation-sources], item [enu:Prepare-the-adjoint].
 
     -   In the case of traveltime finite-frequency kernel for one source-receiver pair, i.e., point source from the `CMTSOLUTION`, and one station in the `STATIONS_ADJOINT` list, we supply a sample program in `UTILS/adjoint_sources/traveltime` to cut a certain portion of the original displacement seismograms and convert them into the proper adjoint source to compute the finite-frequency kernel.
 
-        xcreate\_adjsrc\_traveltime t1 t2 ifile<span>[</span>0-5] E/N/Z-ascii-files <span>[</span>baz]
+        xcreate\_adjsrc\_traveltime t1 t2 ifile<span>[</span>0-5] E/N/Z-ascii-files <span>[</span>baz]
 
         where `t1` and `t2` are the start and end time of the portion you are interested in, `ifile` denotes the component of the seismograms to be used (0 for all three components, 1 for east, 2 for north, and 3 for vertical, 4 for transverse, and 5 for radial component), `E/N/Z-ascii-files` indicate the three-component displacement seismograms in the right order, and `baz` is the back-azimuth of the station from the event location. Note that `baz` is only supplied when `ifile` = 4 or 5.
 
     -   Similarly, a sample program to compute adjoint sources for amplitude finite-frequency kernels may be found in `UTILS/adjoint_sources/amplitude` and used in the same way as described for traveltime measurements
 
-        xcreate\_adjsrc\_amplitude t1 t2 ifile<span>[</span>0-5] E/N/Z-ascii-files <span>[</span>baz].
+        xcreate\_adjsrc\_amplitude t1 t2 ifile<span>[</span>0-5] E/N/Z-ascii-files <span>[</span>baz].
 
     For adjoint runs (SIMULATION\_TYPE = 3), the adjoint sources need to be put in the “SEM” sub-directory in the root directory of the code.
 
@@ -110,33 +109,28 @@ Finite-frequency sensitivity kernels are computed in two successive simulations 
 
 5.  **Run the anisotropic kernel simulation**
 
-    Instead of the kernels for the isotropic wave speeds, you can also compute the kernels for the 21 independent components \(C_{IJ},\, I,J=1,...,6\) (using Voigt’s notation) of the elastic tensor in the (spherical) geographical coordinate system. This is done by setting `ANISOTROPIC_KL` `=` `.true.` in `constants.h` before step 3. The definition of the parameters \(C_{IJ}\) in terms of the corresponding components \(c_{ijkl},ijkl,i,j,k,l=1,2,3\) of the elastic tensor in spherical coordinates follows Chen and Tromp (2007). The computation of the anisotropic kernels is only implemented in the crust and mantle regions. The 21 anisotropic kernels are saved in the `LOCAL_PATH` in one file with the name of `proc??????_reg1_cijkl_kernel.bin` (with `proc??????` the processor number). The output kernels correspond to perturbation \(\delta C_{IJ}\) of the elastic parameters and their unit is in \(s/GPa/km^{3}\). For consistency, the output density kernels with this option turned on are for a perturbation \(\delta\rho\) (and not \(\frac{\delta\rho}{\rho}\)) and their unit is in s / (kg/m\(^{3}\)) / km\(^{3}\). These ‘primary’ anisotropic kernels can then be combined to obtain the kernels related to other descriptions of anisotropy. This can be done, for example, when combining the kernel files from slices into one mesh file (see Section [sec:Finite-Frequency-Kernels]).
+    Instead of the kernels for the isotropic wave speeds, you can also compute the kernels for the 21 independent components \(C_{IJ},\, I,J=1,...,6\) (using Voigt’s notation) of the elastic tensor in the (spherical) geographical coordinate system. This is done by setting `ANISOTROPIC_KL` `=` `.true.` in `constants.h` before step 3. The definition of the parameters \(C_{IJ}\) in terms of the corresponding components \(c_{ijkl},ijkl,i,j,k,l=1,2,3\) of the elastic tensor in spherical coordinates follows Chen and Tromp (2007). The computation of the anisotropic kernels is only implemented in the crust and mantle regions. The 21 anisotropic kernels are saved in the `LOCAL_PATH` in one file with the name of `proc??????_reg1_cijkl_kernel.bin` (with `proc??????` the processor number). The output kernels correspond to perturbation \(\delta C_{IJ}\) of the elastic parameters and their unit is in \(s/GPa/km^{3}\). For consistency, the output density kernels with this option turned on are for a perturbation \(\delta\rho\) (and not \(\frac{\delta\rho}{\rho}\)) and their unit is in s / (kg/m\(^{3}\)) / km\(^{3}\). These ‘primary’ anisotropic kernels can then be combined to obtain the kernels related to other descriptions of anisotropy. This can be done, for example, when combining the kernel files from slices into one mesh file (see Section [sec:Finite-Frequency-Kernels]).
 
-In general, the first three steps need to be run sequentially to ensure proper access to the necessary files at different stages. If the simulations are run through some cluster scheduling system (e.g., LSF), and the forward simulation and the subsequent kernel simulations cannot be assigned to the same set of computer nodes, the kernel simulation will not be able to access the database files saved by the forward simulation. Solutions for this problem are provided in Chapter [cha:Running-Scheduler]. Visualization of the finite-frequency kernels is discussed in Section [sec:Finite-Frequency-Kernels].
+In general, the first three steps need to be run sequentially to ensure proper access to the necessary files at different stages. If the simulations are run through some cluster scheduling system (e.g., LSF), and the forward simulation and the subsequent kernel simulations cannot be assigned to the same set of computer nodes, the kernel simulation will not be able to access the database files saved by the forward simulation. Solutions for this problem are provided in Chapter [cha:Running-Scheduler]. Visualization of the finite-frequency kernels is discussed in Section [sec:Finite-Frequency-Kernels].
 
 References
 ----------
 
 Ammon, C. J., C. Ji, H. K. Thio, D. Robinson, S. D. Ni, V. Hjorleifsdottir, H. Kanamori, et al. 2005. “Rupture Process of the 2004 Sumatra-Andaman Earthquake.” *Science* 3 (5725): 1133–39.
 
-Chen, Min, and Jeroen Tromp. 2007. “Theoretical and Numerical Investigations of Global and Regional Seismic Wave Propagation in Weakly Anisotropic Earth Models.” *Geophys. J. Int.* 168 (3): 1130–52. doi:[10.1111/j.1365-246X.2006.03218.x][].
+Chen, Min, and Jeroen Tromp. 2007. “Theoretical and Numerical Investigations of Global and Regional Seismic Wave Propagation in Weakly Anisotropic Earth Models.” *Geophys. J. Int.* 168 (3): 1130–52. doi:[10.1111/j.1365-246X.2006.03218.x](http://dx.doi.org/10.1111/j.1365-246X.2006.03218.x).
 
 Lay, T., H. Kanamori, C.J. Ammon, M. Nettles, S. N. Ward, R. C. Aster, S. L. Beck, et al. 2005. “The Great Sumatra-Andaman Earthquake of 26 December 2004.” *Science* 3 (5725): 1127–33.
 
-Liu, Q., and J. Tromp. 2008. “Finite-Frequency Sensitivity Kernels for Global Seismic Wave Propagation Based Upon Adjoint Methods.” *Geophys. J. Int.* 174 (1): 265–86. doi:[10.1111/j.1365-246X.2008.03798.x][].
+Liu, Q., and J. Tromp. 2008. “Finite-Frequency Sensitivity Kernels for Global Seismic Wave Propagation Based Upon Adjoint Methods.” *Geophys. J. Int.* 174 (1): 265–86. doi:[10.1111/j.1365-246X.2008.03798.x](http://dx.doi.org/10.1111/j.1365-246X.2008.03798.x).
 
-Liu, Qinya, and Jeroen Tromp. 2006. “Finite-Frequency Kernels Based on Adjoint Methods.” *Bull. Seismol. Soc. Am.* 96 (6): 2383–97. doi:[10.1785/0120060041][].
+Liu, Qinya, and Jeroen Tromp. 2006. “Finite-Frequency Kernels Based on Adjoint Methods.” *Bull. Seismol. Soc. Am.* 96 (6): 2383–97. doi:[10.1785/0120060041](http://dx.doi.org/10.1785/0120060041).
 
 Park, J., T. R. A. Song, J. Tromp, E. Okal, S. Stein, G. Roult, E. Clevede, et al. 2005. “Earth’s Free Oscillations Excited by the 26 December 2004 Sumatra-Andaman Earthquake.” *Science* 3 (5725): 1139–44.
 
 Tromp, Jeroen, Dimitri Komatitsch, and Qinya Liu. 2008. “Spectral-Element and Adjoint Methods in Seismology.” *Communications in Computational Physics* 3 (1): 1–32.
 
-Tromp, Jeroen, Carl Tape, and Qinya Liu. 2005. “Seismic Tomography, Adjoint Methods, Time Reversal and Banana-Doughnut Kernels.” *Geophys. J. Int.* 160 (1): 195–216. doi:[10.1111/j.1365-246X.2004.02453.x][].
-
-  [10.1111/j.1365-246X.2006.03218.x]: http://dx.doi.org/10.1111/j.1365-246X.2006.03218.x
-  [10.1111/j.1365-246X.2008.03798.x]: http://dx.doi.org/10.1111/j.1365-246X.2008.03798.x
-  [10.1785/0120060041]: http://dx.doi.org/10.1785/0120060041
-  [10.1111/j.1365-246X.2004.02453.x]: http://dx.doi.org/10.1111/j.1365-246X.2004.02453.x
+Tromp, Jeroen, Carl Tape, and Qinya Liu. 2005. “Seismic Tomography, Adjoint Methods, Time Reversal and Banana-Doughnut Kernels.” *Geophys. J. Int.* 160 (1): 195–216. doi:[10.1111/j.1365-246X.2004.02453.x](http://dx.doi.org/10.1111/j.1365-246X.2004.02453.x).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

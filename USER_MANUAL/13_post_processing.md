@@ -19,7 +19,7 @@ Clean Local Database
 
 After all the simulations are done, you may need to clean the local scratch disks for the next simulation. This is especially important in the case of 1- or 2-chunk kernel simulations, where very large files are generated for the absorbing boundaries to help with the reconstruction of the regular forward wavefield. A sample script is provided in `UTILS/Cluster/lsf`:
 
-cleanbase.pl machines
+    cleanbase.pl machines
 
 Process Data and Synthetics
 ---------------------------
@@ -48,7 +48,7 @@ We generally use the following scripts for processing:
 
 This script cuts a given portion of the original data, filters it, transfers the data into a displacement record, and picks the first P and S arrivals. For more functionality, type ‘`process_data.pl`’ without any argument. An example of the usage of the script:
 
-<span>process\_data.pl -m CMTSOLUTION -s 1.0 -l 0/4000 -i -f -t 40/500 -p -x bp DATA/1999.330<span>\*</span>.LH?.SAC</span>
+    process_data.pl -m CMTSOLUTION -s 1.0 -l 0/4000 -i -f -t 40/500 -p -x bp DATA/1999.330*.LH?.SAC
 
 which has resampled the SAC files to a sampling rate of 1 seconds, cut them between 0 and 4000 seconds, transfered them into displacement records and filtered them between 40 and 500 seconds, picked the first P and S arrivals, and added suffix ‘`bp`’ to the file names.
 
@@ -58,7 +58,7 @@ Note that all of the scripts in this section actually use SAC, saclst and/or IAS
 
 This script converts the synthetic output from the SEM code from ASCII to SAC format, and performs similar operations as ‘`process_data.pl`’. An example of the usage of the script:
 
-<span>process\_syn.pl -m CMTSOLUTION -h -a STATIONS -s 1.0 -l 0/4000 -f -t 40/500 -p -x bp SEM/<span>\*</span>.MX?.sem</span>
+    process_syn.pl -m CMTSOLUTION -h -a STATIONS -s 1.0 -l 0/4000 -f -t 40/500 -p -x bp SEM/*.MX?.sem
 
 which will convolve the synthetics with a triangular source-time function from the `CMTSOLUTION` file, convert the synthetics into SAC format, add event and station information into the SAC headers, resample the SAC files with a sampling rate of 1 seconds, cut them between 0 and 4000 seconds, filter them between 40 and 500 seconds with the same filter used for the observed data, pick the first P and S arrivals, and add the suffix ‘`bp`’ to the file names.
 
@@ -68,9 +68,13 @@ More options are available for this script, such as adding a time shift to the o
 
 To rotate the horizontal components of both the data and the synthetics (i.e., `MXN` and `MXE`) to the transverse and radial directions (i.e., `MXT` and `MXR`),` `use<span> </span>`rotate.pl`:
 
-rotate.pl -l 0 -L 4000 -d DATA/<span>\*</span>.LHE.SAC.bp 
+data example:
 
-rotate.pl -l 0 -L 4000 SEM/<span>\*</span>.MXE.sem.sac.bp 
+    rotate.pl -l 0 -L 4000 -d DATA/*.LHE.SAC.bp
+
+synthetics example:
+
+    rotate.pl -l 0 -L 4000 SEM/*.MXE.sem.sac.bp
 
 where the first command performs rotation on the SAC data obtained through IRIS (which may have timing information written in the filename), while the second command rotates the processed synthetics.
 
@@ -85,11 +89,10 @@ In case the simulation crashes during run-time without computing and writing all
 Map Local Database
 ------------------
 
-A sample program `remap_database` is provided to map the local database from a set of machines to another set of machines. This is especially useful when you want to run mesher and solver, or different types of solvers separately through a scheduler (refer to Chapter [cha:Running-Scheduler]).
+A sample program `remap_database` is provided to map the local database from a set of machines to another set of machines. This is especially useful when you want to run mesher and solver, or different types of solvers separately through a scheduler (refer to Chapter [cha:Running-Scheduler]).
 
-run\_lsf.bash --gm-no-shmem --gm-copy-env remap\_database
-
-old\_machines 150 <span>[</span>old\_jobid new\_jobid]
+    run_lsf.bash --gm-no-shmem --gm-copy-env remap_database \
+      old_machines 150 [old_jobid new_jobid]
 
 where `old_machines` is the LSF machine file used in the previous simulation, and `150` is the number of processors in total. Note that you need to supply `old_jobid` and `new_jobid(%J)` which are the LSF job-IDs for the old and new run if your databases are stored in a sub-directory named after the jobid on the scratch disk.
 

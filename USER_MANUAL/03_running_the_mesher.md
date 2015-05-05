@@ -10,9 +10,9 @@ You are now ready to compile the mesher. In the directory with the source code, 
 
 Input for the mesher (and the solver) is provided through the parameter file `Par_file`, which resides in the subdirectory `DATA`. Before running the mesher, a number of parameters need to be set in the `Par_file`. This requires a basic understanding of how the SEM is implemented, and we encourage you to read Komatitsch and Vilotte (1998; Komatitsch and Tromp 1999; Chaljub 2000; Komatitsch and Tromp 2002a; Komatitsch and Tromp 2002b; Komatitsch, Ritsema, and Tromp 2002; Chaljub, Capdeville, and Vilotte 2003; Capdeville et al. 2003) and Chaljub and Valette (2004). A detailed theoretical analysis of the dispersion and stability properties of the SEM is available in Cohen (2002), <span>De Basabe</span> and Sen (2007) and Seriani and Oliveira (2007).
 
-In this chapter we will focus on simulations at the scale of the entire globe. Regional simulations will be addressed in Chapter [cha:Regional-Simulations]. The spectral-element mesh for a SPECFEM3D\_GLOBE simulation is based upon a mapping from the cube to the sphere called the *cubed sphere* (Sadourny 1972; Ronchi, Ianoco, and Paolucci 1996). This cubed-sphere mapping breaks the globe into 6 chunks, each of which is further subdivided in terms of \(n^{2}\) mesh slices, where \(n\ge1\) is a positive integer, for a total of \(6\times n^{2}\) slices (Figure [figure:mpi<sub>s</sub>lices]). Thus the minimum number of processors required for a global simulation is 6 (although it is theoretically possible to run more than one slice per processor).
+In this chapter we will focus on simulations at the scale of the entire globe. Regional simulations will be addressed in Chapter [cha:Regional-Simulations]. The spectral-element mesh for a SPECFEM3D\_GLOBE simulation is based upon a mapping from the cube to the sphere called the *cubed sphere* (Sadourny 1972; Ronchi, Ianoco, and Paolucci 1996). This cubed-sphere mapping breaks the globe into 6 chunks, each of which is further subdivided in terms of \(n^{2}\) mesh slices, where \(n\ge1\) is a positive integer, for a total of \(6\times n^{2}\) slices (Figure [figure:mpi<sub>s</sub>lices]). Thus the minimum number of processors required for a global simulation is 6 (although it is theoretically possible to run more than one slice per processor).
 
-![Each of the 6 chunks that constitutes the cubed sphere is subdivided in terms of \(n^{2}\) slices of elements, where \(n\ge1\) is a positive integer, for a total of \(6\times n^{2}\) slices (and therefore processors). The figure on the left shows a mesh that is divided in terms of \(6\times5^{2}=150\) slices as indicated by the various colors. In this cartoon, each slice contains \(5\times5=25\) spectral elements at the Earth’s surface. The figure on the right shows a mesh that is divided over \(6\times18^{2}=1944\) processors as indicated by the various colors. Regional simulations can be accommodated by using only 1, 2 or 3 chunks of the cubed sphere. One-chunk simulations may involve a mesh with lateral dimensions smaller than \(90^{\circ}\), thereby accommodating smaller-scale simulations. <span data-label="figure:mpislices"></span>][] ![Each of the 6 chunks that constitutes the cubed sphere is subdivided in terms of \(n^{2}\) slices of elements, where \(n\ge1\) is a positive integer, for a total of \(6\times n^{2}\) slices (and therefore processors). The figure on the left shows a mesh that is divided in terms of \(6\times5^{2}=150\) slices as indicated by the various colors. In this cartoon, each slice contains \(5\times5=25\) spectral elements at the Earth’s surface. The figure on the right shows a mesh that is divided over \(6\times18^{2}=1944\) processors as indicated by the various colors. Regional simulations can be accommodated by using only 1, 2 or 3 chunks of the cubed sphere. One-chunk simulations may involve a mesh with lateral dimensions smaller than \(90^{\circ}\), thereby accommodating smaller-scale simulations. <span data-label="figure:mpislices"></span>][1]
+![](figures/mpi_slices.pdf) ![](figures/fullmesh_18.pdf) <div class="figcaption" style="text-align:justify;color:#9A9A9A;font-size:80%">Each of the 6 chunks that constitutes the cubed sphere is subdivided in terms of \(n^{2}\) slices of elements, where \(n\ge1\) is a positive integer, for a total of \(6\times n^{2}\) slices (and therefore processors). The figure on the left shows a mesh that is divided in terms of \(6\times5^{2}=150\) slices as indicated by the various colors. In this cartoon, each slice contains \(5\times5=25\) spectral elements at the Earth’s surface. The figure on the right shows a mesh that is divided over \(6\times18^{2}=1944\) processors as indicated by the various colors. Regional simulations can be accommodated by using only 1, 2 or 3 chunks of the cubed sphere. One-chunk simulations may involve a mesh with lateral dimensions smaller than \(90^{\circ}\), thereby accommodating smaller-scale simulations. <span data-label="figure:mpislices"></span></div>
 
 To run the mesher for a global simulation, the following parameters need to be set in the `Par_file` (the list below might be slightly obsolete or incomplete; for an up-to-date version, see comments in the default `Par_file` located in directory `DATA`:
 
@@ -26,28 +26,28 @@ is only set to `.true.` for a forward simulation with the last frame of the simu
 must be set to 6 for global simulations.
 
 <span>`ANGULAR_WIDTH_XI_IN_DEGREES`</span>  
-Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
+Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
 
 <span>`ANGULAR_WIDTH_ETA_IN_DEGREES`</span>  
-Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
+Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
 
 <span>`CENTER_LATITUDE_IN_DEGREES`</span>  
-Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
+Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
 
 <span>`CENTER_LONGITUDE_IN_DEGREES`</span>  
-Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
+Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
 
 <span>`GAMMA_ROTATION_AZIMUTH`</span>  
-Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
+Not needed for a global simulation. (See Chapter [cha:Regional-Simulations] for regional simulations.)
 
 <span>`NEX_XI`</span>  
-The number of spectral elements along one side of a chunk in the cubed sphere (see Figure [figure:mpi<sub>s</sub>lices]); this number *must* be a multiple of 16 and 8 \(\times\) a multiple of \(\nprocxi\) defined below. We do not recommend using \(\nexxi\) less than 64 because the curvature of the Earth cannot be honored if one uses too few elements, and distorted elements can lead to inaccurate and unstable simulations, i.e., smaller values of \(\nexxi\) are likely to result in spectral elements with a negative Jacobian, in which case the mesher will exit with an error message. Table [table:nex] summarizes various suitable choices for \(\nexxi\) and the related values of \(\nprocxi\). Based upon benchmarks against semi-analytical normal-mode synthetic seismograms, Komatitsch and Tromp (2002a; Komatitsch and Tromp 2002b) determined that a \(\nexxi=256\) run is accurate to a shortest period of roughly 17 s. Therefore, since accuracy is determined by the number of grid points per shortest wavelength, for any particular value of \(\nexxi\) the simulation will be accurate to a shortest period determined approximately by \[\mbox{shortest period (s)}\simeq(256/\nexxi)\times17.\label{eq:shortest_period}\] The number of grid points in each orthogonal direction of the reference element, i.e., the number of Gauss-Lobatto-Legendre points, is determined by `NGLLX` in the `constants.h` file. In the globe we use \(\mbox{\texttt{NGLLX}}=5\), for a total of \(5^{3}=125\) points per elements. We suggest not to change this value.
+The number of spectral elements along one side of a chunk in the cubed sphere (see Figure [figure:mpi<sub>s</sub>lices]); this number *must* be a multiple of 16 and 8 \(\times\) a multiple of \(\nprocxi\) defined below. We do not recommend using \(\nexxi\) less than 64 because the curvature of the Earth cannot be honored if one uses too few elements, and distorted elements can lead to inaccurate and unstable simulations, i.e., smaller values of \(\nexxi\) are likely to result in spectral elements with a negative Jacobian, in which case the mesher will exit with an error message. Table [table:nex] summarizes various suitable choices for \(\nexxi\) and the related values of \(\nprocxi\). Based upon benchmarks against semi-analytical normal-mode synthetic seismograms, Komatitsch and Tromp (2002a; Komatitsch and Tromp 2002b) determined that a \(\nexxi=256\) run is accurate to a shortest period of roughly 17 s. Therefore, since accuracy is determined by the number of grid points per shortest wavelength, for any particular value of \(\nexxi\) the simulation will be accurate to a shortest period determined approximately by \[\mbox{shortest period (s)}\simeq(256/\nexxi)\times17.\label{eq:shortest_period}\] The number of grid points in each orthogonal direction of the reference element, i.e., the number of Gauss-Lobatto-Legendre points, is determined by `NGLLX` in the `constants.h` file. In the globe we use \(\mbox{\texttt{NGLLX}}=5\), for a total of \(5^{3}=125\) points per elements. We suggest not to change this value.
 
 <span>`NEX_ETA`</span>  
 For global simulations \(\nexeta\) must be set to the same value as \(\nexxi\).
 
 <span>`NPROC_XI`</span>  
-The number of processors or slices along one chunk of the cubed sphere (see Figure [figure:mpi<sub>s</sub>lices]); we must have \(\nexxi=8\times c\times\nprocxi\), where \(c\ge1\) is a positive integer. See Table [table:nex] for various suitable choices.
+The number of processors or slices along one chunk of the cubed sphere (see Figure [figure:mpi<sub>s</sub>lices]); we must have \(\nexxi=8\times c\times\nprocxi\), where \(c\ge1\) is a positive integer. See Table [table:nex] for various suitable choices.
 
 <span>`NPROC_ETA`</span>  
 For global simulations \(\nproceta\) must be set to the same value as \(\nprocxi\).
@@ -56,8 +56,6 @@ For global simulations \(\nproceta\) must be set to the same value as \(\nprocxi
 Must be set to one of the following:
 
   
- 
-
 <span>`1D_isotropic_prem`</span>  
 Isotropic version of the spherically symmetric Preliminary Reference Earth Model (PREM) (Dziewoński and Anderson 1981).
 
@@ -71,63 +69,58 @@ Spherically symmetric isotropic IASP91 model (Kennett and Engdahl 1991).
 Spherically symmetric earth model 1066A (Gilbert and Dziewoński 1975). When `ATTENTUATION` is on, it uses an unpublished 1D attenuation model from Scripps.
 
 <span>`1D_ak135f_no_mud`</span>  
-Spherically symmetric isotropic AK135 model (Kennett, Engdahl, and Buland 1995) modified to use the density and Q attenuation models of Montagner and Kennett (1995). That modified model is traditionally called AK135-F, see <http://rses.anu.edu.au/seismology/ak135/ak135f.html> for more details. As we do not want to use the 300 m-thick mud layer from that model nor the ocean layer, above the d120 discontinuity we switch back to the classical AK135 model of Kennett, Engdahl, and Buland (1995), i.e., we use AK135-F below and AK135 above.
+Spherically symmetric isotropic AK135 model (Kennett, Engdahl, and Buland 1995) modified to use the density and Q attenuation models of Montagner and Kennett (1995). That modified model is traditionally called AK135-F, see <http://rses.anu.edu.au/seismology/ak135/ak135f.html> for more details. As we do not want to use the 300 m-thick mud layer from that model nor the ocean layer, above the d120 discontinuity we switch back to the classical AK135 model of Kennett, Engdahl, and Buland (1995), i.e., we use AK135-F below and AK135 above.
 
-<span>`1`D\_ref</span>  
+<span>`1D_ref`</span>  
 A recent 1D Earth model developed by Kustowski, Dziewoński, and Ekstrom (2006). This model is the 1D background model for the 3D models s362ani, s362wmani, s362ani\_prem, and s29ea.
 
 For historical reasons and to provide benchmarks against normal-mode synthetics, the mesher accommodates versions of various 1D models with a single crustal layer with the properties of the original upper crust. These ‘one-crust’ models are:
 
-`1D_isotropic_prem_onecrust`
-
-`1D_transversely_isotropic_prem_onecrust`
-
-`1D_iasp91_onecrust`, `1D_1066a_onecrust`
-
-`1D_ak135f_no_mud_onecrust`
+    1D_isotropic_prem_onecrust
+    1D_transversely_isotropic_prem_onecrust
+    1D_iasp91_onecrust
+    1D_1066a_onecrust
+    1D_ak135f_no_mud_onecrust
 
   
- 
-
 <span>`transversely_isotropic_prem_plus_3D_crust_2.0`</span>  
 This model has CRUST2.0 (Bassin, Laske, and Masters 2000) on top of a transversely isotropic PREM. We first extrapolate PREM mantle velocity up to the surface, then overwrite the model with CRUST2.0
 
 <span>`s20rts`</span>  
-By default, the code uses 3D mantle model S20RTS (Ritsema, <span>Van Heijst</span>, and Woodhouse 1999) and 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000). Note that S20RTS uses transversely isotropic PREM as a background model, and that we use the PREM radial attenuation model when `ATTENUATION` is incorporated. See Chapter [cha:-Changing-the] for a discussion on how to change 3D models.
+By default, the code uses 3D mantle model S20RTS (Ritsema, <span>Van Heijst</span>, and Woodhouse 1999) and 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000). Note that S20RTS uses transversely isotropic PREM as a background model, and that we use the PREM radial attenuation model when `ATTENUATION` is incorporated. See Chapter [cha:-Changing-the] for a discussion on how to change 3D models.
 
 <span>`s40rts`</span>  
 A global 3D mantle model (Ritsema et al. 2011) succeeding S20RTS with a higher resolution. S40RTS uses transversely isotropic PREM as a backgroun model and the 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000). We use the PREM radial attenuation model when `ATTENUATION` is incorporated.
 
-<span>``</span>  
+<span>`s362ani`</span>  
 A global shear-wave speed model developed by Kustowski, Dziewoński, and Ekstrom (2006). In this model, radial anisotropy is confined to the uppermost mantle. The model (and the corresponding mesh) incorporate tomography on the 650~km and 410~km discontinuities in the 1D reference model REF.
 
-<span>``</span>  
+<span>`s362wmani`</span>  
 A version of S362ANI with anisotropy allowed throughout the mantle.
 
-<span>``</span>  
+<span>`s362ani_prem`</span>  
 A version of S362ANI calculated using PREM as the 1D reference model.
 
-<span>``</span>  
+<span>`s29ea`</span>  
 A global model with higher resolution in the upper mantle beneath Eurasia calculated using REF as the 1D reference model.
 
 <span>`3D_anisotropic`</span>  
-See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D anisotropic model.
+See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D anisotropic model.
 
 <span>`3D_attenuation`</span>  
-See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D attenuation model.
+See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D attenuation model.
 
 <span>`PPM`</span>  
-For a user-specified 3D model (Point-Profile-Model) given as ASCII-table, specifying Vs-perturbations with respect to PREM. See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D model.
+For a user-specified 3D model (Point-Profile-Model) given as ASCII-table, specifying Vs-perturbations with respect to PREM. See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D model.
 
   
- 
 When a 3D mantle model is chosen in `Par_file`, the simulations are performed together with the 3D crustal model Crust2.0. Alternatively, Crust2.0 can be combined with a higher resolution European crustal model EUCrust07 (Tesauro, Kaban, and Cloetingh 2008). This can be done by setting the crustal type to `ICRUST_CRUSTMAPS` in the `constant.h` file. It is also possible to run simulations using a 3D mantle model with a 1D crustal model on top. This can be done by setting the model in `Par_file` to `<3D mantle>_1Dcrust`, e.g., `s20rts_1Dcrust, s362ani_1Dcrust`, etc. In this case, the 1D crustal model will be the one that is used in the 3D mantle model as a reference model (e.g., transversely isotropic PREM for s20rts, REF for s362ani, etc.).
 
 <span>`OCEANS`</span>  
-Set to `.true.` if the effect of the oceans on seismic wave propagation should be incorporated based upon the approximate treatment discussed in Komatitsch and Tromp (2002b). This feature is inexpensive from a numerical perspective, both in terms of memory requirements and CPU time. This approximation is accurate at periods of roughly 20 s and longer. At shorter periods the effect of water phases/reverberations is not taken into account, even when the flag is on.
+Set to `.true.` if the effect of the oceans on seismic wave propagation should be incorporated based upon the approximate treatment discussed in Komatitsch and Tromp (2002b). This feature is inexpensive from a numerical perspective, both in terms of memory requirements and CPU time. This approximation is accurate at periods of roughly 20 s and longer. At shorter periods the effect of water phases/reverberations is not taken into account, even when the flag is on.
 
 <span>`ELLIPTICITY`</span>  
-Set to `.true.` if the mesh should make the Earth model elliptical in shape according to Clairaut’s equation (Dahlen and Tromp 1998). This feature adds no cost to the simulation. After adding ellipticity, the mesh becomes elliptical and thus geocentric and geodetic/geographic latitudes and colatitudes differ (longitudes are unchanged). From Dahlen and Tromp (1998): “Spherically-symmetric Earth models all have the same hydrostatic surface ellipticity 1/299.8. This is 0.5 percent smaller than observed flattening of best-fitting ellipsoid 1/298.3. The discrepancy is referred to as the ”excess equatorial bulge of the Earth“, an early discovery of artificial satellite geodesy.” From Paul Melchior, IUGG General Assembly, Vienna, Austria, August 1991 Union lecture, available at www.agu.org/books: “It turns out that the spheroidal models constructed on the basis of the spherically-symmetric models (PREM, 1066A) by using the Clairaut differential equation to calculate the flattening in function of the radius vector imply hydrostaticity. These have surface ellipticity 1/299.8 and a corresponding dynamical flattening of .0033 (PREM). The actual ellipticty of the Earth for a best-fitting ellipsoid is 1/298.3 with a corresponding dynamical flattening of .0034.” Thus, flattening f = 1/299.8 is what is used in SPECFEM3D\_GLOBE, as it should. And thus eccentricity squared \(e^2 = 1 - (1-f)^2 = 1 - (1 - 1/299.8)^2 = 0.00665998813529\), and the correction factor used in the code to convert geographic latitudes to geocentric is \(1 - e^2 = (1-f)^2 = (1 - 1/299.8)^2 = 0.9933400118647\). As a comparison, the classical World Geodetic System reference ellipsoid WGS 84 (see e.g. en.wikipedia.org/wiki/World\_Geodetic\_System) has \(f = 1/298.2572236\).
+Set to `.true.` if the mesh should make the Earth model elliptical in shape according to Clairaut’s equation (Dahlen and Tromp 1998). This feature adds no cost to the simulation. After adding ellipticity, the mesh becomes elliptical and thus geocentric and geodetic/geographic latitudes and colatitudes differ (longitudes are unchanged). From Dahlen and Tromp (1998): “Spherically-symmetric Earth models all have the same hydrostatic surface ellipticity 1/299.8. This is 0.5 percent smaller than observed flattening of best-fitting ellipsoid 1/298.3. The discrepancy is referred to as the ”excess equatorial bulge of the Earth“, an early discovery of artificial satellite geodesy.” From Paul Melchior, IUGG General Assembly, Vienna, Austria, August 1991 Union lecture, available at www.agu.org/books: “It turns out that the spheroidal models constructed on the basis of the spherically-symmetric models (PREM, 1066A) by using the Clairaut differential equation to calculate the flattening in function of the radius vector imply hydrostaticity. These have surface ellipticity 1/299.8 and a corresponding dynamical flattening of .0033 (PREM). The actual ellipticty of the Earth for a best-fitting ellipsoid is 1/298.3 with a corresponding dynamical flattening of .0034.” Thus, flattening f = 1/299.8 is what is used in SPECFEM3D\_GLOBE, as it should. And thus eccentricity squared \(e^2 = 1 - (1-f)^2 = 1 - (1 - 1/299.8)^2 = 0.00665998813529\), and the correction factor used in the code to convert geographic latitudes to geocentric is \(1 - e^2 = (1-f)^2 = (1 - 1/299.8)^2 = 0.9933400118647\). As a comparison, the classical World Geodetic System reference ellipsoid WGS 84 (see e.g. <http://en.wikipedia.org/wiki/World_Geodetic_System>) has \(f = 1/298.2572236\).
 
 <span>`TOPOGRAPHY`</span>  
 Set to `.true.` if topography and bathymetry should be incorporated based upon model ETOPO4 (NOAA 1988). This feature adds no cost to the simulation. It you want to use other topographic models, use the script download\_the\_whole\_topography\_database\_if\_you\_want\_other\_topographic\_models.bash provided in the root directory of the code and change the name of the topographic model to use in file `setup/constants.h.in` before configuring the code with the `configure` script.
@@ -139,15 +132,15 @@ Set to `.true.` if self-gravitation should be incorporated in the Cowling approx
 Set to `.true.` if the Coriolis effect should be incorporated. Turning this feature on is relatively cheap numerically.
 
 <span>`ATTENUATION`</span>  
-Set to `.true.` if attenuation should be incorporated. Turning this feature on increases the memory requirements significantly (roughly by a factor of 2), and is numerically fairly expensive. Of course for realistic simulations this flag should be turned on. See Komatitsch and Tromp (1999; Komatitsch and Tromp 2002a) for a discussion on the implementation of attenuation based upon standard linear solids.
+Set to `.true.` if attenuation should be incorporated. Turning this feature on increases the memory requirements significantly (roughly by a factor of 2), and is numerically fairly expensive. Of course for realistic simulations this flag should be turned on. See Komatitsch and Tromp (1999; Komatitsch and Tromp 2002a) for a discussion on the implementation of attenuation based upon standard linear solids.
 
 <span>`ABSORBING_CONDITIONS`</span>  
-Set to `.false.` for global simulations. See Chapter [cha:Regional-Simulations] for regional simulations.
+Set to `.false.` for global simulations. See Chapter [cha:Regional-Simulations] for regional simulations.
 
 <span>`RECORD_LENGTH_IN_MINUTES`</span>  
 Choose the desired record length of the synthetic seismograms (in minutes). This controls the length of the numerical simulation, i.e., twice the record length requires twice as much CPU time. This feature is not used at the time of meshing but is required for the solver, i.e., you may change this parameter after running the mesher.
 
-<span>`PARTIAL_PHYS_DISPERSION_ONLY or UNDO_ATTENUATION`</span>  
+<span>`PARTIAL_PHYS_DISPERSION_ONLY` or `UNDO_ATTENUATION`</span>  
 To undo attenuation for sensitivity kernel calculations or forward runs with `SAVE_FORWARD` use one (and only one) of the two flags below. `UNDO_ATTENUATION` is much better (it is exact) and is simpler to use but it requires a significant amount of disk space for temporary storage. It has the advantage of requiring only two simulations for adjoint tomography instead of three in the case of `PARTIAL_PHYS_DISPERSION_ONLY`, i.e. for adjoint tomography it is globally significantly less expensive (each run is slightly more expensive, but only two runs are needed instead of three).
 When using `PARTIAL_PHYS_DISPERSION_ONLY`, to make the approximation reasonably OK you need to take the following steps:
 1/ To calculate synthetic seismograms, do a forward simulation with full attenuation for the model of interest. The goal is to get synthetics that match the data as closely as possible.
@@ -174,7 +167,7 @@ Determines the number of timesteps between movie frames. Typically you want to s
 determines the half duration of the source time function for the movie simulations. When this parameter is set to be 0, a default half duration that corresponds to the accuracy of the simulation is provided.
 
 <span>`SAVE_MESH_FILES`</span>  
-Set this flag to `.true``.` to save AVS , OpenDX , or ParaView mesh files for subsequent viewing. Turning the flag on generates large (distributed) files in the `LOCAL_PATH` directory. See Section [sec:Meshes] for a discussion of mesh viewing features.
+Set this flag to `.true``.` to save AVS , OpenDX , or ParaView mesh files for subsequent viewing. Turning the flag on generates large (distributed) files in the `LOCAL_PATH` directory. See Section [sec:Meshes] for a discussion of mesh viewing features.
 
 <span>`NUMBER_OF_RUNS`</span>  
 On machines with a run-time limit, for instance for a batch/queue system, a simulation may need to be completed in stages. This option allows you to select the number of stages in which the simulation will be completed (1, 2 or 3). Choose 1 for a run without restart files. This feature is not used at the time of meshing but is required for the solver. At the end of the first or second stage of a multi-stage simulation, large files are written to the file system to save the current state of the simulation. This state is read back from the file system at the beginning of the next stage of the multi-stage run. Reading and writing the states can be very time consuming depending on the nature of the network and the file system (in this case writing to the local file system, i.e., the disk on a node, is preferable).
@@ -183,26 +176,26 @@ On machines with a run-time limit, for instance for a batch/queue system, a simu
 If you choose to perform the run in stages, you need to tell the solver what stage run to perform. This feature is not used at the time of meshing but is required for the solver.
 
 <span>`LOCAL_PATH`</span>  
-Directory in which the databases generated by the mesher will be written. Generally one uses a directory on the local disk of the compute nodes, although on some machines these databases are written on a parallel (global) file system (see also the earlier discussion of the `LOCAL_PATH_IS_ALSO_GLOBAL` flag in Chapter [cha:Getting-Started]). The mesher generates the necessary databases in parallel, one set for each of the \(6\times\nprocxi^{2}\) slices that constitutes the mesh (see Figure [figure:mpi<sub>s</sub>lices]). After the mesher finishes, you can log in to one of the compute nodes and view the contents of the `LOCAL_PATH` directory to see the (many) files generated by the mesher.
+Directory in which the databases generated by the mesher will be written. Generally one uses a directory on the local disk of the compute nodes, although on some machines these databases are written on a parallel (global) file system (see also the earlier discussion of the `LOCAL_PATH_IS_ALSO_GLOBAL` flag in Chapter [cha:Getting-Started]). The mesher generates the necessary databases in parallel, one set for each of the \(6\times\nprocxi^{2}\) slices that constitutes the mesh (see Figure [figure:mpi<sub>s</sub>lices]). After the mesher finishes, you can log in to one of the compute nodes and view the contents of the `LOCAL_PATH` directory to see the (many) files generated by the mesher.
 
 <span>`NTSTEP_BETWEEN_OUTPUT_INFO`</span>  
 This parameter specifies the interval at which basic information about a run is written to the file system (`timestamp*` files in the `OUTPUT_FILES` directory). If you have access to a fast machine, set `NTSTEP_BETWEEN_OUTPUT_INFO` to a relatively high value (e.g., at least 100, or even 1000 or more) to avoid writing output text files too often. This feature is not used at the time of meshing. One can set this parameter to a larger value than the number of time steps to avoid writing output during the run.
 
 <span>`NTSTEP_BETWEEN_OUTPUT_SEISMOS`</span>  
-This parameter specifies the interval at which synthetic seismograms are written in the `LOCAL_PATH` directory. The seismograms can be created in three different formats by setting the parameters `OUTPUT_SEISMOS_ASCII_TEXT`, `OUTPUT_SEISMOS_SAC_ALPHANUM` and `OUTPUT_SEI-` 
+This parameter specifies the interval at which synthetic seismograms are written in the `LOCAL_PATH` directory. The seismograms can be created in three different formats by setting the parameters `OUTPUT_SEISMOS_ASCII_TEXT`, `OUTPUT_SEISMOS_SAC_ALPHANUM` and `OUTPUT_SEI-`
 `SMOS_SAC_BINARY`. One can choose any combination of these parameters (details on the formats follow in the description of each parameter). SAC is a signal-processing software package. If a run crashes, you may still find usable (but shorter than requested) seismograms in this directory. On a fast machine set `NTSTEP_BETWEEN_OUTPUT_SEISMOS` to a relatively high value to avoid writing to the seismograms too often. This feature is not used at the time of meshing.
 
 <span>`NTSTEP_BETWEEN_READ_ADJSRC`</span>  
 The number of adjoint sources read in each time for an adjoint simulation.
 
 <span>`OUTPUT_SEISMOS_ASCII_TEXT`</span>  
-Set this flag to `.true.` if you want to have the synthetic seismograms written in two-column ASCII format (the first column contains time in seconds and the second column the displacement in meters of the recorded signal, no header information). Files will be named with extension `.ascii`, e.g., `NT.STA.?X?.sem.ascii` where NT and STA are the network and station codes given in `STATIONS` file, and `?X?` is the channel code (see Appendix [cha:channel-codes]).
+Set this flag to `.true.` if you want to have the synthetic seismograms written in two-column ASCII format (the first column contains time in seconds and the second column the displacement in meters of the recorded signal, no header information). Files will be named with extension `.ascii`, e.g., `NT.STA.?X?.sem.ascii` where NT and STA are the network and station codes given in `STATIONS` file, and `?X?` is the channel code (see Appendix [cha:channel-codes]).
 
 <span>`OUTPUT_SEISMOS_SAC_ALPHANUM`</span>  
-Set this flag to `.true.` if you want to have the synthetic seismograms written in alphanumeric (human readable) SAC format, which includes header information on the source and receiver parameters (e.g., source/receiver coordinates, station name, etc., see Appendix [cha:SAC-headers]). For details on the format, please check the SAC webpage . Files will be named with extension `.sacan`.
+Set this flag to `.true.` if you want to have the synthetic seismograms written in alphanumeric (human readable) SAC format, which includes header information on the source and receiver parameters (e.g., source/receiver coordinates, station name, etc., see Appendix [cha:SAC-headers]). For details on the format, please check the SAC webpage . Files will be named with extension `.sacan`.
 
 <span>`OUTPUT_SEISMOS_SAC_BINARY`</span>  
-Set this flag to `.true.` if you want to have the synthetic seismograms written in binary SAC format. The header information included is the same as for the alphanumeric SAC format (see Appendix [cha:SAC-headers]). Using this format requires the least disk space, which may be particulary important if you have a large number of stations. For details on the binary format please also check the SAC webpage and Appendix [cha:SAC-headers]. Files will be named with extension `.sac`.
+Set this flag to `.true.` if you want to have the synthetic seismograms written in binary SAC format. The header information included is the same as for the alphanumeric SAC format (see Appendix [cha:SAC-headers]). Using this format requires the least disk space, which may be particulary important if you have a large number of stations. For details on the binary format please also check the SAC webpage and Appendix [cha:SAC-headers]. Files will be named with extension `.sac`.
 
 <span>`ROTATE_SEISMOGRAMS_RT`</span>  
 Set this flag to `.true.` if you want to have radial (R) and transverse (T) horizontal components of the synthetic seismograms (default is `.false.` \(\rightarrow\) East (E) and North (N) components).
@@ -247,7 +240,7 @@ TODO / future work to do: the sensitivity kernel summing and smoothing tools in 
 
 [table:nex]
 
-| <span>`NPROC_XI`</span> | processors |      |      |      |      |       |       |       |       |       |       |
+| <span>`NPROC_XI`</span> | processors | `NEX_XI`   |      |      |      |       |       |       |       |       |       |
 |:-----------------------:|:----------:|:----:|:----:|:----:|:----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
 |            1            |      6     |  64  |  80  |  96  |  112 |  128  |  144  |  160  |  176  |  192  |  208  |
 |            2            |     24     |  64  |  80  |  96  |  112 |  128  |  144  |  160  |  176  |  192  |  208  |
@@ -385,9 +378,8 @@ Now that you have set the appropriate parameters in the `Par_file` and have comp
 
 Mesher output is provided in the `OUTPUT_FILES` directory in `output_mesher.txt`; this file provides lots of details about the mesh that was generated. Alternatively, output can be directed to the screen instead by uncommenting a line in `constants.h`:
 
-! uncomment this to write messages to the screen 
-
-! integer, parameter :: IMAIN = ISTANDARD\_OUTPUT  
+    ! uncomment this to write messages to the screen
+    ! integer, parameter :: IMAIN = ISTANDARD_OUTPUT
 
 Note that on very fast machines, writing to the screen may slow down the code.
 
@@ -425,7 +417,7 @@ Cohen, Gary. 2002. *Higher-Order Numerical Methods for Transient Wave Equations*
 
 Dahlen, F. A., and J. Tromp. 1998. *Theoretical Global Seismology*. Princeton, New-Jersey, USA: Princeton University Press.
 
-<span>De Basabe</span>, Jon<span>á</span>s D., and Mrinal K. Sen. 2007. “Grid Dispersion and Stability Criteria of Some Common Finite-Element Methods for Acoustic and Elastic Wave Equations.” *Geophysics* 72 (6): T81–95. doi:[10.1190/1.2785046][].
+<span>De Basabe</span>, Jon<span>á</span>s D., and Mrinal K. Sen. 2007. “Grid Dispersion and Stability Criteria of Some Common Finite-Element Methods for Acoustic and Elastic Wave Equations.” *Geophysics* 72 (6): T81–95. doi:[10.1190/1.2785046](http://dx.doi.org/10.1190/1.2785046).
 
 Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. In.* 25 (4): 297–356.
 
@@ -435,15 +427,15 @@ Kennett, B. L. N., and E. R. Engdahl. 1991. “Traveltimes for Global Earthquake
 
 Kennett, B. L. N., E. R. Engdahl, and R. Buland. 1995. “Constraints on Seismic Velocities in the Earth from Traveltimes.” *Geophys. J. Int.* 122: 108–24.
 
-Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Method for 3-D Seismic Wave Propagation.” *Geophys. J. Int.* 139 (3): 806–22. doi:[10.1046/j.1365-246x.1999.00967.x][].
+Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Method for 3-D Seismic Wave Propagation.” *Geophys. J. Int.* 139 (3): 806–22. doi:[10.1046/j.1365-246x.1999.00967.x](http://dx.doi.org/10.1046/j.1365-246x.1999.00967.x).
 
-———. 2002a. “Spectral-Element Simulations of Global Seismic Wave Propagation-I. Validation.” *Geophys. J. Int.* 149 (2): 390–412. doi:[10.1046/j.1365-246X.2002.01653.x][].
+———. 2002a. “Spectral-Element Simulations of Global Seismic Wave Propagation-I. Validation.” *Geophys. J. Int.* 149 (2): 390–412. doi:[10.1046/j.1365-246X.2002.01653.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01653.x).
 
-———. 2002b. “Spectral-Element Simulations of Global Seismic Wave Propagation-II. 3-D Models, Oceans, Rotation, and Self-Gravitation.” *Geophys. J. Int.* 150 (1): 303–18. doi:[10.1046/j.1365-246X.2002.01716.x][].
+———. 2002b. “Spectral-Element Simulations of Global Seismic Wave Propagation-II. 3-D Models, Oceans, Rotation, and Self-Gravitation.” *Geophys. J. Int.* 150 (1): 303–18. doi:[10.1046/j.1365-246X.2002.01716.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01716.x).
 
 Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seismol. Soc. Am.* 88 (2): 368–92.
 
-Komatitsch, D., J. Ritsema, and J. Tromp. 2002. “The Spectral-Element Method, Beowulf Computing, and Global Seismology.” *Science* 298 (5599): 1737–42. doi:[10.1126/science.1076024][].
+Komatitsch, D., J. Ritsema, and J. Tromp. 2002. “The Spectral-Element Method, Beowulf Computing, and Global Seismology.” *Science* 298 (5599): 1737–42. doi:[10.1126/science.1076024](http://dx.doi.org/10.1126/science.1076024).
 
 Kustowski, B., A. M. Dziewoński, and G. Ekstrom. 2006. “Modeling the Anisotropic Shear-Wave Velocity Structure in the Earth’s Mantle on Global and Regional Scales.” *EOS* 87 (52): Abstract S41E–E02.
 
@@ -451,7 +443,7 @@ Montagner, J. P., and B. L. N. Kennett. 1995. “How to Reconcile Body-Wave and 
 
 NOAA. 1988. *National Oceanic and Atmospheric Administration (NOAA) Product Information Catalog - ETOPO5 Earth Topography 5-Minute Digital Model*. Washington D.C., USA: U.S. Department of Commerce.
 
-Ritsema, J., A. Deuss, H. J. <span>Van Heijst</span>, and J. H. Woodhouse. 2011. “S40RTS: A Degree-40 Shear-Velocity Model for the Mantle from New Rayleigh Wave Dispersion, Teleseismic Traveltime and Normal-Mode Splitting Function Measurements.” *Geophys. J. Int.* 184 (3): 1223–36. doi:[10.1111/j.1365-246X.2010.04884.x][].
+Ritsema, J., A. Deuss, H. J. <span>Van Heijst</span>, and J. H. Woodhouse. 2011. “S40RTS: A Degree-40 Shear-Velocity Model for the Mantle from New Rayleigh Wave Dispersion, Teleseismic Traveltime and Normal-Mode Splitting Function Measurements.” *Geophys. J. Int.* 184 (3): 1223–36. doi:[10.1111/j.1365-246X.2010.04884.x](http://dx.doi.org/10.1111/j.1365-246X.2010.04884.x).
 
 Ritsema, J., H. J. <span>Van Heijst</span>, and J. H. Woodhouse. 1999. “Complex Shear Velocity Structure Imaged Beneath Africa and Iceland.” *Science* 286: 1925–28.
 
@@ -459,23 +451,11 @@ Ronchi, C., R. Ianoco, and P. S. Paolucci. 1996. “The ‘Cubed Sphere’: A Ne
 
 Sadourny, R. 1972. “Conservative Finite-Difference Approximations of the Primitive Equations on Quasi-Uniform Spherical Grids.” *Monthly Weather Review* 100: 136–44.
 
-Seriani, G<span>é</span>za, and Saulo P. Oliveira. 2007. “Optimal Blended Spectral-Element Operators for Acoustic Wave Modeling.” *Geophysics* 72 (5): SM95–M106. doi:[10.1190/1.2750715][].
+Seriani, G<span>é</span>za, and Saulo P. Oliveira. 2007. “Optimal Blended Spectral-Element Operators for Acoustic Wave Modeling.” *Geophysics* 72 (5): SM95–M106. doi:[10.1190/1.2750715](http://dx.doi.org/10.1190/1.2750715).
 
-Tesauro, M., M. K. Kaban, and S. A. P. L. Cloetingh. 2008. “EuCrust-07: A New Reference Model for the European Crust.” *Geophys. Res. Lett.* 35: L05313. doi:[10.1029/2007GL032244][].
+Tesauro, M., M. K. Kaban, and S. A. P. L. Cloetingh. 2008. “EuCrust-07: A New Reference Model for the European Crust.” *Geophys. Res. Lett.* 35: L05313. doi:[10.1029/2007GL032244](http://dx.doi.org/10.1029/2007GL032244).
 
-Zhou, Ying, Qinya Liu, and Jeroen Tromp. 2011. “Surface Wave Sensitivity: Mode Summation Versus Adjoint SEM.” *Geophys. J. Int.* 187 (3): 1560–76. doi:[10.1111/j.1365-246X.2011.05212.x][].
-
-  [Each of the 6 chunks that constitutes the cubed sphere is subdivided in terms of \(n^{2}\) slices of elements, where \(n\ge1\) is a positive integer, for a total of \(6\times n^{2}\) slices (and therefore processors). The figure on the left shows a mesh that is divided in terms of \(6\times5^{2}=150\) slices as indicated by the various colors. In this cartoon, each slice contains \(5\times5=25\) spectral elements at the Earth’s surface. The figure on the right shows a mesh that is divided over \(6\times18^{2}=1944\) processors as indicated by the various colors. Regional simulations can be accommodated by using only 1, 2 or 3 chunks of the cubed sphere. One-chunk simulations may involve a mesh with lateral dimensions smaller than \(90^{\circ}\), thereby accommodating smaller-scale simulations. <span data-label="figure:mpislices"></span>]: figures/mpi_slices.pdf "fig:"
-  [1]: figures/fullmesh_18.pdf "fig:"
-  [10.1190/1.2785046]: http://dx.doi.org/10.1190/1.2785046
-  [10.1046/j.1365-246x.1999.00967.x]: http://dx.doi.org/10.1046/j.1365-246x.1999.00967.x
-  [10.1046/j.1365-246X.2002.01653.x]: http://dx.doi.org/10.1046/j.1365-246X.2002.01653.x
-  [10.1046/j.1365-246X.2002.01716.x]: http://dx.doi.org/10.1046/j.1365-246X.2002.01716.x
-  [10.1126/science.1076024]: http://dx.doi.org/10.1126/science.1076024
-  [10.1111/j.1365-246X.2010.04884.x]: http://dx.doi.org/10.1111/j.1365-246X.2010.04884.x
-  [10.1190/1.2750715]: http://dx.doi.org/10.1190/1.2750715
-  [10.1029/2007GL032244]: http://dx.doi.org/10.1029/2007GL032244
-  [10.1111/j.1365-246X.2011.05212.x]: http://dx.doi.org/10.1111/j.1365-246X.2011.05212.x
+Zhou, Ying, Qinya Liu, and Jeroen Tromp. 2011. “Surface Wave Sensitivity: Mode Summation Versus Adjoint SEM.” *Geophys. J. Int.* 187 (3): 1560–76. doi:[10.1111/j.1365-246X.2011.05212.x](http://dx.doi.org/10.1111/j.1365-246X.2011.05212.x).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

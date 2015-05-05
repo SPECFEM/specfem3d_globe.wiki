@@ -26,13 +26,14 @@ To make a surface or volume movie of the simulation, set parameters `MOVIE_SURFA
 
 When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. The files are in a fairly complicated binary format, but there are two programs provided to convert the output into more user friendly formats. The first one, `create_movie_AVS_DX.f90` outputs data in ASCII, OpenDX, AVS, or ParaView format. Run the code from the source directory (type ‘`make` `create_movie_AVS_DX`’ first) to create an input file in your format of choice. The code will prompt the user for input parameters. The second program `create_movie_GMT_global.f90` outputs ASCII xyz files, convenient for use with GMT. This codes uses significantly less memory than `create_movie_AVS_DX.f90` and is therefore useful for high resolution runs. A README file and sample Perl scripts to create movies using GMT are provided in directory `UTILS/Visualization/GMT`.
 
-![Snapshots from a global movie for the December 26, 2004, M=9.2 Sumatra-Andaman earthquake. Time runs down successive columns.][]
+![Snapshots from a global movie for the December 26, 2004, M=9.2 Sumatra-Andaman earthquake. Time runs down successive columns.](figures/geo-poster4_small.pdf)
+<div class="figcaption" style="text-align:justify;color:#9A9A9A;font-size:80%">Snapshots from a global movie for the December 26, 2004, M=9.2 Sumatra-Andaman earthquake. Time runs down successive columns.</div>
 
 ### Movie Volume
 
 When running xspecfem3D with the `MOVIE_VOLUME` flag turned on, the code outputs several files in `LOCAL_DIR`. As the files can be very large, there are several flags in the `Par_file` that control the region in space and time that is saved. These are: `MOVIE_TOP_KM`, `MOVIE_BOTTOM_KM`, `MOVIE_WEST_DEG`, `MOVIE_EAST_DEG`, `MOVIE_NORTH_DEG`, `MOVIE_SOUTH_DEG`, `MOVIE_START` and `MOVIE_STOP`. The code will save a given element if the center of the element is in the prescribed volume.
 
-<span>The Top/Bottom:</span>  
+<span>The Top/Bottom:</span>  
 Depth below the surface in kilometers, use `MOVIE_TOP` `=` `-100.0` to make sure the surface is stored.
 
 <span>West/East:</span>  
@@ -52,8 +53,8 @@ Setting `MOVIE_VOLUME_COARSE` `=` `.true.` will make the code save only the corn
 
 To make the code output your favorite “value” simply add a new `MOVIE_VOLUME_TYPE`, a new subroutine to `write_movie_volume.f90` and a subroutine call to `specfem3D.F90`.
 
-A utility program to combine the files produced by `MOVIE_VOLUME_TYPE` `=` `1,2,3` is provided in `combine_paraview` 
-`_strain_data.f90`. Type `xcombine_paraview_strain_data` to get the usage statement. The program `combine_vol` 
+A utility program to combine the files produced by `MOVIE_VOLUME_TYPE` `=` `1,2,3` is provided in `combine_paraview`
+`_strain_data.f90`. Type `xcombine_paraview_strain_data` to get the usage statement. The program `combine_vol`
 `_data.f90` can be used for `MOVIE_VOLUME_TYPE` `=` `4`.
 
 Finite-Frequency Kernels
@@ -67,16 +68,15 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     A Perl script `UTILS/Visualization/Paraview/global_slice_number.pl` can help to figure out the slice numbers that lie along the great circle path (both the minor and major arcs), as well as the slice numbers required to produce a full picture of the inner core if your kernel also illuminates the inner core.
 
-    1.  You need to first compile the utility programs provided in the `UTILS/Visualization/Paraview/` 
+    1.  You need to first compile the utility programs provided in the `UTILS/Visualization/Paraview/`
         `global_slice_util `directory. Then copy the `CMTSOLUTION` file, `STATIONS_ADJOINT`, and `Par_file`, and run:
 
-        global\_slice\_number.pl CMTSOLUTION STATIONS\_ADJOINT Par\_file
+            global_slice_number.pl CMTSOLUTION STATIONS_ADJOINT Par_file
 
         In the case of visualization boundary kernels or spherical cross-sections of the volumetric kernels, it is necessary to obtain the slice numbers that cover a belt along the source and receiver great circle path, and you can use the hybrid version:
 
-        globe\_slice\_number2.pl CMTSOLUTION STATIONS\_ADJOINT 
-
-             Par\_file belt\_width\_in\_degrees
+            globe_slice_number2.pl CMTSOLUTION STATIONS _ADJOINT \
+                 Par_file belt_width_in_degrees
 
         A typical value for `belt_width_in_degrees` can be 20.
 
@@ -90,11 +90,11 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     1.  To accomplish this, you can use or modify the scripts in `UTILS/collect_database `directory:
 
-        <span>copy\_m(oc,ic)\_globe\_database.pl slice\_file lsf\_machine\_file filename <span>[</span>jobid]</span>
+            copy_m(oc,ic)_globe_database.pl slice_file lsf_machine_file filename [jobid]
 
         for volumetric kernels, where `lsf_machine_file` is the machine file generated by the LSF scheduler, `filename` is the kernel name (e.g., `rho_kernel`, `alpha_kernel` and `beta_kernel`), and the optional `jobid` is the name of the subdirectory under `LOCAL_PATH` where all the kernel files are stored. For boundary kernels, you need to use
 
-        <span>copy\_surf\_globe\_database.pl slice\_file lsf\_machine\_file filename <span>[</span>jobid]</span>
+            copy_surf_globe_database.pl slice_file lsf_machine_file filename [jobid]
 
         where the filename can be `Moho_kernel`, `d400_kernel`, `d670_kernel`, `CMB_kernel` and `ICB_kernel`.
 
@@ -106,15 +106,19 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     1.  Compile it in the global code directory:
 
-        <span>make combine\_vol\_data </span>
+            make combine_vol_data
+            ./bin/xcombine_vol_data slice_list kernel_filename input_topo_dir \
+                           input_file_dir output_dir low/high-resolution-flag-0-or-1 [region]
 
-        <span>./bin/xcombine\_vol\_data</span> <span>slice\_list</span> <span>kernel\_filename</span>  <span>input\_topo\_dir</span>  <span>input\_file\_dir</span> <span>output\_dir</span>
+        where `input_dir` is the directory where all the individual kernel files are stored, and `output_dir` is where the mesh file will be written. Give 0 for low resolution and 1 for high resolution. If region is not specified, all three regions (crust and mantle, outer core, inner core) will be collected, otherwise, only the specified region will be.
 
-        <span>low/high-resolution-flag-0-or-1</span> <span>region]</span>
+        Here is an example:
 
-        where `input_dir` is the directory where all the individual kernel files are stored, and `output_dir` is where the mesh file will be written. Give 0 for low resolution and 1 for high resolution. If region is not specified, all three regions (crust and mantle, outer core, inner core) will be collected, otherwise, only the specified region will be. Here is an example: `./xcombine_vol_data slices_major alpha_kernel input_topo_dir` `                             input_file_dir output_dir 1`
+            ./xcombine_vol_data slices_major alpha_kernel input_topo_dir input_file_dir output_dir 1
 
-        <span>./bin/xcombine\_surf\_data slice\_list filename surfname input\_dir output\_dir</span> <span>                                 low/high-resolution 2D/3D</span>
+        For surface sensitivity kernels, use
+
+            ./bin/xcombine_surf_data slice_list filename surfname input _dir output_dir low/high-resolution 2D/3D
 
         where `surfname` should correspond to the specific kernel file name, and can be chosen from `Moho`, `400`, `670`, `CMB` and `ICB`.
 
@@ -122,14 +126,14 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     3.  Use region = 1 for the mantle, region =2 for the outer core, region = 3 for the inner core, and region = 0 for all regions.
 
-    4.  The output mesh file will have the name `reg_?_rho(alpha,beta)_kernel.mesh,` or` ` 
+    4.  The output mesh file will have the name `reg_?_rho(alpha,beta)_kernel.mesh,` or` `
         `reg_?_Moho(d400,d670,CMB,ICB)_kernel.surf.`
 
 4.  **Convert mesh files into .vtu files**
 
     1.  We next convert the `.mesh` file into the VTU (Unstructured grid file) format which can be viewed in ParaView, for example:
 
-        mesh2vtu -i file.mesh -o file.vtu
+            mesh2vtu -i file.mesh -o file.vtu
 
     2.  Notice that this program `mesh2vtu`, in the `UTILS/Visualization/Paraview/mesh2vtu` directory, uses the VTK run-time library for its execution. Therefore, make sure you have it properly installed.
 
@@ -161,10 +165,8 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
 For illustration purposes, Figure [fig:P-wave-speed-finite-frequency] shows P-wave speed finite-frequency kernels from cross-correlation traveltime and amplitude measurements for a P arrival recorded at an epicentral distance of \(60^{\circ}\) for a deep event.
 
-![P-wave speed finite-frequency kernels from cross-correlation traveltime (top) and amplitude (bottom) measurements for a P arrival recorded at an epicentral distance of \(60^{\circ}\). The kernels together with the associated files and routines to reproduce them may be found in `EXAMPLES/global_PREM_kernels/`. <span data-label="fig:P-wave-speed-finite-frequency"></span>][]
-
-  [Snapshots from a global movie for the December 26, 2004, M=9.2 Sumatra-Andaman earthquake. Time runs down successive columns.]: figures/geo-poster4_small.pdf
-  [P-wave speed finite-frequency kernels from cross-correlation traveltime (top) and amplitude (bottom) measurements for a P arrival recorded at an epicentral distance of \(60^{\circ}\). The kernels together with the associated files and routines to reproduce them may be found in `EXAMPLES/global_PREM_kernels/`. <span data-label="fig:P-wave-speed-finite-frequency"></span>]: figures/P_alpha_60d_17s.pdf
+![P-wave speed finite-frequency kernels from cross-correlation traveltime (top) and amplitude (bottom) measurements for a P arrival recorded at an epicentral distance of \(60^{\circ}\). The kernels together with the associated files and routines to reproduce them may be found in `EXAMPLES/global_PREM_kernels/`. <span data-label="fig:P-wave-speed-finite-frequency"></span>](figures/P_alpha_60d_17s.pdf)
+<div class="figcaption" style="text-align:justify;color:#9A9A9A;font-size:80%">P-wave speed finite-frequency kernels from cross-correlation traveltime (top) and amplitude (bottom) measurements for a P arrival recorded at an epicentral distance of \(60^{\circ}\). The kernels together with the associated files and routines to reproduce them may be found in `EXAMPLES/global_PREM_kernels/`. <span data-label="fig:P-wave-speed-finite-frequency"></span></div>
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

@@ -21,7 +21,7 @@ $ending = '.md' ;
 
 ## additional pandoc options
 ## table of content (toc),..
-$addons = '--toc --reference-links --smart';
+$addons = '--toc --smart'; # --reference-links leads to problems with figures
 
 ## input directory (LaTeX user manual)
 $indir = '../doc/USER_MANUAL';
@@ -125,6 +125,19 @@ foreach $name (@objects) {
   $mkname =  $outdir . '/' . $newfilename ;
   print STDOUT "Translating $name to file $mkname ...\n";
 
+  # selects file category (used for web-navigation)
+  # filenames with: 01_**, 02_**,.. -> User manual
+  #                 A_**,B_**,..    -> Appendix
+  #                 all others      -> About
+  $category = '';
+  if ( $filename =~ /^[A-Z]_/){
+    $category = 'Appendix';
+  }elsif ( $filename =~ /^[0-9]{2}_/){
+    $category = 'User manual';
+  }else{
+    $category = 'About';
+  }
+
   # temporary file 
   $tmp = '_____tutu01_____';
   system("cat $name > $tmp");
@@ -161,7 +174,19 @@ foreach $name (@objects) {
     #system("cp -v $tmp $tmp-longtable");
   }
 
-  # convert latex to markup
+  # replaces special characters (e.g. tilde character with whitespace)
+  print STDOUT "  replacing special characters\n";
+  open(FILE,"<$tmp") or die "Couldn't open temporary file: $tmp";
+  @text = <FILE>;
+  close(FILE);
+  # replaces tilde
+  for(@text){ s/\~/ /g };
+  # replaces file content
+  open(FILE,">$tmp") or die "Couldn't open temporary file: $tmp";
+  print FILE @text;
+  close(FILE);
+
+  # converts latex to markup
   system("$pandoc -s $tmp -f latex -t $format -o $mkname --biblio $bib --filter pandoc-citeproc $addons");
 
   # modifies table of contents 
@@ -262,18 +287,143 @@ foreach $name (@objects) {
       #print STDOUT "  contents name $name renamed to $uppername\n";
 
       # pages format for mkdocs.yml
-      # category
-      $category = '';
-      if ( $filename =~ /^[A-Z]_/){ 
-        $category = 'Appendix'; 
-      }elsif ( $filename =~ /^[0-9]{2}_/){ 
-        $category = 'User manual'; 
-      }else{
-        $category = 'About';
-      }
-      #$pages .= "- [$mkname, \'$category\', \'$uppername\']\n";
       $pages .= "- [$newfilename, \'$category\', \'$uppername\']\n";
       #print STDOUT "  file $mkname has category $category\n";
+    }
+  }
+
+  # adds explicit figure captions
+  if ($format =~ /markdown/ && ( $category =~ /User manual/ || $category =~ /Appendix/)){
+    # figure caption sections
+    $divstart = '<div class="figcaption" style="text-align:justify;color:#9A9A9A;font-size:80%">';
+    $divend = '</div>';
+
+    # checks if figure line exists
+    $fig = `fgrep '![' $mkname`;
+    chomp($fig);
+    if (length($fig) > 0){
+      print STDOUT "  adding explicit figure captions\n";
+      # gets file text
+      open(FILE,"<$mkname") or die "Couldn't open file: $mkname";
+      @text = <FILE>;
+      close(FILE);
+
+      my @newtext;
+      $do_parse = 0;
+      foreach $line (@text){
+        $caption = '';
+        # checks if we need to parse for figure caption
+        # markdown figure format: ![caption text](figure.jpg)
+        if ($line =~ /\!\[/ ){ $do_parse = 1;}
+        if ($do_parse == 1){
+          #print STDOUT "  parsing line: $line\n";
+          $newline = '';
+          $offset = 0;
+          # startindex
+          $istart = index($line,'![',$offset);
+          while ($istart != -1){
+            $do_parse = 1;
+            # endindex
+            $iend = index($line,'](',$istart+2);
+            # gets caption
+            if ($iend >= 0){
+              # caption on single line
+              $caption = substr($line,$istart+2,$iend-$istart-2);
+              $do_parse = 0;
+              #print STDOUT "  caption: $caption\n";
+              # adds div-section to newline
+              # preprending text
+              $newline .= substr($line,$offset,$istart-$offset);
+              # figure text
+              $offset = index($line,')',$iend+2) + 1;
+              $newline .= substr($line,$istart,$offset-$istart+1);
+              # div-section
+              if (length($caption) > 0){ $newline .= $divstart . $caption . $divend; }
+              # finishes if no additional figures on line
+              $istart = index($line,'![',$offset); 
+              if ($istart < 0){
+                # finishes line
+                $newline .= substr($line,$offset,length($line)-$offset+1);
+              }
+              #print STDOUT "  newline: $newline\n"; 
+            } else {
+              # caption starts (multiple lines)
+              $caption = substr($line,$istart+2,length($line)-$istart-1); 
+              $newline .= substr($line,$offset,length($line)-$offset+1);
+              $offset = length($line);
+            }
+            # additional figure on same line
+            $istart = index($line,'![',$offset);
+            if ($istart >=0 && $iend < 0){ die "parsing caption error: $istart, $iend, $offset -- $caption on line $line\n";}
+          }
+          # checks if we have to continue parsing
+          if ($do_parse == 1){
+            # will likely not occur, since pandoc puts whole figure-syntax on single line
+            #print STDOUT "  still parsing: $caption\n";
+            # endindex
+            $iend = index($line,'](',$offset);
+            if ($iend >= 0){
+              # caption finished on new line
+              $caption .= substr($line,0,$iend);
+              $do_parse = 0;
+              #print STDOUT "  multiple caption: $caption\n";
+              # figure text
+              $offset = index($line,')',$iend+2) + 1;
+              $newline .= substr($line,0,$offset+1);
+              # div-section
+              if (length($caption) > 0){ $newline .= $divstart . $caption . $divend; }
+              # finishes line
+              $newline .= substr($line,$offset,length($line)-$offset+1);
+              #print STDOUT "  multiple newline: $newline\n";  
+            }else{
+              # caption continues
+              $caption .= $line;
+              $newline = $line;
+            }
+          }
+          # replaces text line
+          push(@newtext,$newline);
+        }else{
+          # adds original text line
+          push(@newtext,$line);
+        }
+      }
+      # replaces text
+      #system("cp -v $mkname $mkname.org"); 
+      open(FILE,">$mkname");
+      print FILE @newtext;
+      close(FILE);      
+    }
+
+    # small tweaks for single pages
+    if ($filename =~ /03_running_the_mesher/){
+      # adds nex entry to table
+      print STDOUT "  small file tweak\n";
+      # gets file text
+      open(FILE,"<$mkname") or die "Couldn't open file: $mkname";
+      @text = <FILE>;
+      close(FILE);
+      # replaces table line
+      $str_old = '<span>`NPROC_XI`</span> \| processors \|   ';
+      $str_new = '<span>`NPROC_XI`</span> | processors | `NEX_XI`';
+      for(@text){ s:$str_old:$str_new:g };
+      # replaces figure line
+      $i = 0;
+      foreach $line (@text){
+        if ($line =~ /figures\/mpi\_slices\.pdf/){ 
+          ($divstring) = $line =~ /<div(.*)<\/div>/;
+          #print STDOUT "  div string: $divstring\n";
+          $newline = '![](figures/mpi_slices.pdf) ![](figures/fullmesh_18.pdf) ';
+          # next line already contains figure div-section
+          #$newline .= '<div' . $divstring . '</div>';
+          $text[$i] = $newline;
+        }
+        $i++;
+      }
+      # updates file content
+      open(FILE,">$mkname") or die "Couldn't open file: $mkname";
+      print FILE @text;
+      close(FILE);
     }
   }
 

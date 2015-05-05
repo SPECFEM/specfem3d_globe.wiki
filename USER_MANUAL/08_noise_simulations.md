@@ -37,42 +37,40 @@ Proper parameters in those ‘old’ input files are not enough for noise simula
 
 -   As usual, we first configure the software package using:
 
-    `./configure FC=ifort MPIFC=mpif90`
+        ./configure FC=ifort MPIFC=mpif90
 
 -   Next, we need to compile the source code using:
 
-    `make xmeshfem3D`
-
-    `make xspecfem3D`
+        make xmeshfem3D
+        make xspecfem3D
 
     Before compilation, the `DATA/Par_file` must be specified correctly, e.g., `NOISE_TOMOGRAPHY` shouldn’t be zero; `RECORD_LENGTH_IN_MINUTES`, `NEX_XI` and `NEX_ETA` must be what you want in your real simulations. Otherwise you may get wrong informations which will cause problems later. (it is good to always re-complie the code before you run simulations)
 
 -   After compiling, you will find two important numbers besides the needed executables:
 
-    `number of time steps = 31599`
-
-    `time_stepping of the solver will be: 0.19000`
+        number of time steps = 31599
+        time_stepping of the solver will be: 0.19000
 
     The first number will be denoted as `NSTEP` from now on, and the second one as `dt`. The two numbers are essential to calculate the ensemble-averaged noise spectrum from either Peterson’s noise model or just a simple flat power spectrum (corresponding to 1-bit preprocessing). Should you miss the two numbers, you can run `./xcreate_header_file` to bring them up again (with correct `DATA/Par_file`!). FYI, `NSTEP` is determined by `RECORD_LENGTH_IN_MINUTES` in `DATA/Par_file`, which is automatically doubled in noise simulations; whereas `dt` is derived from `NEX_XI` and `NEX_ETA`, or in other words your element sizes.
 
 -   A Matlab script is provided to generate the ensemble-averaged noise spectrum.
 
-    `EXAMPLES/noise_examples/NOISE_TOMOGRAPHY.m` (main program)
-    `EXAMPLES/noise_examples/PetersonNoiseModel.m`
+        EXAMPLES/noise_examples/NOISE_TOMOGRAPHY.m  (main program)
+        EXAMPLES/noise_examples/PetersonNoiseModel.m
 
     In Matlab, simply run:
 
-    `NOISE_TOMOGRAPHY(NSTEP, dt, Tmin, Tmax, NOISE_MODEL)`
+        NOISE_TOMOGRAPHY(NSTEP, dt, Tmin, Tmax, NOISE_MODEL)
 
     `NSTEP` and `dt` have been given when compiling the specfem3D source code; `Tmin` and `Tmax` correspond to the period range you are interested in; `NOISE_MODEL` denotes the noise model you will be using. Details can be found in the Matlab script.
 
     After running the Matlab script, you will be given the following information (plus a figure in Matlab):
 
-    `*************************************************************`
-    `the source time function has been saved in:`
-    `/data2/yangl/3D_NOISE/S_squared` (note this path must be different)
-    `S_squared should be put into directory:`
-    `./NOISE_TOMOGRAPHY/ in the SPECFEM3D_GLOBE package`
+        *************************************************************
+        the source time function has been saved in:
+        /data2/yangl/3D_NOISE/S_squared         (note this path must be different)
+        S_squared should be put into directory:
+        ./NOISE_TOMOGRAPHY/ in the SPECFEM3D_GLOBE package
 
     In other words, the Matlab script creates a file called `S_squared`, which is the first ‘new’ input file we encounter for noise simulations.
 
@@ -97,19 +95,22 @@ Proper parameters in those ‘old’ input files are not enough for noise simula
 As discussed in Tromp et al. (2010), it takes three simulations to obtain one contribution of the ensemble sensitivity kernels:
 
 -   Step 1: simulation for generating wavefield
-    `SIMULATION_TYPE=1`
-    `NOISE_TOMOGRAPHY=1`
-    `SAVE_FORWARD` not used, can be either .true. or .false.
+
+        SIMULATION_TYPE = 1
+        NOISE_TOMOGRAPHY = 1
+        SAVE_FORWARD  not used, can be either .true. or .false.
 
 -   Step 2: simulation for ensemble forward wavefield
-    `SIMULATION_TYPE=1`
-    `NOISE_TOMOGRAPHY=2`
-    `SAVE_FORWARD=.true.`
+
+        SIMULATION_TYPE = 1
+        NOISE_TOMOGRAPHY = 2
+        SAVE_FORWARD = .true.
 
 -   Step 3: simulation for ensemble adjoint wavefield and sensitivity kernels
-    `SIMULATION_TYPE=3`
-    `NOISE_TOMOGRAPHY=3`
-    `SAVE_FORWARD=.false.`
+
+        SIMULATION_TYPE = 3
+        NOISE_TOMOGRAPHY = 3
+        SAVE_FORWARD = .false.
 
     Note Step 3 is an adjoint simulation, please refer to previous chapters on how to prepare adjoint sources and other necessary files, as well as how adjoint simulations work.
 
@@ -117,7 +118,7 @@ It’s better to run the three steps continuously within the same job, otherwise
 
 ### Post-simulation
 
-After those simulations, you have all stuff you need, either in the `OUTPUT_FILES` or in the directory specified by `LOCAL_PATH` in `DATA/Par_file` (most probably on local nodes). Collect whatever you want from the local nodes to your workstation, and then visualize them. This process is the same as what you may have done for regular earthquake simulations. Refer Chapter [cha:graphics] if you have problems.
+After those simulations, you have all stuff you need, either in the `OUTPUT_FILES` or in the directory specified by `LOCAL_PATH` in `DATA/Par_file` (most probably on local nodes). Collect whatever you want from the local nodes to your workstation, and then visualize them. This process is the same as what you may have done for regular earthquake simulations. Refer Chapter [cha:graphics] if you have problems.
 
 Simply speaking, two outputs are the most interesting: the simulated ensemble cross correlations and one contribution of the ensemble sensitivity kernels.
 
@@ -134,11 +135,9 @@ In order to illustrate noise simulations in an easy way, three examples are prov
 
 The three examples can be executed using (in directory `EXAMPLES/noise_examples/`):
 
-`./run_this_example.sh regional`
-
-`./run_this_example.sh global_short`
-
-`./run_this_example.sh global_long`
+    ./run_this_example.sh regional
+    ./run_this_example.sh global_short
+    ./run_this_example.sh global_long
 
 Each corresponds to one example, but they are pretty similar.
 
@@ -149,9 +148,7 @@ Finally, note again that those examples show only one contribution of the ensemb
 References
 ----------
 
-Tromp, Jeroen, Yang Luo, Shravan Hanasoge, and Daniel Peter. 2010. “Noise Cross-Correlation Sensitivity Kernels.” *Geophys. J. Int.* 183: 791–819. doi:[10.1111/j.1365-246X.2010.04721.x][].
-
-  [10.1111/j.1365-246X.2010.04721.x]: http://dx.doi.org/10.1111/j.1365-246X.2010.04721.x
+Tromp, Jeroen, Yang Luo, Shravan Hanasoge, and Daniel Peter. 2010. “Noise Cross-Correlation Sensitivity Kernels.” *Geophys. J. Int.* 183: 791–819. doi:[10.1111/j.1365-246X.2010.04721.x](http://dx.doi.org/10.1111/j.1365-246X.2010.04721.x).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

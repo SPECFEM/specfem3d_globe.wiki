@@ -17,13 +17,13 @@ Configuring and compiling the source code
 
 To get the SPECFEM3D\_GLOBE software package, type this:
 
-git clone –recursive –branch devel https://github.com/geodynamics/specfem3d\_globe.git
+    git clone --recursive --branch devel https://github.com/geodynamics/specfem3d_globe.git
 
 We recommend that you add <span>`ulimit -S -s unlimited`</span> to your <span>`.bash_profile`</span> file and/or <span>`limit stacksize unlimited `</span> to your <span>`.cshrc`</span> file to suppress any potential limit to the size of the Unix stack.
 
 Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler and MPI package (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
 
-./configure FC=ifort MPIFC=mpif90
+    ./configure FC=ifort MPIFC=mpif90
 
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
@@ -38,7 +38,7 @@ You will probably need to install `XCODE`.
 
 When compiling on an IBM machine with the `xlf` and `xlc` compilers, we suggest running the `configure` script with the following options:
 
-`./configure FC=xlf90_r MPIFC=mpif90 CC=xlc_r CFLAGS=-O3 -q64 FCFLAGS=-O3 -q64`.
+    ./configure FC=xlf90_r MPIFC=mpif90 CC=xlc_r CFLAGS="-O3 -q64" FCFLAGS="-O3 -q64"
 
 On SGI systems, `flags.guess` automatically informs `configure` to insert “`TRAP_FPE=OFF`” into the generated `Makefile` in order to turn underflow trapping off.
 
@@ -52,7 +52,9 @@ Fortran compiler command name. By default, `configure` will execute the command 
 <span>`MPIFC`</span>  
 MPI Fortran command name. The default is `mpif90`. This must correspond to the same underlying compiler specified by `FC`; otherwise, you will encounter compilation or link errors when you attempt to build the code. If you are unsure about this, it is usually safe to set both `FC` and `MPIFC` to the MPI compiler command for your system:
 
-./configure FC=mpif90 MPIFC=mpif90
+    ./configure FC=mpif90 MPIFC=mpif90
+
+<!-- -->
 
 <span>`FLAGS_CHECK`</span>  
 Compiler flags.
@@ -90,19 +92,19 @@ SPECFEM now supports OpenCL and NVidia Cuda GPU acceleration.
 
 OpenCL can be enabled with the `–with-opencl` flag, and the compilation can be controlled through three variables: `OCL_LIB=`, `OCL_INC=` and `OCL_GPU_FLAGS=`.
 
-`./configure –with-opencl OCL_LIB= OCL_INC= OCL_GPU_FLAGS= ..`
+    ./configure --with-opencl OCL_LIB= OCL_INC= OCL_GPU_FLAGS=..
 
 Cuda configuration can be enabled with `–with-cuda` flag and `CUDA_FLAGS=`, `CUDA_LIB=`, `CUDA_INC=` and ` MPI_INC=` variables.
 
-`./configure –with-cuda=cuda5 CUDA_FLAGS= CUDA_LIB= CUDA_INC= MPI_INC= ..`
+    ./configure --with-cuda=cuda5 CUDA_FLAGS= CUDA_LIB= CUDA_INC= MPI_INC= ..
 
 Both environments can be compiled simultaneously by merging these two lines.
 
 For the runtime configuration, the `GPU_MODE` flag must be set to `.true.`. In addition, we use three parameters to select the environments and GPU:
 
-`GPU_RUNTIME = 0|1|2`
-`GPU_PLATFORM = filter|*`
-`GPU_DEVICE = filter|*`
+    GPU_RUNTIME = 0|1|2
+    GPU_PLATFORM = filter|*
+    GPU_DEVICE = filter|*
 
 `GPU_RUNTIME` sets the runtime environments: \(2\) for OpenCL, \(1\) for Cuda and 0 for compile-time decision (hence, SPECFEM should have been compiled with only one of `–with-opencl` or `–with-cuda`).
 
@@ -127,8 +129,8 @@ Compiling on an IBM BlueGene
 
 Edit file `flags.guess` and put this for `FLAGS_CHECK`:
 
-`-g -qfullpath -O2 -qsave -qstrict -qtune=qp -qarch=qp -qcache=auto -qhalt=w`
-`-qfree=f90 -qsuffix=f=f90 -qlanglvl=95pure -Q -Q+rank,swap_all -Wl,-relax`
+    -g -qfullpath -O2 -qsave -qstrict -qtune=qp -qarch=qp -qcache=auto -qhalt=w \
+      -qfree=f90 -qsuffix=f=f90 -qlanglvl=95pure -Q -Q+rank,swap_all -Wl,-relax
 
 The most relevant are the -qarch and -qtune flags, otherwise if these flags are set to “auto” then they are wrongly assigned to the architecture of the frond-end node, which is different from that on the compute nodes. You will need to set these flags to the right architecture for your BlueGene compute nodes, which is not necessarily “qp”; ask your system administrator. On some machines if is necessary to use -O2 in these flags instead of -O3 due to a compiler bug of the XLF version installed. We thus suggest to first try -O3, and then if the code does not compile or does not run fine then switch back to -O2. The debug flags (-g, -qfullpath) do not influence performance but are useful to get at least some insights in case of problems.
 
@@ -136,23 +138,26 @@ Before running `configure`, select the XL Fortran compiler by typing `module loa
 
 Then, to configure the code, type this:
 
-`./configure FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r LOCAL_PATH_IS_ALSO_GLOBAL=true`
+    ./configure FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r LOCAL_PATH_IS_ALSO_GLOBAL=true
 
 To compile the code on an IBM BlueGene, Laurent Léger from IDRIS, France, suggests the following: compile the code with
 
-` FLAGS_CHECK="-O3 -qsave -qstrict -qtune=auto -qarch=450d -qcache=auto ` ` -qfree=f90 -qsuffix=f=f90 -g -qlanglvl=95pure -qhalt=w -Q -Q+rank,swap_all -Wl,-relax"`
+    FLAGS\_CHECK="-O3 -qsave -qstrict -qtune=auto -qarch=450d -qcache=auto \
+      -qfree=f90 -qsuffix=f=f90 -g -qlanglvl=95pure -qhalt=w -Q -Q+rank,swap_all -Wl,-relax"
 
 Option “-Wl,-relax” must be added on many (but not all) BlueGene systems to be able to link the binaries `xmeshfem3D` and `xspecfem3D` because the final link step is done by the GNU `ld` linker even if one uses `FC=bgxlf90_r, MPIFC=mpixlf90_r` and `CC=bgxlc_r` to create all the object files. On the contrary, on some BlueGene systems that use the native AIX linker option “-Wl,-relax” can lead to problems and must be suppressed from `flags.guess`.
 
 One then just needs to pass the right commands to the `configure` script:
 
-` ./configure –prefix=/path/to/SPECFEM3DG_SP –host=Babel –build=BGP ` ` FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r ` ` LOCAL_PATH_IS_ALSO_GLOBAL=false`
+    ./configure --prefix=/path/to/SPECFEM3DG_SP --host=Babel --build=BGP \
+          FC=bgxlf90_r MPIFC=mpixlf90_r CC=bgxlc_r  \
+          LOCAL_PATH_IS_ALSO_GLOBAL=false
 
 This trick can be useful for all hosts on which one needs to cross-compile.
 
 On BlueGene, one also needs to run the `xcreate_header_file` binary file manually rather than in the Makefile:
 
-`bgrun -np 1 -mode VN -exe ./bin/xcreate_header_file`
+    bgrun -np 1 -mode VN -exe ./bin/xcreate_header_file
 
 Using a cross compiler
 ----------------------

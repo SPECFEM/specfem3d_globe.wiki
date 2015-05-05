@@ -16,10 +16,10 @@ In this section we explain how to change the crustal, mantle, or inner core mode
 Changing the Crustal Model
 --------------------------
 
-The 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000) is superimposed onto the mesh by the subroutine `model_crust` 
+The 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000) is superimposed onto the mesh by the subroutine `model_crust`
 `.f90`. To accomplish this, the flag `CRUSTAL`, set in the subroutine `get_model_parameters.f90`, is used to indicate a 3D crustal model. When this flag is set to `.true.`, the crust on top of the 1D reference model (PREM, IASP91, or AK135F\_NO\_MUD) is removed and replaced by extending the mantle. The 3D crustal model is subsequently overprinted onto the crust-less 1D reference model. The call to the 3D crustal routine is of the form
 
-call model\_crust(lat,lon,r,vp,vs,rho,moho,foundcrust,CM\_V,elem\_in\_crust)
+    call model_crust(lat,lon,r,vp,vs,rho,moho,foundcrust,CM_V,elem_in_crust)
 
 Input to this routine consists of:
 
@@ -55,39 +55,22 @@ Fortran structure that contains the parameters, variables and arrays that descri
 <span>`elem_in_crust`</span>  
 Logical that is used to force the routine to return crustal values, even if the location would be below the crust.
 
-All output needs to be non-dimensionalized according to the convention summarized in Appendix [cha:Non-Dimensionalization-Conventions]. You can replace this subroutine by your own routine *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required, properly non-dimensionalized output.
+All output needs to be non-dimensionalized according to the convention summarized in Appendix [cha:Non-Dimensionalization-Conventions]. You can replace this subroutine by your own routine *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required, properly non-dimensionalized output.
 
 Part of the file `model_crust.f90` is the subroutine `model_crust_broadcast`. The call to this routine takes argument `CM_V` and is used to once-and-for-all read in the databases related to Crust2.0 and broadcast the model to all parallel processes. If you replace the file `model_crust.f90` with your own implementation, you *must* provide a `model_crust_broadcast` routine, even if it does nothing. Model constants and variables read by the routine `model_crust_broadcast` are passed to the subroutine `read_crust_model` through the structure `CM_V`. An alternative crustal model could use the same construct. Please feel free to contribute subroutines for new models and send them to us so that they can be included in future releases of the software.
 
 > **NOTE:** If you decide to create your own version of file `model_crust.f90`, you must add calls to `MPI_BCAST` in the subroutine `model_crust_broadcast` after the call to the `read_crust_model` subroutine that reads the isotropic mantle model once and for all in the mesher. This is done in order to read the (potentially large) model data files on the master node (which is the processor of rank 0 in our code) only and then send a copy to all the other nodes using an MPI broadcast, rather than using an implementation in which all the nodes would read the same model data files from a remotely-mounted home file system, which could create a bottleneck on the network in the case of a large number of nodes. For example, in the current call to that routine from `model_crust.f90,` we write:
-
-<span>! the variables read are declared and stored in structure CM\_V     </span>
-
-<span>  if(myrank == 0) call read\_crust\_model(CM\_V) </span>
-
-<span>! broadcast the information read on the master to the nodes     </span>
-
-<span>  call MPI\_BCAST(CM\_V%thlr,NKEYS\_CRUST<span>\*</span>NLAYERS\_CRUST,MPI\_DOUBLE\_PRECISION,</span>
-
-<span>                   0,MPI\_COMM\_WORLD,ier)     </span>
-
-<span>  call MPI\_BCAST(CM\_V%velocp,NKEYS\_CRUST<span>\*</span>NLAYERS\_CRUST,MPI\_DOUBLE\_PRECISION,</span>
-
-<span>                   0,MPI\_COMM\_WORLD,ier)     </span>
-
-<span>  call MPI\_BCAST(CM\_V%velocs,NKEYS\_CRUST<span>\*</span>NLAYERS\_CRUST,MPI\_DOUBLE\_PRECISION,</span>
-
-<span>                   0,MPI\_COMM\_WORLD,ier)     </span>
-
-<span>  call MPI\_BCAST(CM\_V%dens,NKEYS\_CRUST<span>\*</span>NLAYERS\_CRUST,MPI\_DOUBLE\_PRECISION,</span>
-
-<span>                   0,MPI\_COMM\_WORLD,ier)     </span>
-
-<span>  call MPI\_BCAST(CM\_V%abbreviation,NCAP\_CRUST<span>\*</span>NCAP\_CRUST,MPI\_CHARACTER,</span>
-
-<span>                   0,MPI\_COMM\_WORLD,ier)     </span>
-
-<span>  call MPI\_BCAST(CM\_V%code,2<span>\*</span>NKEYS\_CRUST,MPI\_CHARACTER,0,MPI\_COMM\_WORLD,ier) </span>
+>
+>     ! the variables read are declared and stored in structure CM_V
+>       if(myrank == 0) call read_crust_model(CM_V)
+>       
+>     ! broadcast the information read on the master to the nodes
+>       call MPI_BCAST(CM_V%thlr,NKEYS_CRUST*NLAYERS_CRUST,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(CM_V%velocp,NKEYS_CRUST*NLAYERS_CRUST,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(CM_V%velocs,NKEYS_CRUST*NLAYERS_CRUST,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(CM_V%dens,NKEYS_CRUST*NLAYERS_CRUST,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(CM_V%abbreviation,NCAP_CRUST*NCAP_CRUST,MPI_CHARACTER,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(CM_V%code,2*NKEYS_CRUST,MPI_CHARACTER,0,MPI_COMM_WORLD,ier)
 
 Changing the Mantle Model
 -------------------------
@@ -98,7 +81,7 @@ This section discusses how to change isotropic and anisotropic 3D mantle models.
 
 The 3D mantle model S20RTS (Ritsema, <span>Van Heijst</span>, and Woodhouse 1999) is superimposed onto the mantle mesh by the subroutine `model_s20rts.f90`. The call to this subroutine is of the form
 
-call model\_s20rts(radius,theta,phi,dvs,dvp,drho,D3MM\_V) 
+    call model_s20rts(radius,theta,phi,dvs,dvp,drho,D3MM_V)
 
 Input to this routine consists of:
 
@@ -130,48 +113,30 @@ You can replace the `model_s20rts.f90` file with your own version *provided you 
 Part of the file `model_s20rts.f90` is the subroutine `model_s20rts_broadcast`. The call to this routine takes argument` D3MM_V` and is used to once-and-for-all read in the databases related to S20RTS. If you replace the file `model_s20rts.f90` with your own implementation, you *must* provide a `model_s20rts_broadcast` routine, even if it does nothing. Model constants and variables read by the routine `model_s20rts_broadcast` are passed to the subroutine `read_model_s20rts` through the structure `D3MM_V.` An alternative mantle model should use the same construct.
 
 > **NOTE:** If you decide to create your own version of file `model_s20rts.f90`, you must add calls to `MPI_BCAST` in the subroutine `model_s20rts_broadcast` after the call to the `read_model_s20rts` subroutine that reads the isotropic mantle model once and for all in the mesher. This is done in order to read the (potentially large) model data files on the master node (which is the processor of rank 0 in our code) only and then send a copy to all the other nodes using an MPI broadcast, rather than using an implementation in which all the nodes would read the same model data files from a remotely-mounted home file system, which could create a bottleneck on the network in the case of a large number of nodes. For example, in the current call to that routine from `model_s20rts.f90,` we write:
-
-<span>! the variables read are declared and stored in structure D3MM\_V</span>
-
-<span>  if(myrank == 0) call read\_model\_s20rts(D3MM\_V) </span>
-
-<span>! broadcast the information read on the master to the nodes       </span>
-
-<span>  call MPI\_BCAST(D3MM\_V%dvs\_a,(NK+1)<span>\*</span>(NS+1)<span>\*</span>(NS+1),MPI\_DOUBLE\_PRECISION,</span>
-
-<span>          0,MPI\_COMM\_WORLD,ier)</span>
-
-<span>  call MPI\_BCAST(D3MM\_V%dvs\_b,(NK+1)<span>\*</span>(NS+1)<span>\*</span>(NS+1),MPI\_DOUBLE\_PRECISION,</span>
-
-<span>          0,MPI\_COMM\_WORLD,ier)</span>
-
-<span>  call MPI\_BCAST(D3MM\_V%dvp\_a,(NK+1)<span>\*</span>(NS+1)<span>\*</span>(NS+1),MPI\_DOUBLE\_PRECISION,</span>
-
-<span>          0,MPI\_COMM\_WORLD,ier)</span>
-
-<span>  call MPI\_BCAST(D3MM\_V%dvp\_b,(NK+1)<span>\*</span>(NS+1)<span>\*</span>(NS+1),MPI\_DOUBLE\_PRECISION,</span>
-
-<span>          0,MPI\_COMM\_WORLD,ier)      </span>
-
-<span>  call MPI\_BCAST(D3MM\_V%spknt,NK+1,MPI\_DOUBLE\_PRECISION,0,MPI\_COMM\_WORLD,ier)       </span>
-
-<span>  call MPI\_BCAST(D3MM\_V%qq0,(NK+1)<span>\*</span>(NK+1),MPI\_DOUBLE\_PRECISION,0,MPI\_COMM\_WORLD,ier) </span>
-
-<span>  call MPI\_BCAST(D3MM\_V%qq,3<span>\*</span>(NK+1)<span>\*</span>(NK+1),MPI\_DOUBLE\_PRECISION,0,MPI\_COMM\_WORLD,ier) </span>
+>
+>     ! the variables read are declared and stored in structure D3MM_V
+>       if(myrank == 0) call read_model_s20rts(D3MM_V)
+>
+>     ! broadcast the information read on the master to the nodes
+>       call MPI_BCAST(D3MM_V%dvs_a,(NK+1)*(NS+1)*(NS+1),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(D3MM_V%dvs_b,(NK+1)*(NS+1)*(NS+1),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(D3MM_V%dvp_a,(NK+1)*(NS+1)*(NS+1),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(D3MM_V%dvp_b,(NK+1)*(NS+1)*(NS+1),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(D3MM_V%spknt,NK+1,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(D3MM_V%qq0,(NK+1)*(NK+1),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(D3MM_V%qq,3*(NK+1)*(NK+1),MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
 
 ### Anisotropic Models
 
 Three-dimensional anisotropic mantle models may be superimposed on the mesh based upon the subroutine
 
-model\_aniso\_mantle.f90
+    model_aniso_mantle.f90
 
 The call to this subroutine is of the form
 
-call model\_aniso\_mantle(r,theta,phi,rho, & 
-
-    c11,c12,c13,c14,c15,c16,c22,c23,c24,c25,c26, & 
-
-    c33,c34,c35,c36,c44,c45,c46,c55,c56,c66,AMM\_V) 
+    call model_aniso_mantle(r,theta,phi,rho, &
+             c11,c12,c13,c14,c15,c16,c22,c23,c24,c25,c26, &
+             c33,c34,c35,c36,c44,c45,c46,c55,c56,c66,AMM_V)
 
 Input to this routine consists of:
 
@@ -198,34 +163,27 @@ Fortran structure that contains the parameters, variables and arrays that descri
 You can replace the `model_aniso_mantle.f90` file by your own version *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required relative output. Part of the file `model_aniso_mantle.f90` is the subroutine `model_aniso_mantle_broadcast`. The call to this routine takes argument `AMM_V` and is used to once-and-for-all read in the static databases related to the anisotropic model. When you choose to replace the file `model_aniso_mantle.f90` with your own implementation you *must* provide a `model_aniso_mantle_broadcast` routine, even if it does nothing. Model constants and variables read by the routine `model_aniso_mantle_broadcast` are passed through the structure `AMM_V`. An alternative anisotropic mantle model should use the same construct.
 
 > **NOTE:** If you decide to create your own version of file `model_aniso_mantle.f90`, you must add calls to `MPI_BCAST` in file `model_aniso_mantle.f90` after the call to the `read_aniso_mantle_model` subroutine that reads the anisotropic mantle model once and for all in the mesher. This is done in order to read the (potentially large) model data files on the master node (which is the processor of rank 0 in our code) only and then send a copy to all the other nodes using an MPI broadcast, rather than using an implementation in which all the nodes would read the same model data files from a remotely-mounted home file system, which could create a bottleneck on the network in the case of a large number of nodes. For example, in the current call to that routine from `model_aniso_mantle.f90,` we write:
+>
+>     ! the variables read are declared and stored in structure AMM_V
+>       if(myrank == 0) call read_aniso_mantle_model(AMM_V)
+>
+>     ! broadcast the information read on the master to the nodes
+>       call MPI_BCAST(AMM_V%npar1,1,MPI_INTEGER,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(AMM_V%beta,14*34*37*73,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
+>       call MPI_BCAST(AMM_V%pro,47,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
 
-<span>! the variables read are declared and stored in structure AMM\_V</span>
-
-<span>  if(myrank == 0) call read\_aniso\_mantle\_model(AMM\_V)</span>
-
-<span>! broadcast the information read on the master to the nodes</span>
-
-<span>  call MPI\_BCAST(AMM\_V%npar1,1,MPI\_INTEGER,0,MPI\_COMM\_WORLD,ier)    </span>
-
-<span>  call MPI\_BCAST(AMM\_V%beta,14<span>\*</span>34<span>\*</span>37<span>\*</span>73,MPI\_DOUBLE\_PRECISION,0,MPI\_COMM\_WORLD,ier)</span>
-
-<span>  call MPI\_BCAST(AMM\_V%pro,47,MPI\_DOUBLE\_PRECISION,0,MPI\_COMM\_WORLD,ier)</span>
-
-Rotation of the anisotropic tensor elements from one coordinate system to another coordinate system may be accomplished based upon the subroutine `rotate_aniso_tensor`. Use of this routine requires understanding the coordinate system used in `SPECFEM3D_GLOBE`, as discussed in Appendix [cha:Reference-Frame-Convention].
+Rotation of the anisotropic tensor elements from one coordinate system to another coordinate system may be accomplished based upon the subroutine `rotate_aniso_tensor`. Use of this routine requires understanding the coordinate system used in `SPECFEM3D_GLOBE`, as discussed in Appendix [cha:Reference-Frame-Convention].
 
 ### Point-Profile Models
 
 In order to facilitate the use of your own specific mantle model, you can choose `PPM` as model in the `DATA/Par_file` file and supply your own model as an ASCII-table file. These generic models are given as depth profiles at a specified lon/lat location and a perturbation (in percentage) with respect to the shear-wave speed values from PREM. The ASCII-file should have a format like:
 
-<span>\#lon(deg), lat(deg), depth(km), Vs-perturbation wrt PREM(%), Vs-PREM (km/s)</span>
+    #lon(deg), lat(deg), depth(km), Vs-perturbation wrt PREM(%), Vs-PREM (km/s)
+     -10.00000       31.00000       40.00000      -1.775005       4.400000
+     -10.00000       32.00000       40.00000      -1.056823       4.400000
+     ...
 
-<span>-10.00000 31.00000 40.00000 -1.775005 4.400000</span>
-
-<span>-10.00000 32.00000 40.00000 -1.056823 4.400000</span>
-
-<span>...</span>
-
-where the first line is a comment line and all following ones are specifying the Vs-perturbation at a lon/lat location and a given depth. The last entry on each line is specifying the absolute value of Vs (however this value is only given as a supplementary information and not used any further). The background model is PREM with a transverse isotropic layer between Moho and 220 km depth. The specified Vs-perturbations are added as isotropic perturbations. Please see the file `DATA/PPM/README` for more informations how to setup the directory `DATA/PPM` to use your own ASCII-file.
+where the first line is a comment line and all following ones are specifying the Vs-perturbation at a lon/lat location and a given depth. The last entry on each line is specifying the absolute value of Vs (however this value is only given as a supplementary information and not used any further). The background model is PREM with a transverse isotropic layer between Moho and 220 km depth. The specified Vs-perturbations are added as isotropic perturbations. Please see the file `DATA/PPM/README` for more informations how to setup the directory `DATA/PPM` to use your own ASCII-file.
 
 To change the code behavior of these PPM-routines, please have a look at the implementation in the source code file `model_ppm.f90` and set the flags and scaling factors as needed for your purposes. Perturbations in density and Vp may be scaled to the given Vs-perturbations with constant scaling factors by setting the appropriate values in this source code file. In case you want to change the format of the input ASCII-file, see more details in the Appendix [cha:Troubleshooting].
 
@@ -234,7 +192,7 @@ Anelastic Models
 
 Three-dimensional anelastic (attenuation) models may be superimposed onto the mesh based upon your subroutine . `model_atten3D.f90`. The call to this routine would be as follows
 
-call model\_atten3D(radius, colatitude, longitude, Qmu, QRFSI12\_Q, idoubling)
+    call model_atten3D(radius, colatitude, longitude, Qmu, QRFSI12_Q, idoubling)
 
 Input to this routine consists of:
 
@@ -260,7 +218,7 @@ Shear wave quality factor: \(0<Q_{\mu}<5000\)
 
 A 3-D attenuation model QRFSI12 (Dalton, Ekström, and Dziewoński 2008) is provided, as well as 1-D models with a PREM and a 1DREF attenuation structure. By default the PREM attenuation model is taken, using the routine `model_attenuation_1D_PREM`, found in `model_attenuation.f90`.
 
-To create your own three-dimensional attenuation model, you add your model using a routine like the  
+To create your own three-dimensional attenuation model, you add your model using a routine like the
 `model_atten3D_QRFSI12` subroutine and the example routine above as a guide and replace the call in file `meshfem3D_models.f90` to your own subroutine.
 
 Note that the resolution and maximum value of anelastic models are truncated. This speeds the construction of the standard linear solids during the meshing stage. To change the resolution, currently at one significant figure following the decimal, or the maximum value (5000), consult `constants.h`. In order to prevent unexpected results, quality factors \(Q_{\mu}\) should never be equal to 0 outside of the inner core.
@@ -270,11 +228,9 @@ References
 
 Bassin, C., G. Laske, and G. Masters. 2000. “The Current Limits of Resolution for Surface Wave Tomography in North America.” *EOS* 81: F897.
 
-Dalton, C. A., G. Ekström, and A. M. Dziewoński. 2008. “The Global Attenuation Structure of the Upper Mantle.” *J. Geophys. Res.* 113: B05317. doi:[10.1029/2006JB004394][].
+Dalton, C. A., G. Ekström, and A. M. Dziewoński. 2008. “The Global Attenuation Structure of the Upper Mantle.” *J. Geophys. Res.* 113: B05317. doi:[10.1029/2006JB004394](http://dx.doi.org/10.1029/2006JB004394).
 
 Ritsema, J., H. J. <span>Van Heijst</span>, and J. H. Woodhouse. 1999. “Complex Shear Velocity Structure Imaged Beneath Africa and Iceland.” *Science* 286: 1925–28.
-
-  [10.1029/2006JB004394]: http://dx.doi.org/10.1029/2006JB004394
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

@@ -7,7 +7,7 @@ Information for developers of the code, and for people who want to learn how the
 
 You can get a very simple 1D version of a demo code (there is one in Fortran and one in Python):
 
-git clone –recursive https://github.com/geodynamics/specfem1d.git
+    git clone --recursive https://github.com/geodynamics/specfem1d.git
 
 We also have simple 3D demo source codes that implement the SEM in a single, small program, in directory
 utils/small\_SEM\_solvers\_in\_Fortran\_and\_C\_without\_MPI\_to\_learn of the specfem3d package. They are useful to learn how the spectral-element method works, and how to write or modify a code to implement it. Also useful to test new ideas by modifying these simple codes to run some tests.
