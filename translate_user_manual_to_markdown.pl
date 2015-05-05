@@ -295,8 +295,8 @@ foreach $name (@objects) {
   # adds explicit figure captions
   if ($format =~ /markdown/ && ( $category =~ /User manual/ || $category =~ /Appendix/)){
     # figure caption sections
-    $divstart = '<div class="figcaption" style="text-align:justify;color:#9A9A9A;font-size:80%">';
-    $divend = '</div>';
+    $divstart = '<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: ';
+    $divend = '</span></div>';
 
     # checks if figure line exists
     $fig = `fgrep '![' $mkname`;
