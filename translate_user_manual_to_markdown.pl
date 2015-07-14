@@ -106,6 +106,7 @@ if ($version_cartesian == 1){
   $sidebar .= "- [[Using Git for SPECFEM]]\n";
   $sidebar .= "- [[FOR ADVANCED USERS ONLY / PLEASE DO NOT USE UNLESS YOU KNOW WHAT YOU ARE DOING / Advanced Git Topics]]\n";
   $sidebar .= "- [[Versioning Conventions]]\n";
+  $sidebar .= "- [[Merging Development Branches into Master]]\n";
 }
 
 # user manual
