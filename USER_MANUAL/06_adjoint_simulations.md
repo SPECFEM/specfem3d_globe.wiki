@@ -16,9 +16,9 @@ In the case where a specific misfit function is minimized to invert for the eart
 
 1.  **Prepare the adjoint sources** [enu:Prepare-the-adjoint]
 
-    1.  First, run a regular forward simlation (`SIMULATION_TYPE = 1` and `SAVE_FORWARD = .false.`). You can automatically set these two variables using the `UTILS/change_simulation_type.pl` script:
+    1.  First, run a regular forward simlation (`SIMULATION_TYPE = 1` and `SAVE_FORWARD = .false.`). You can automatically set these two variables using the `utils/change_simulation_type.pl` script:
 
-            UTILS/change_simulation_type.pl -f
+            utils/change_simulation_type.pl -f
 
         and then collect the recorded seismograms at all the stations given in `DATA/STATIONS`.
 
@@ -33,7 +33,7 @@ In the case where a specific misfit function is minimized to invert for the eart
     4.  Also note that since time-reversal is done in the code itself, no explicit time-reversing is needed for the preparation of the adjoint sources, i.e., the adjoint sources are in the same forward time sense as the original recorded seismograms.
 
 2.  **Set the related parameters and run the adjoint simulation**
-    In the `DATA/Par_file`, set the two related parameters to be `SIMULATION_TYPE = 2` and `SAVE_FORWARD = .false.`. More conveniently, use the scripts `UTILS/change_simulation_type.pl` to modify the `Par_file` automatically (`change_simulation_type.pl -a`). Then run the solver to launch the adjoint simulation.
+    In the `DATA/Par_file`, set the two related parameters to be `SIMULATION_TYPE = 2` and `SAVE_FORWARD = .false.`. More conveniently, use the scripts `utils/change_simulation_type.pl` to modify the `Par_file` automatically (`change_simulation_type.pl -a`). Then run the solver to launch the adjoint simulation.
 
 3.  **Collect the seismograms at the original source location**
     After the adjoint simulation has completed successfully, get the seismograms from directory `OUTPUT_FILES`.
@@ -65,13 +65,13 @@ Finite-frequency sensitivity kernels are computed in two successive simulations 
 
     The adjoint sources need to be prepared the same way as described in Section [sec:Adjoint-simulation-sources], item [enu:Prepare-the-adjoint].
 
-    -   In the case of traveltime finite-frequency kernel for one source-receiver pair, i.e., point source from the `CMTSOLUTION`, and one station in the `STATIONS_ADJOINT` list, we supply a sample program in `UTILS/adjoint_sources/traveltime` to cut a certain portion of the original displacement seismograms and convert them into the proper adjoint source to compute the finite-frequency kernel.
+    -   In the case of traveltime finite-frequency kernel for one source-receiver pair, i.e., point source from the `CMTSOLUTION`, and one station in the `STATIONS_ADJOINT` list, we supply a sample program in `utils/adjoint_sources/traveltime` to cut a certain portion of the original displacement seismograms and convert them into the proper adjoint source to compute the finite-frequency kernel.
 
         xcreate\_adjsrc\_traveltime t1 t2 ifile<span>[</span>0-5] E/N/Z-ascii-files <span>[</span>baz]
 
         where `t1` and `t2` are the start and end time of the portion you are interested in, `ifile` denotes the component of the seismograms to be used (0 for all three components, 1 for east, 2 for north, and 3 for vertical, 4 for transverse, and 5 for radial component), `E/N/Z-ascii-files` indicate the three-component displacement seismograms in the right order, and `baz` is the back-azimuth of the station from the event location. Note that `baz` is only supplied when `ifile` = 4 or 5.
 
-    -   Similarly, a sample program to compute adjoint sources for amplitude finite-frequency kernels may be found in `UTILS/adjoint_sources/amplitude` and used in the same way as described for traveltime measurements
+    -   Similarly, a sample program to compute adjoint sources for amplitude finite-frequency kernels may be found in `utils/adjoint_sources/amplitude` and used in the same way as described for traveltime measurements
 
         xcreate\_adjsrc\_amplitude t1 t2 ifile<span>[</span>0-5] E/N/Z-ascii-files <span>[</span>baz].
 

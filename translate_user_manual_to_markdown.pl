@@ -469,15 +469,55 @@ if ( $format =~ /markdown/ ){
   print FILE "\n**Table of Contents**\n\n";
   print FILE $contents;
   close(FILE);
-
-  # pages for mkdocs
-  print STDOUT "\nmkdocs configuration:\n";
-  print STDOUT "pages:\n";
-  print STDOUT "- [index.md, 'Home']\n";
-  print STDOUT $pages . "\n";
 }
 
+# mkdocs
+if ( $format =~ /markdown/ ){
+  # updates settings file for mkdocs (used by readthedocs.org site)
+  $name = "mkdocs.yml";
+  open(FILE,">$name") or die "Couldn't open file: $name";
+
+  print FILE "#\n";
+  print FILE "# readthedocs - user manual documentation for SPECFEM3D_GLOBE\n";
+  print FILE "#\n";
+  print FILE "# see: http://specfem3d-globe.readthedocs.org/\n";
+  print FILE "#\n";
+  print FILE "\n";
+  print FILE "site_name: SPECFEM3D_GLOBE\n";
+  print FILE "site_url: https://geodynamics.org/cig/software/specfem3d_globe/\n";
+  print FILE "site_description: Documentation for SPECFEM3D_GLOBE\n";
+  print FILE "\n";
+  print FILE "repo_url: https://github.com/geodynamics/specfem3d_globe\n";
+  print FILE "\n";
+  print FILE "# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978\n";
+  print FILE "# but bootstrap would be nicer...\n";
+  print FILE "theme: readthedocs\n";
+  print FILE "#theme: bootstrap\n";
+  print FILE "\n";
+  print FILE "docs_dir: ./USER_MANUAL\n";
+  print FILE "site_dir: ./site\n";
+  print FILE "\n";
+  print FILE "strict: true\n";
+  print FILE "\n";
+  print FILE "copyright: Copyright &copy; <a href=\"https://github.com/geodynamics/specfem3d_globe\">SPECFEM3D_GLOBE</a>\n";
+  print FILE "\n";
+  print FILE "pages:\n";
+  print FILE "- [index.md, 'Home']\n";
+  print FILE $pages . "\n";
+  close(FILE);
+
+  # info output for mkdocs
+  print STDOUT "\nmkdocs configuration:\n\n";
+  open(FILE,"<$name") or die("Couldn't open file: $name");
+  @text = <FILE>;
+  close(FILE);
+  print STDOUT @text;
+  print STDOUT "\n";
+}
+
+
+
 print STDOUT "\nCurrent directory is $current\n";
-print STDOUT "See files in directory $current/$outdir\n";
+print STDOUT "See files in directory $current/$outdir\n\n";
 
 

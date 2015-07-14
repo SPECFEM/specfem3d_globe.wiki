@@ -13,7 +13,7 @@ Graphics
 Meshes
 ------
 
-Use the serial code `combine_AVS_DX.f90` (type ‘`make combine_AVS_DX`’ and then ‘`xcombine_AVS_DX`’) to generate AVS output files (in AVS UCD format) or OpenDX output files showing the mesh, the MPI partition (slices), the \(\nchunks\) chunks, the source and receiver location, etc. Use the AVS UCD files `AVS_continent_boundaries.inp` and `AVS_plate_boundaries.inp` or the OpenDX files `DX_continent_boundaries.dx` and `DX_plate_boundaries.dx` (that can be created using Perl scripts located in `UTILS/Visualization/opendx_AVS`) for reference.
+Use the serial code `combine_AVS_DX.f90` (type ‘`make combine_AVS_DX`’ and then ‘`xcombine_AVS_DX`’) to generate AVS output files (in AVS UCD format) or OpenDX output files showing the mesh, the MPI partition (slices), the \(\nchunks\) chunks, the source and receiver location, etc. Use the AVS UCD files `AVS_continent_boundaries.inp` and `AVS_plate_boundaries.inp` or the OpenDX files `DX_continent_boundaries.dx` and `DX_plate_boundaries.dx` (that can be created using Perl scripts located in `utils/Visualization/opendx_AVS`) for reference.
 
 Movies
 ------
@@ -24,7 +24,7 @@ To make a surface or volume movie of the simulation, set parameters `MOVIE_SURFA
 
 ### Movie Surface
 
-When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. The files are in a fairly complicated binary format, but there are two programs provided to convert the output into more user friendly formats. The first one, `create_movie_AVS_DX.f90` outputs data in ASCII, OpenDX, AVS, or ParaView format. Run the code from the source directory (type ‘`make` `create_movie_AVS_DX`’ first) to create an input file in your format of choice. The code will prompt the user for input parameters. The second program `create_movie_GMT_global.f90` outputs ASCII xyz files, convenient for use with GMT. This codes uses significantly less memory than `create_movie_AVS_DX.f90` and is therefore useful for high resolution runs. A README file and sample Perl scripts to create movies using GMT are provided in directory `UTILS/Visualization/GMT`.
+When running `xspecfem3D` with the `MOVIE_SURFACE` flag turned on the code outputs `moviedata??????` files in the `OUTPUT_FILES` directory. The files are in a fairly complicated binary format, but there are two programs provided to convert the output into more user friendly formats. The first one, `create_movie_AVS_DX.f90` outputs data in ASCII, OpenDX, AVS, or ParaView format. Run the code from the source directory (type ‘`make` `create_movie_AVS_DX`’ first) to create an input file in your format of choice. The code will prompt the user for input parameters. The second program `create_movie_GMT_global.f90` outputs ASCII xyz files, convenient for use with GMT. This codes uses significantly less memory than `create_movie_AVS_DX.f90` and is therefore useful for high resolution runs. A README file and sample Perl scripts to create movies using GMT are provided in directory `utils/Visualization/GMT`.
 
 ![Snapshots from a global movie for the December 26, 2004, M=9.2 Sumatra-Andaman earthquake. Time runs down successive columns.](figures/geo-poster4_small.pdf)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Snapshots from a global movie for the December 26, 2004, M=9.2 Sumatra-Andaman earthquake. Time runs down successive columns.</span></div>
@@ -66,9 +66,9 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     We will only discuss the case of one source-receiver pair, i.e., the so-called banana-doughnut kernels. Although it is possible to collect the kernel files from all slices onto the front end, it usually takes up too much storage space (at least tens of gigabytes). Since the sensitivity kernels are the strongest along the source-receiver great circle path, it is sufficient to collect only the slices that are along or close to the great circle path.
 
-    A Perl script `UTILS/Visualization/Paraview/global_slice_number.pl` can help to figure out the slice numbers that lie along the great circle path (both the minor and major arcs), as well as the slice numbers required to produce a full picture of the inner core if your kernel also illuminates the inner core.
+    A Perl script `utils/Visualization/VTK_Paraview/global_slice_number.pl` can help to figure out the slice numbers that lie along the great circle path (both the minor and major arcs), as well as the slice numbers required to produce a full picture of the inner core if your kernel also illuminates the inner core.
 
-    1.  You need to first compile the utility programs provided in the `UTILS/Visualization/Paraview/`
+    1.  You need to first compile the utility programs provided in the `utils/Visualization/VTK_Paraview/`
         `global_slice_util `directory. Then copy the `CMTSOLUTION` file, `STATIONS_ADJOINT`, and `Par_file`, and run:
 
             global_slice_number.pl CMTSOLUTION STATIONS_ADJOINT Par_file
@@ -88,7 +88,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
     After obtaining the slice files, you can collect the corresponding kernel files from the given slices.
 
-    1.  To accomplish this, you can use or modify the scripts in `UTILS/collect_database `directory:
+    1.  To accomplish this, you can use or modify the scripts in `utils/collect_database `directory:
 
             copy_m(oc,ic)_globe_database.pl slice_file lsf_machine_file filename [jobid]
 
@@ -135,7 +135,7 @@ The finite-frequency kernels computed as explained in Section [sec:Adjoint-simul
 
             mesh2vtu -i file.mesh -o file.vtu
 
-    2.  Notice that this program `mesh2vtu`, in the `UTILS/Visualization/Paraview/mesh2vtu` directory, uses the VTK run-time library for its execution. Therefore, make sure you have it properly installed.
+    2.  Notice that this program `mesh2vtu`, in the `utils/Visualization/VTK_Paraview/mesh2vtu` directory, uses the VTK run-time library for its execution. Therefore, make sure you have it properly installed.
 
 5.  **Copy over the source and receiver .vtk file**
 

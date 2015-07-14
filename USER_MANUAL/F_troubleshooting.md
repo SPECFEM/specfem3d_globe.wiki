@@ -16,7 +16,7 @@ Please make sure that you have a working installation of a Fortran compiler, a C
 
       program main
       include 'mpif.h'
-      integer, parameter :: CUSTOM_MPI_TYPE = MPI_REAL 
+      integer, parameter :: CUSTOM_MPI_TYPE = MPI_REAL
       integer ier
       call MPI_INIT(ier)
       call MPI_BARRIER(MPI_COMM_WORLD,ier)
@@ -27,8 +27,8 @@ compilation fails:
 In case a compilation error like the following occurs, stating
 
       ...
-      obj/meshfem3D.o: In function `MAIN__': 
-      meshfem3D.f90:(.text+0x14): undefined reference to `_gfortran_set_std' 
+      obj/meshfem3D.o: In function `MAIN__':
+      meshfem3D.f90:(.text+0x14): undefined reference to `_gfortran_set_std'
       ...
 
 make sure you’re pointing to the right ’mpif90’ wrapper command.

@@ -21,9 +21,11 @@ To get the SPECFEM3D\_GLOBE software package, type this:
 
 We recommend that you add <span>`ulimit -S -s unlimited`</span> to your <span>`.bash_profile`</span> file and/or <span>`limit stacksize unlimited `</span> to your <span>`.cshrc`</span> file to suppress any potential limit to the size of the Unix stack.
 
-Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler and MPI package (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
+Then, to configure the software for your system, run the `configure` shell script. This script will attempt to guess the appropriate configuration values for your system. However, at a minimum, it is recommended that you explicitly specify the appropriate command names for your Fortran compiler (another option is to define FC, CC and MPIF90 in your .bash\_profile or your .cshrc file):
 
-    ./configure FC=ifort MPIFC=mpif90
+        ./configure FC=gfortran CC=gcc MPIFC=mpif90
+
+You can replace the GNU compilers above (gfortran and gcc) with other compilers if you want to; for instance for Intel ifort and icc use FC=ifort CC=icc instead.
 
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
@@ -88,41 +90,29 @@ We recommend that you ask for exclusive use of the compute nodes when running on
 Using the GPU version of the code
 ---------------------------------
 
-SPECFEM now supports OpenCL and NVidia Cuda GPU acceleration.
-
-OpenCL can be enabled with the `–with-opencl` flag, and the compilation can be controlled through three variables: `OCL_LIB=`, `OCL_INC=` and `OCL_GPU_FLAGS=`.
+SPECFEM3D\_GLOBE now supports OpenCL and NVIDIA CUDA GPU acceleration. OpenCL can be enabled with the `–with-opencl` flag, and the compilation can be controlled through three variables: `OCL_LIB=`, `OCL_INC=` and `OCL_GPU_FLAGS=`.
 
     ./configure --with-opencl OCL_LIB= OCL_INC= OCL_GPU_FLAGS=..
 
-Cuda configuration can be enabled with `–with-cuda` flag and `CUDA_FLAGS=`, `CUDA_LIB=`, `CUDA_INC=` and ` MPI_INC=` variables.
+CUDA configuration can be enabled with `–with-cuda` flag and `CUDA_FLAGS=`, `CUDA_LIB=`, `CUDA_INC=` and ` MPI_INC=` variables.
 
     ./configure --with-cuda=cuda5 CUDA_FLAGS= CUDA_LIB= CUDA_INC= MPI_INC= ..
 
-Both environments can be compiled simultaneously by merging these two lines.
-
-For the runtime configuration, the `GPU_MODE` flag must be set to `.true.`. In addition, we use three parameters to select the environments and GPU:
+Both environments can be compiled simultaneously by merging these two lines. For the runtime configuration, the `GPU_MODE` flag must be set to `.true.`. In addition, we use three parameters to select the environments and GPU:
 
     GPU_RUNTIME = 0|1|2
     GPU_PLATFORM = filter|*
     GPU_DEVICE = filter|*
 
-`GPU_RUNTIME` sets the runtime environments: \(2\) for OpenCL, \(1\) for Cuda and 0 for compile-time decision (hence, SPECFEM should have been compiled with only one of `–with-opencl` or `–with-cuda`).
+`GPU_RUNTIME`  
+sets the runtime environments: \(2\) for OpenCL, \(1\) for CUDA and 0 for compile-time decision (hence, SPECFEM should have been compiled with only one of `–with-opencl` or `–with-cuda`).
 
-`GPU_PLATFORM` and `GPU_DEVICE` are (case-insensitive) filters on the platform and device name in OpenCL, device name only in Cuda. In multiprocessor (MPI)runs, each process will pick a GPU in this filtered subset, in round-robin. The star filter (`*`) will match the first platform and all its devices.
+`GPU_PLATFORM` and `GPU_DEVICE`  
+are both (case-insensitive) filters on the platform and device name in OpenCL, device name only in CUDA. In multiprocessor (MPI)runs, each process will pick a GPU in this filtered subset, in round-robin. The star filter (`*`) will match the first platform and all its devices.
 
-`GPU_RUNTIME`, `GPU_PLATFORM` and `GPU_DEVICE` are not read if `GPU_MODE` is not activated.
+`GPU_RUNTIME`, `GPU_PLATFORM` and `GPU_DEVICE` are not read if `GPU_MODE` is not activated. Regarding the code, `–with-opencl` defines the macro-processor flag `USE_OPENCL` and `–with-cuda` defines `USE_CUDA`; and `GPU_RUNTIME` set the global variable `run_opencl` or `run_cuda`. Texture support has not been validated in OpenCL, but works as expected in CUDA.
 
-Regarding the filesystem structure, directory `src/cuda` is now called `src/gpu` and, likewise, Fortran/C wrappers are now suffixed with `_gpu` instead of `_cuda`.
-
-Regarding the code, `–with-opencl` defines the macro-processor flag `USE_OPENCL` and `–with-cuda` defines `USE_CUDA`; and `GPU_RUNTIME` set the global variable `run_opencl` or `run_cuda`.
-
-Texture support has not been validated in OpenCL, but works as expected in Cuda. The code was written and compiles, but the debugging phase remains, until we have access to an OpenCL 1.2 enabled platform.
-
-We tested the execution on examples `regional_Greece_small` and `global_s362ani_small` from the git tree, and the seismographs are identical the one generated by the original version.
-
-Note about the OpenCL version: the OpenCL calculation kernels were created by Brice Videau and Kevin Pouget from Grenoble, France, using their software package called BOAST; see:
-
-Title: BOAST: Bringing Optimization through Automatic Source-to-Source Tranformations, 2013, Videau, B, Marangozova-Martin, V, Cronsioe, J, Tokyo, Japan, Proceedings of the 7th International Symposium on Embedded Multicore/Manycore System-on-Chip (MCSoC).
+Note about the OpenCL version: the OpenCL calculation kernels were created by Brice Videau and Kevin Pouget from Grenoble, France, using their software package called BOAST (Videau, Marangozova-Martin, and Cronsioe 2013).
 
 Compiling on an IBM BlueGene
 ----------------------------
@@ -217,6 +207,13 @@ Becoming a developer of the code, or making small modifications in the source co
 ----------------------------------------------------------------------------------
 
 If you want to develop new features in the code, and/or if you want to make small changes, improvements, or bug fixes, you are very welcome to contribute. To do so, i.e. to access the development branch of the source code with read/write access (in a safe way, no need to worry too much about breaking the package, there is a robot called BuildBot that is in charge of checking and validating all new contributions and changes), please visit this Web page: <https://github.com/geodynamics/specfem3d/wiki>.
+
+To visualize the call tree (calling tree) of the source code, you can see the Doxygen tool available in directory `doc/call_trees_of_the_source_code`.
+
+References
+----------
+
+Videau, B., V. Marangozova-Martin, and J. Cronsioe. 2013. “BOAST: Bringing Optimization Through Automatic Source-to-Source Tranformations.” In *Proceedings of the 7th International Symposium on Embedded Multicore/Manycore System-on-Chip (MCSoC)*. Tokyo, Japan.
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

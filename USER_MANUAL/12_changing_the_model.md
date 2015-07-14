@@ -63,7 +63,7 @@ Part of the file `model_crust.f90` is the subroutine `model_crust_broadcast`. Th
 >
 >     ! the variables read are declared and stored in structure CM_V
 >       if(myrank == 0) call read_crust_model(CM_V)
->       
+>
 >     ! broadcast the information read on the master to the nodes
 >       call MPI_BCAST(CM_V%thlr,NKEYS_CRUST*NLAYERS_CRUST,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
 >       call MPI_BCAST(CM_V%velocp,NKEYS_CRUST*NLAYERS_CRUST,MPI_DOUBLE_PRECISION,0,MPI_COMM_WORLD,ier)
