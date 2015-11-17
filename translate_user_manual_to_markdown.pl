@@ -1,7 +1,7 @@
 #!/usr/bin/perl
 #
 #
-#  Script to automatically translate .tex files into markdown 
+#  Script to automatically translate .tex files into markdown
 #  (see original translate script in SPECFEM3D/wiki/)
 #
 # reads all .tex files in the doc/USER_MANUAL/ directory
@@ -58,9 +58,9 @@ $current = `pwd`;
 chomp($current);
 
 print STDOUT "Current directory is $current\n";
-if (-d "wiki") {  
+if (-d "wiki") {
   print STDOUT "Changing directory to $current/wiki/\n";
-  chdir("./wiki/");  
+  chdir("./wiki/");
 }
 $current = `pwd`;
 chomp($current);
@@ -72,7 +72,7 @@ if (! -e $bib ){
   die("\nFile $bib not found, please check your path ...\n");
 }
 
-# all user manual .tex file 
+# all user manual .tex file
 @objects = `ls $indir/*.tex `;
 
 # creates output directory
@@ -122,7 +122,7 @@ $pages = '';
 # loops over .tex files
 foreach $name (@objects) {
   chomp $name;
-  
+
   # creates new file name
   $basename = `basename $name`;
   chomp $basename;
@@ -130,7 +130,7 @@ foreach $name (@objects) {
   # skips newcommands definitions
   if ( $basename =~ /newcommands.tex/ ){ next;}
 
-  # file name	
+  # file name
   ($filename,undef) = split('.tex',$basename);
 
   # adds to sidebar
@@ -154,7 +154,7 @@ foreach $name (@objects) {
     $category = 'About';
   }
 
-  # temporary file 
+  # temporary file
   $tmp = '_____tutu01_____';
   system("cat $name > $tmp");
 
@@ -167,7 +167,7 @@ foreach $name (@objects) {
     open(FILE,">>$tmp") or die "Couldn't open temporary file: $tmp";
     print FILE "\n\n\\section*{References}\n\n";
     close(FILE);
-  }else{ 
+  }else{
      #print STDOUT "  no citations\n";
   }
 
@@ -205,7 +205,7 @@ foreach $name (@objects) {
   # converts latex to markup
   system("$pandoc -s $tmp -f latex -t $format -o $mkname --biblio $bib --filter pandoc-citeproc $addons");
 
-  # modifies table of contents 
+  # modifies table of contents
   if ( $format =~ /markdown/ ){
     # checks if chapter line exists
     $title = `fgrep '===' -B 1 $mkname | awk '{if(NR==1) print \$0}' `;
@@ -249,7 +249,7 @@ foreach $name (@objects) {
           $title =~ s/^\s+//;
           $title =~ s/\s+$//;
           if (length($title) > 0){
-            $link = $title; 
+            $link = $title;
             # low line from LaTex \_ becomes character 95 in html
             $link =~ s/\\_/95/g;
             # removes punctuation (except underscore,hyphen,periods)
@@ -270,8 +270,8 @@ foreach $name (@objects) {
           # adds unaltered text
           push(@newtext,$line);
         }
-      }    
-      # replaces text 
+      }
+      # replaces text
       open(FILE,">$mkname");
       # adds table title
       print FILE $table;
@@ -291,7 +291,7 @@ foreach $name (@objects) {
     chomp($title);
 
     #adds to content
-    if (length($title) > 0){ 
+    if (length($title) > 0){
       # wiki link
       $name = $filename;
       # replaces underscore(_) with space(" ")
@@ -356,15 +356,15 @@ foreach $name (@objects) {
               # div-section
               if (length($caption) > 0){ $newline .= $divstart . $caption . $divend; }
               # finishes if no additional figures on line
-              $istart = index($line,'![',$offset); 
+              $istart = index($line,'![',$offset);
               if ($istart < 0){
                 # finishes line
                 $newline .= substr($line,$offset,length($line)-$offset+1);
               }
-              #print STDOUT "  newline: $newline\n"; 
+              #print STDOUT "  newline: $newline\n";
             } else {
               # caption starts (multiple lines)
-              $caption = substr($line,$istart+2,length($line)-$istart-1); 
+              $caption = substr($line,$istart+2,length($line)-$istart-1);
               $newline .= substr($line,$offset,length($line)-$offset+1);
               $offset = length($line);
             }
@@ -390,7 +390,7 @@ foreach $name (@objects) {
               if (length($caption) > 0){ $newline .= $divstart . $caption . $divend; }
               # finishes line
               $newline .= substr($line,$offset,length($line)-$offset+1);
-              #print STDOUT "  multiple newline: $newline\n";  
+              #print STDOUT "  multiple newline: $newline\n";
             }else{
               # caption continues
               $caption .= $line;
@@ -405,10 +405,10 @@ foreach $name (@objects) {
         }
       }
       # replaces text
-      #system("cp -v $mkname $mkname.org"); 
+      #system("cp -v $mkname $mkname.org");
       open(FILE,">$mkname");
       print FILE @newtext;
-      close(FILE);      
+      close(FILE);
     }
 
     # small tweaks for single pages
@@ -426,7 +426,7 @@ foreach $name (@objects) {
       # replaces figure line
       $i = 0;
       foreach $line (@text){
-        if ($line =~ /figures\/mpi\_slices\.pdf/){ 
+        if ($line =~ /figures\/mpi\_slices\.pdf/){
           ($divstring) = $line =~ /<div(.*)<\/div>/;
           #print STDOUT "  div string: $divstring\n";
           $newline = '![](figures/mpi_slices.pdf) ![](figures/fullmesh_18.pdf) ';
