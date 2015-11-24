@@ -8,10 +8,11 @@ Copyright
 Main ‘historical’ authors: Dimitri Komatitsch and Jeroen Tromp (there are now many more!).
 
 Princeton University, USA, and CNRS / University of Marseille, France.
-
 \(\copyright\) Princeton University, USA and CNRS / University of Marseille, France, April 2014
 
 This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation (see Appendix [cha:License]).
+
+Please note that by contributing to this code, the developer understands and agrees that this project and contribution are public and fall under the open source license mentioned above.
 
 ****
 

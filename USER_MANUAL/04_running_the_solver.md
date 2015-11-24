@@ -99,13 +99,13 @@ For the same model, one can rerun the solver for different events by simply chan
 Note on the simultaneous simulation of several earthquakes
 ----------------------------------------------------------
 
-=[draw=black,thick,anchor=west] =[draw=red,fill=red!30] =[dashed,fill=gray!50] =[draw=white]
-
-[ grow via three points=<span>one child at (0.5,-0.7) and two children at (0.5,-0.7) and (0.5,-1.4)</span>, edge from parent path=<span>(.south) |- (.west)</span>] child <span> node <span>bin</span></span> child <span> node <span>DATA</span></span> child <span> node <span>DATABASES\_MPI</span></span> child <span> node <span>OUTPUT\_FILES</span></span> child <span> node [selected] <span>run0001</span> child <span> node <span>DATA</span></span> child <span> node <span>DATABASES\_MPI</span></span> child <span> node <span>OUTPUT\_FILES</span></span> child <span> node [optional] <span>SEM</span></span> </span> child [missing] child [missing] child [missing] child [missing] child <span> node [selected] <span>run0002</span> child <span> node <span>DATA</span></span> child <span> node <span>DATABASES\_MPI</span></span> child <span> node <span>OUTPUT\_FILES</span></span> child <span> node [optional] <span>SEM</span></span> </span> child [missing] child [missing] child [missing] child [missing] child <span> node [selected] <span>run....</span> child <span> node <span>DATA</span></span> child <span> node <span>DATABASES\_MPI</span></span> child <span> node <span>OUTPUT\_FILES</span></span> child <span> node [optional] <span>SEM</span></span> </span>;
+![ Directory structure when simulating several earthquakes at once. To improve readability, only directories have been drawn.<span data-label="fig:simultaneousdirstruct"></span>](figures/simultaneous_dir_struct.pdf)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure:  Directory structure when simulating several earthquakes at once. To improve readability, only directories have been drawn.<span data-label="fig:simultaneousdirstruct"></span></span></div>
 
 Figure [fig:simultaneous<sub>d</sub>ir<sub>s</sub>truct] shows what the directory structure should looks like when simulating multiple earthquakes at ones.
 
--   The simulation is launched within the root directory `EXAMPLE_ROOT_DIR` (usually `mpirun -np N ./bin/xspecfem3D`).
+-   The simulation is launched within the root directory `EXAMPLE_ROOT_DIR`
+    (usually `mpirun -np N ./bin/xspecfem3D`).
 
 -   `DATA` should contain the `Par_file` parameter file with `NUMBER_OF_SIMULTANEOUS_RUNS` as explained in Chapter [cha:Running-the-Mesher].
 
