@@ -113,6 +113,10 @@ See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D a
 <span>`PPM`</span>  
 For a user-specified 3D model (Point-Profile-Model) given as ASCII-table, specifying Vs-perturbations with respect to PREM. See Chapter [cha:-Changing-the] for a discussion on how to specify your own 3D model.
 
+<span>`full_sh`</span>  
+For a user-specified, transversely isotropic 3D model given in spherical harmonics. Coefficients for the crustal model (up to degree 40) are stored in files named `C**.dat` and `MOHO.dat`, coefficients for the mantle model (up to degree 20) are stored in files named `M**.dat`.
+All model files reside in directory `DATA/full_sphericalharmonic_model/`. Note that to use the crustal model, one has to set the crustal type value `ITYPE_CRUSTAL_MODEL = ICRUST_CRUST_SH` in file `setup/constants.h`. This crustal model can be transversely isotropic as well.
+
   
 When a 3D mantle model is chosen in `Par_file`, the simulations are performed together with the 3D crustal model Crust2.0. Alternatively, Crust2.0 can be combined with a higher resolution European crustal model EUCrust07 (Tesauro, Kaban, and Cloetingh 2008). This can be done by setting the crustal type to `ICRUST_CRUSTMAPS` in the `constant.h` file. It is also possible to run simulations using a 3D mantle model with a 1D crustal model on top. This can be done by setting the model in `Par_file` to `<3D mantle>_1Dcrust`, e.g., `s20rts_1Dcrust, s362ani_1Dcrust`, etc. In this case, the 1D crustal model will be the one that is used in the 3D mantle model as a reference model (e.g., transversely isotropic PREM for s20rts, REF for s362ani, etc.).
 
@@ -419,7 +423,7 @@ Dahlen, F. A., and J. Tromp. 1998. *Theoretical Global Seismology*. Princeton, N
 
 <span>De Basabe</span>, Jon<span>á</span>s D., and Mrinal K. Sen. 2007. “Grid Dispersion and Stability Criteria of Some Common Finite-Element Methods for Acoustic and Elastic Wave Equations.” *Geophysics* 72 (6): T81–95. doi:[10.1190/1.2785046](http://dx.doi.org/10.1190/1.2785046).
 
-Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. In.* 25 (4): 297–356.
+Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. Inter.* 25 (4): 297–356.
 
 Gilbert, F., and A. M. Dziewoński. 1975. “An Application of Normal Mode Theory to the Retrieval of Structural Parameters and Source Mechanisms from Seismic Spectra.” *Philos. Trans. R. Soc. London A* 278: 187–269.
 
@@ -433,7 +437,7 @@ Komatitsch, D., and J. Tromp. 1999. “Introduction to the Spectral-Element Meth
 
 ———. 2002b. “Spectral-Element Simulations of Global Seismic Wave Propagation-II. 3-D Models, Oceans, Rotation, and Self-Gravitation.” *Geophys. J. Int.* 150 (1): 303–18. doi:[10.1046/j.1365-246X.2002.01716.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01716.x).
 
-Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seismol. Soc. Am.* 88 (2): 368–92.
+Komatitsch, D., and J. P. Vilotte. 1998. “The Spectral-Element Method: An Efficient Tool to Simulate the Seismic Response of 2D and 3D Geological Structures.” *Bull. Seism. Soc. Am.* 88 (2): 368–92.
 
 Komatitsch, D., J. Ritsema, and J. Tromp. 2002. “The Spectral-Element Method, Beowulf Computing, and Global Seismology.” *Science* 298 (5599): 1737–42. doi:[10.1126/science.1076024](http://dx.doi.org/10.1126/science.1076024).
 

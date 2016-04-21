@@ -116,7 +116,7 @@ In general, the first three steps need to be run sequentially to ensure proper a
 References
 ----------
 
-Ammon, C. J., C. Ji, H. K. Thio, D. Robinson, S. D. Ni, V. Hjorleifsdottir, H. Kanamori, et al. 2005. “Rupture Process of the 2004 Sumatra-Andaman Earthquake.” *Science* 3 (5725): 1133–39.
+Ammon, C. J., C. Ji, H. K. Thio, D. Robinson, S. D. Ni, V. Hjörleifsdóttir, H. Kanamori, et al. 2005. “Rupture Process of the 2004 Sumatra-Andaman Earthquake.” *Science* 3 (5725): 1133–39.
 
 Chen, Min, and Jeroen Tromp. 2007. “Theoretical and Numerical Investigations of Global and Regional Seismic Wave Propagation in Weakly Anisotropic Earth Models.” *Geophys. J. Int.* 168 (3): 1130–52. doi:[10.1111/j.1365-246X.2006.03218.x](http://dx.doi.org/10.1111/j.1365-246X.2006.03218.x).
 
@@ -124,7 +124,7 @@ Lay, T., H. Kanamori, C.J. Ammon, M. Nettles, S. N. Ward, R. C. Aster, S. L. Bec
 
 Liu, Q., and J. Tromp. 2008. “Finite-Frequency Sensitivity Kernels for Global Seismic Wave Propagation Based Upon Adjoint Methods.” *Geophys. J. Int.* 174 (1): 265–86. doi:[10.1111/j.1365-246X.2008.03798.x](http://dx.doi.org/10.1111/j.1365-246X.2008.03798.x).
 
-Liu, Qinya, and Jeroen Tromp. 2006. “Finite-Frequency Kernels Based on Adjoint Methods.” *Bull. Seismol. Soc. Am.* 96 (6): 2383–97. doi:[10.1785/0120060041](http://dx.doi.org/10.1785/0120060041).
+Liu, Qinya, and Jeroen Tromp. 2006. “Finite-Frequency Kernels Based on Adjoint Methods.” *Bull. Seism. Soc. Am.* 96 (6): 2383–97. doi:[10.1785/0120060041](http://dx.doi.org/10.1785/0120060041).
 
 Park, J., T. R. A. Song, J. Tromp, E. Okal, S. Stein, G. Roult, E. Clevede, et al. 2005. “Earth’s Free Oscillations Excited by the 26 December 2004 Sumatra-Andaman Earthquake.” *Science* 3 (5725): 1139–44.
 
