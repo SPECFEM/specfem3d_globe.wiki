@@ -29,6 +29,9 @@ You can replace the GNU compilers above (gfortran and gcc) with other compilers 
 
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
+<span>`GCC gfortran compiler`</span>  
+The code makes use of Fortran 2008 features, e.g., the `contiguous` array attribute. We thus recommend using a gfortran version 4.6.0 or higher.
+
 <span>`Intel ifort compiler`</span>  
 See if you need to add `-assume byterecl` for your machine. **In the case of that compiler, we have noticed that versions dot zero sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using versions dot one or above (for instance version 13.1 instead of 13.0, version 14.1 instead of 14.0 and so on)**.
 
