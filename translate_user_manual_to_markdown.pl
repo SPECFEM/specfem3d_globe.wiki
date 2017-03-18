@@ -501,6 +501,13 @@ if ( $format =~ /markdown/ ){
   $name = "mkdocs.yml";
   open(FILE,">$name") or die "Couldn't open file: $name";
 
+  $info  = "#\n";
+  $info .= "# for preview and testing, in a terminal go to this wiki/ directory and run:\n";
+  $info .= "#   > mkdocs serve\n";
+  $info .= "# on your local PC, then open a web-browser and go to address:\n";
+  $info .= "#   http://127.0.0.1:8000\n";
+  $info .= "#\n";
+
   # settings site info
   if ($version_cartesian == 1){
     # Cartesian version
@@ -508,7 +515,7 @@ if ( $format =~ /markdown/ ){
     print FILE "# readthedocs - user manual documentation for SPECFEM3D_Cartesian\n";
     print FILE "#\n";
     print FILE "# see: http://specfem3d.readthedocs.io/\n";
-    print FILE "#\n";
+    print FILE $info;
     print FILE "\n";
     print FILE "site_name: SPECFEM3D_Cartesian\n";
     print FILE "site_url: https://geodynamics.org/cig/software/specfem3d/\n";
@@ -522,7 +529,7 @@ if ( $format =~ /markdown/ ){
     print FILE "# readthedocs - user manual documentation for SPECFEM3D_GLOBE\n";
     print FILE "#\n";
     print FILE "# see: http://specfem3d-globe.readthedocs.io/\n";
-    print FILE "#\n";
+    print FILE $info;
     print FILE "\n";
     print FILE "site_name: SPECFEM3D_GLOBE\n";
     print FILE "site_url: https://geodynamics.org/cig/software/specfem3d_globe/\n";

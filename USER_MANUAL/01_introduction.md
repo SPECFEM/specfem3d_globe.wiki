@@ -32,6 +32,8 @@ The next release of the code will include support for Convolutional or Auxiliary
 Citation
 --------
 
+You can find all the references below in format in file `doc/USER_MANUAL/bibliography.bib`.
+
 If you use SPECFEM3D\_GLOBE for your own research, please cite at least one of the following articles: Komatitsch et al. (2016; Tromp, Komatitsch, and Liu 2008; Peter et al. 2011; Vai et al. 1999; Lee et al. 2008; Shiann Jong Lee et al. 2009; S. J. Lee et al. 2009; Komatitsch, Michéa, and Erlebacher 2009; Komatitsch et al. 2010; Wijk et al. 2004; Komatitsch et al. 2004; Chaljub et al. 2007; Madec, Komatitsch, and Diaz 2009; Komatitsch, Vinnik, and Chevrot 2010; Carrington et al. 2008; Tromp et al. 2010; Komatitsch, Ritsema, and Tromp 2002; D. Komatitsch and Tromp 2002a; D. Komatitsch and Tromp 2002b; Komatitsch and Tromp 1999) or Komatitsch and Vilotte (1998).
 
 If you use the C-PML absorbing layer capabilities of the code, please cite at least one article written by the developers of the package, for instance:
@@ -40,7 +42,7 @@ If you use the C-PML absorbing layer capabilities of the code, please cite at le
 
 -   Xie et al. (2016).
 
-If you use the UNDO\_ATTENUATION option of the code in order to produce full anelastic/viscoelastic sensitivity kernels, please cite at least one article written by the developers of the package, for instance:
+If you use the UNDO\_ATTENUATION option of the code in order to produce full anelastic/viscoelastic sensitivity kernels, please cite at least one article written by the developers of the package, for instance (and in particular):
 
 -   Komatitsch et al. (2016).
 
@@ -188,7 +190,7 @@ Komatitsch, Dimitri, David Michéa, and Gordon Erlebacher. 2009. “Porting a Hi
 
 Komatitsch, Dimitri, Seiji Tsuboi, Chen Ji, and Jeroen Tromp. 2003. “A 14.6 Billion Degrees of Freedom, 5 Teraflops, 2.5 Terabyte Earthquake Simulation on the Earth Simulator.” In *Proceedings of the SC’03 ACM/IEEE Conference on Supercomputing*, 4–11. Phoenix, Arizona, USA: ACM. doi:[10.1145/1048935.1050155](http://dx.doi.org/10.1145/1048935.1050155).
 
-Komatitsch, Dimitri, Zhinan Xie, Ebru Bozda<span>ğ</span>, Elliott Sales de Andrade, Daniel Peter, Qinya Liu, and Jeroen Tromp. 2016. “Anelastic Sensitivity Kernels with Parsimonious Storage for Adjoint Tomography and Full Waveform Inversion.” *Geophys. J. Int.*
+Komatitsch, Dimitri, Zhinan Xie, Ebru Bozda<span>ğ</span>, Elliott Sales de Andrade, Daniel Peter, Qinya Liu, and Jeroen Tromp. 2016. “Anelastic Sensitivity Kernels with Parsimonious Storage for Adjoint Tomography and Full Waveform Inversion.” *Geophys. J. Int.* 206 (3): 1467–78. doi:[10.1093/gji/ggw224](http://dx.doi.org/10.1093/gji/ggw224).
 
 Kopriva, D. A. 2006. “Metric Identities and the Discontinuous Spectral Element Method on Curvilinear Meshes.” *Journal of Scientific Computing* 26 (3): 301–27. doi:[10.1007/s10915-005-9070-8](http://dx.doi.org/10.1007/s10915-005-9070-8).
 
@@ -220,11 +222,11 @@ Martin, Roland, and Dimitri Komatitsch. 2009. “An Unsplit Convolutional Perfec
 
 Martin, Roland, Dimitri Komatitsch, and Abdelaâziz Ezziani. 2008. “An Unsplit Convolutional Perfectly Matched Layer Improved at Grazing Incidence for Seismic Wave Equation in Poroelastic Media.” *Geophysics* 73 (4): T51–61. doi:[10.1190/1.2939484](http://dx.doi.org/10.1190/1.2939484).
 
-Martin, Roland, Dimitri Komatitsch, and Stephen D. Gedney. 2008. “A Variational Formulation of a Stabilized Unsplit Convolutional Perfectly Matched Layer for the Isotropic or Anisotropic Seismic Wave Equation.” *Comput. Model. Eng. Sci.* 37 (3): 274–304.
+Martin, Roland, Dimitri Komatitsch, and Stephen D. Gedney. 2008. “A Variational Formulation of a Stabilized Unsplit Convolutional Perfectly Matched Layer for the Isotropic or Anisotropic Seismic Wave Equation.” *Comput. Model. Eng. Sci.* 37 (3): 274–304. doi:[10.3970/cmes.2008.037.274](http://dx.doi.org/10.3970/cmes.2008.037.274).
 
 Martin, Roland, Dimitri Komatitsch, Céline Blitz, and Nicolas <span>Le Goff</span>. 2008. “Simulation of Seismic Wave Propagation in an Asteroid Based Upon an Unstructured MPI Spectral-Element Method: Blocking and Non-Blocking Communication Strategies.” *Lecture Notes in Computer Science* 5336: 350–63.
 
-Martin, Roland, Dimitri Komatitsch, Stephen D. Gedney, and Émilien Bruthiaux. 2010. “A High-Order Time and Space Formulation of the Unsplit Perfectly Matched Layer for the Seismic Wave Equation Using Auxiliary Differential Equations (ADE-PML).” *Comput. Model. Eng. Sci.* 56 (1): 17–42.
+Martin, Roland, Dimitri Komatitsch, Stephen D. Gedney, and Émilien Bruthiaux. 2010. “A High-Order Time and Space Formulation of the Unsplit Perfectly Matched Layer for the Seismic Wave Equation Using Auxiliary Differential Equations (ADE-PML).” *Comput. Model. Eng. Sci.* 56 (1): 17–42. doi:[10.3970/cmes.2010.056.017](http://dx.doi.org/10.3970/cmes.2010.056.017).
 
 Melvin, Thomas, Andrew Staniforth, and John Thuburn. 2012. “Dispersion Analysis of the Spectral-Element Method.” *Quarterly Journal of the Royal Meteorological Society* 138 (668): 1934–47. doi:[10.1002/qj.1906](http://dx.doi.org/10.1002/qj.1906).
 
@@ -292,7 +294,7 @@ Wingate, B. A., and J. P. Boyd. 1996. “Spectral Element Methods on Triangles f
 
 Xie, Zhinan, Dimitri Komatitsch, Roland Martin, and René Matzen. 2014. “Improved Forward Wave Propagation and Adjoint-Based Sensitivity Kernel Calculations Using a Numerically Stable Finite-Element PML.” *Geophys. J. Int.* 198 (3): 1714–47. doi:[10.1093/gji/ggu219](http://dx.doi.org/10.1093/gji/ggu219).
 
-Xie, Zhinan, René Matzen, Paul Cristini, Dimitri Komatitsch, and Roland Martin. 2016. “A Perfectly Matched Layer for Fluid-Solid Problems: Application to Ocean-Acoustics Simulations with Solid Ocean Bottoms.” *J. Acoust. Soc. Am.*
+Xie, Zhinan, René Matzen, Paul Cristini, Dimitri Komatitsch, and Roland Martin. 2016. “A Perfectly Matched Layer for Fluid-Solid Problems: Application to Ocean-Acoustics Simulations with Solid Ocean Bottoms.” *J. Acoust. Soc. Am.* 140 (1): 165–75. doi:[10.1121/1.4954736](http://dx.doi.org/10.1121/1.4954736).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)

@@ -6,6 +6,7 @@
     -   [Compiling on an IBM BlueGene](#compiling-on-an-ibm-bluegene)
     -   [Using a cross compiler](#using-a-cross-compiler)
     -   [Adding OpenMP support in addition to MPI](#adding-openmp-support-in-addition-to-mpi)
+    -   [Compiling on an Intel Xeon Phi (Knights Landing KNL)](#compiling-on-an-intel-xeon-phi-knights-landing-knl)
     -   [Visualizing the subroutine calling tree of the source code](#visualizing-the-subroutine-calling-tree-of-the-source-code)
     -   [Becoming a developer of the code, or making small modifications in the source code](#becoming-a-developer-of-the-code-or-making-small-modifications-in-the-source-code)
 
@@ -93,11 +94,11 @@ We recommend that you ask for exclusive use of the compute nodes when running on
 Using the GPU version of the code
 ---------------------------------
 
-SPECFEM3D\_GLOBE now supports OpenCL and NVIDIA CUDA GPU acceleration. OpenCL can be enabled with the `–with-opencl` flag, and the compilation can be controlled through three variables: `OCL_LIB=`, `OCL_INC=` and `OCL_GPU_FLAGS=`.
+SPECFEM3D\_GLOBE now supports OpenCL and NVIDIA CUDA GPU acceleration. OpenCL can be enabled with the `--with-opencl` flag, and the compilation can be controlled through three variables: `OCL_LIB=`, `OCL_INC=` and `OCL_GPU_FLAGS=`.
 
     ./configure --with-opencl OCL_LIB= OCL_INC= OCL_GPU_FLAGS=..
 
-CUDA configuration can be enabled with `–with-cuda` flag and `CUDA_FLAGS=`, `CUDA_LIB=`, `CUDA_INC=` and ` MPI_INC=` variables.
+CUDA configuration can be enabled with `--with-cuda` flag and `CUDA_FLAGS=`, `CUDA_LIB=`, `CUDA_INC=` and ` MPI_INC=` variables.
 
     ./configure --with-cuda=cuda5 CUDA_FLAGS= CUDA_LIB= CUDA_INC= MPI_INC= ..
 
@@ -108,12 +109,12 @@ Both environments can be compiled simultaneously by merging these two lines. For
     GPU_DEVICE = filter|*
 
 `GPU_RUNTIME`  
-sets the runtime environments: \(2\) for OpenCL, \(1\) for CUDA and 0 for compile-time decision (hence, SPECFEM should have been compiled with only one of `–with-opencl` or `–with-cuda`).
+sets the runtime environments: \(2\) for OpenCL, \(1\) for CUDA and 0 for compile-time decision (hence, SPECFEM should have been compiled with only one of `--with-opencl` or `--with-cuda`).
 
 `GPU_PLATFORM` and `GPU_DEVICE`  
 are both (case-insensitive) filters on the platform and device name in OpenCL, device name only in CUDA. In multiprocessor (MPI)runs, each process will pick a GPU in this filtered subset, in round-robin. The star filter (`*`) will match the first platform and all its devices.
 
-`GPU_RUNTIME`, `GPU_PLATFORM` and `GPU_DEVICE` are not read if `GPU_MODE` is not activated. Regarding the code, `–with-opencl` defines the macro-processor flag `USE_OPENCL` and `–with-cuda` defines `USE_CUDA`; and `GPU_RUNTIME` set the global variable `run_opencl` or `run_cuda`. Texture support has not been validated in OpenCL, but works as expected in CUDA.
+`GPU_RUNTIME`, `GPU_PLATFORM` and `GPU_DEVICE` are not read if `GPU_MODE` is not activated. Regarding the code, `--with-opencl` defines the macro-processor flag `USE_OPENCL` and `--with-cuda` defines `USE_CUDA`; and `GPU_RUNTIME` set the global variable `run_opencl` or `run_cuda`. Texture support has not been validated in OpenCL, but works as expected in CUDA.
 
 Note about the OpenCL version: the OpenCL calculation kernels were created by Brice Videau and Kevin Pouget from Grenoble, France, using their software package called BOAST (Videau, Marangozova-Martin, and Cronsioe 2013).
 
@@ -196,13 +197,37 @@ Adding OpenMP support in addition to MPI
 
 OpenMP support can be enabled in addition to MPI. However, in many cases performance will not improve because our pure MPI implementation is already heavily optimized and thus the resulting code will in fact be slightly slower. A possible exception could be IBM BlueGene-type architectures.
 
-To enable OpenMP, add the flag <span>–enable-openmp</span> to the configuration:
+To enable OpenMP, add the flag <span>--enable-openmp</span> to the configuration:
 
     ./configure --enable-openmp ..
 
 This will add the corresponding OpenMP flag for the chosen Fortran compiler.
 
 The DO-loop using OpenMP threads has a SCHEDULE property. The OMP\_SCHEDULE environment variable can set the scheduling policy of that DO-loop. Tests performed by Marcin Zielinski at SARA (The Netherlands) showed that often the best scheduling policy is DYNAMIC with the size of the chunk equal to the number of OpenMP threads, but most preferably being twice as the number of OpenMP threads (thus chunk size = 8 for 4 OpenMP threads etc). If OMP\_SCHEDULE is not set or is empty, the DO-loop will assume generic scheduling policy, which will slow down the job quite a bit.
+
+Compiling on an Intel Xeon Phi (Knights Landing KNL)
+----------------------------------------------------
+
+In case you want to run simulations on a KNL chip, the compilation doesn’t require much more effort than with any other CPU system. All you could add is the flag `-xMIC-AVX512` to your Fortran flags in the `Makefile` and use `--enable-openmp` for configuration.
+
+Since there are different memory types available with a KNL, make sure to use fast memory allocations, i.e. MCDRAM, which has a higher memory bandwidth. Assuming you use a flat mode setup of the KNL chip, you could use the Linux tool `numactl` to specify which memory node to bind to. For example, check with
+
+    numactl --hardware
+
+which node contains CPU cores and which one only binds to MCDRAM (\(\sim\)16GB). In flat mode setup, most likely node 1 does. For a small example on a single KNL with 4 MPI processes and 16 OpenMP threads each, you would run the solver with a command like
+
+    OMP_NUM_THREADS=16 mpirun -np 4 numactl --membind=1 ./bin/xspecfem3D
+
+The ideal setup of MPI processes and OpenMP threads per KNL depends on your specific hardware and simulation setup. We see good results when using a combination of both, with a total number of threads slightly less than the total count of cores on the chip.
+
+As a side remark for developers, another possibility would be to add following compiler directives in the source code (in file `src/specfem3D/specfem3D_par.F90`):
+
+      real(kind=CUSTOM_REAL), dimension(:,:), allocatable :: &
+         displ_crust_mantle,veloc_crust_mantle,accel_crust_mantle
+    ! FASTMEM attribute: note this attribute needs compiler flag -lmemkind to work...
+    !DEC$ ATTRIBUTES FASTMEM :: displ_crust_mantle,veloc_crust_mantle,accel_crust_mantle
+
+These directives will work with Intel ifort compilers and will need the additional linker/compiler flag `-lmemkind` to work properly. We omitted these directives for now to avoid confusion with other possible simulation setups.
 
 Visualizing the subroutine calling tree of the source code
 ----------------------------------------------------------

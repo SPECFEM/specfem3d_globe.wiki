@@ -3,6 +3,11 @@
 #
 # see: http://specfem3d-globe.readthedocs.io/
 #
+# for preview and testing, in a terminal go to this wiki/ directory and run:
+#   > mkdocs serve
+# on your local PC, then open a web-browser and go to address:
+#   http://127.0.0.1:8000
+#
 
 site_name: SPECFEM3D_GLOBE
 site_url: https://geodynamics.org/cig/software/specfem3d_globe/
