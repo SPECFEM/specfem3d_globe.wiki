@@ -485,9 +485,9 @@ if ( $format =~ /markdown/ ){
   print FILE $pdfinfo;
   # figure
   if ($version_cartesian == 1){
-    print FILE "![SPECFEM3D_Cartesian](figures/specfem3d.jpg 'SPECFEM3D screenshot')\n";
+    print FILE "![SPECFEM3D_Cartesian](figures/specfem3d.jpg \"SPECFEM3D screenshot\")\n";
   }else{
-    print FILE "![SPECFEM3D_GLOBE](figures/specfem3d_globe.png 'SPECFEM3D_GLOBE screenshot')\n";
+    print FILE "![SPECFEM3D_GLOBE](figures/specfem3d_globe.png \"SPECFEM3D_GLOBE screenshot\")\n";
   }
   # table of contents
   print FILE "\n**Table of Contents**\n\n";
