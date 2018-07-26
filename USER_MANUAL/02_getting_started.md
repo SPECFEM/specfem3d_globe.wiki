@@ -34,7 +34,7 @@ Before running the `configure` script, you should probably edit file `flags.gues
 The code makes use of Fortran 2008 features, e.g., the `contiguous` array attribute. We thus recommend using a gfortran version 4.6.0 or higher.
 
 <span>`Intel ifort compiler`</span>  
-See if you need to add `-assume byterecl` for your machine. **In the case of that compiler, we have noticed that initial release versions sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using a version for which at least one service pack or update has been installed.**
+See if you need to add `-assume byterecl` for your machine. **In the case of that compiler, we have noticed that initial release versions sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using a version for which at least one service pack or update has been installed.** *In particular, for version 17 of that compiler, users have reported problems (making the code crash at run time) with the `-assume buffered_io` option; if you notice problems, remove that option from file `flags.guess` or change it to `-assume nobuffered_io` and try again.*
 
 <span>`IBM compiler`</span>  
 See if you need to add `-qsave` or `-qnosave` for your machine.
@@ -163,6 +163,7 @@ The `configure` script assumes that you will compile the code on the same kind o
 1/ create a script that runs `make all` on a node instead of on the frontend, if the compiler is also installed on the nodes
 
 2/ after running the `configure` script, create two copies of the Makefiles:
+*TODO: this has not been tested out yet, any feedback is welcome*
 
 In `src/create_header_file/Makefile` put this instead of the current values:
 

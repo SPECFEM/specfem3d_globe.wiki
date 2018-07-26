@@ -161,7 +161,7 @@ foreach $name (@objects) {
   $category = '';
   if ( $filename =~ /^[A-Z]_/){
     $category = 'Appendix';
-  }elsif ( $filename =~ /^[0-9]{2}_/){
+  }elsif ( $filename =~ /^[0-9]{2}_/ || $filename =~ /^[0-9]{2}b_/ ){
     $category = 'User manual';
   }else{
     $category = 'About';
@@ -215,6 +215,8 @@ foreach $name (@objects) {
   close(FILE);
   # replaces tilde
   for(@text){ s/\~/ /g };
+  # replaces \red
+  for(@text){ s/\\red/\\emph/g };
   # replaces file content
   open(FILE,">$tmp") or die "Couldn't open temporary file: $tmp";
   print FILE @text;
