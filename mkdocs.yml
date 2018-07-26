@@ -18,7 +18,7 @@ copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d_gl
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...
-theme: readthedocs
+#theme: readthedocs
 #theme: bootstrap
 
 docs_dir: ./USER_MANUAL

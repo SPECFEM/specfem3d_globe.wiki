@@ -591,12 +591,16 @@ if ( $format =~ /markdown/ ){
   print FILE "\n";
   print FILE "# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978\n";
   print FILE "# but bootstrap would be nicer...\n";
-  print FILE "theme: readthedocs\n";
+  # theme changes in versions > 0.17.0:
+  # https://www.mkdocs.org/about/release-notes/#version-0170-2017-10-19
+  # https://www.mkdocs.org/about/release-notes/#theme-customization-1164
+  print FILE "#theme: readthedocs\n";
   print FILE "#theme: bootstrap\n";
   print FILE "\n";
   print FILE "docs_dir: ./USER_MANUAL\n";
   print FILE "site_dir: ./site\n";
   print FILE "\n";
+  # checks links: https://www.mkdocs.org/user-guide/configuration/#strict
   print FILE "strict: true\n";
   print FILE "\n\n";
 
