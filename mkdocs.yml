@@ -28,32 +28,35 @@ strict: true
 
 
 pages:
-- [index.md, 'Home']
-- [01_introduction.md, 'User manual', '01 Introduction']
-- [02_getting_started.md, 'User manual', '02 Getting Started']
-- [03_running_the_mesher.md, 'User manual', '03 Running The Mesher']
-- [04_running_the_solver.md, 'User manual', '04 Running The Solver']
-- [05_regional_simulations.md, 'User manual', '05 Regional Simulations']
-- [06_adjoint_simulations.md, 'User manual', '06 Adjoint Simulations']
-- [07_doing_tomography.md, 'User manual', '07 Doing Tomography']
-- [08_noise_simulations.md, 'User manual', '08 Noise Simulations']
-- [09_gravity_calculations.md, 'User manual', '09 Gravity Calculations']
-- [10_graphics.md, 'User manual', '10 Graphics']
-- [11_running_scheduler.md, 'User manual', '11 Running Scheduler']
-- [12_changing_the_model.md, 'User manual', '12 Changing The Model']
-- [13_post_processing.md, 'User manual', '13 Post Processing']
-- [14_informations_for_developers.md, 'User manual', '14 Informations For Developers']
-- [A_reference_frame.md, 'Appendix', 'A Reference Frame']
-- [B_non-dimensionalization_conventions.md, 'Appendix', 'B Non-Dimensionalization Conventions']
-- [C_benchmarks.md, 'Appendix', 'C Benchmarks']
-- [D_SAC_headers.md, 'Appendix', 'D SAC Headers']
-- [E_channel_codes.md, 'Appendix', 'E Channel Codes']
-- [F_troubleshooting.md, 'Appendix', 'F Troubleshooting']
-- [G_license.md, 'Appendix', 'G License']
-- [authors.md, 'About', 'Authors']
-- [bug_reports.md, 'About', 'Bug Reports']
-- [copyright_and_version.md, 'About', 'Copyright And Version']
-- [features.md, 'About', 'Features']
-- [notes_and_acknowledgement.md, 'About', 'Notes And Acknowledgement']
-- [sponsors.md, 'About', 'Sponsors']
+- Home: 'index.md'
+- User manual:
+  - 01 Introduction: '01_introduction.md'
+  - 02 Getting Started: '02_getting_started.md'
+  - 03 Running The Mesher: '03_running_the_mesher.md'
+  - 04 Running The Solver: '04_running_the_solver.md'
+  - 05 Regional Simulations: '05_regional_simulations.md'
+  - 06 Adjoint Simulations: '06_adjoint_simulations.md'
+  - 07 Doing Tomography: '07_doing_tomography.md'
+  - 08 Noise Simulations: '08_noise_simulations.md'
+  - 09 Gravity Calculations: '09_gravity_calculations.md'
+  - 10 Graphics: '10_graphics.md'
+  - 11 Running Scheduler: '11_running_scheduler.md'
+  - 12 Changing The Model: '12_changing_the_model.md'
+  - 13 Post Processing: '13_post_processing.md'
+  - 14 Informations For Developers: '14_informations_for_developers.md'
+- Appendix:
+  - A Reference Frame: 'A_reference_frame.md'
+  - B Non-Dimensionalization Conventions: 'B_non-dimensionalization_conventions.md'
+  - C Benchmarks: 'C_benchmarks.md'
+  - D SAC Headers: 'D_SAC_headers.md'
+  - E Channel Codes: 'E_channel_codes.md'
+  - F Troubleshooting: 'F_troubleshooting.md'
+  - G License: 'G_license.md'
+- About:
+  - Authors: 'authors.md'
+  - Bug Reports: 'bug_reports.md'
+  - Copyright And Version: 'copyright_and_version.md'
+  - Features: 'features.md'
+  - Notes And Acknowledgement: 'notes_and_acknowledgement.md'
+  - Sponsors: 'sponsors.md'
 
