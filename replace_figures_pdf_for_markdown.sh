@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # looks for pdf figures
-dir=USER_MANUAL/figures
+dir=figures
 
 for fig in "$dir"/*.pdf
 do
@@ -39,5 +39,33 @@ do
 
 done
 
+echo
+echo
+
+# figures directory in USER_MANUAL
+dir=USER_MANUAL/figures
+
+for fig in "$dir"/*.pdf
+do
+  echo "figure: $fig"
+
+  name=`basename $fig .pdf`
+  echo "  name: $name"
+
+  jpg=$dir/$name.jpg
+  png=$dir/$name.png
+
+  # convert to jpg-version if not available
+  if [ -e $jpg ]; then
+    echo "  jpg-version exists: $jpg"
+  elif [ -e $png ]; then
+    echo "  png-version exists: $png"
+  else
+    echo "  converting to jpg..."
+    echo "  name: $jpg"
+    convert -density 150 -colorspace rgb $fig $jpg
+  fi
+
+done
 
 
