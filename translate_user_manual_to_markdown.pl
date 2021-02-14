@@ -453,7 +453,7 @@ foreach $name (@objects) {
         if ($line =~ /figures\/mpi\_slices\.pdf/){
           ($divstring) = $line =~ /<div(.*)<\/div>/;
           #print STDOUT "  div string: $divstring\n";
-          $newline = '![](figures/mpi_slices.pdf) ![](figures/fullmesh_18.pdf) ';
+          $newline = '![](figures/mpi_slices.jpg) ![](figures/fullmesh_18.jpg) ';
           # next line already contains figure div-section
           #$newline .= '<div' . $divstring . '</div>';
           $text[$i] = $newline;
