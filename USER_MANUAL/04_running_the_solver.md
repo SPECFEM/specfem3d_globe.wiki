@@ -22,6 +22,8 @@ The solver needs three input files in the `DATA` directory to run: the `Par_file
 
 -   the `RECEIVERS_CAN_BE_BURIED` and `PRINT_SOURCE_TIME_FUNCTION` flags
 
+-   the `USE_MONOCHROMATIC_CMT_SOURCE` flag
+
 Any other change to the `Par_file` implies rerunning both the mesher and the solver.
 
 For any particular earthquake, the `CMTSOLUTION` file that represents the point source may be obtained directly from the Harvard Centroid-Moment Tensor (CMT) web page . It looks like this:
@@ -35,6 +37,8 @@ The `CMTSOLUTION` should be edited in the following way:
         make convolve_source_timefunction
 
     to compile the code and then set the parameter `hdur` in `utils/convolve_source_timefunction.csh` to the desired half-duration.
+
+-   To use a monochromatic source time function instead, enable the flag `USE_MONOCHROMATIC_CMT_SOURCE` in `Par_file`. In this case, `half duration` will be interpreted as the period of the source time function. By default, the left side of the source time function is applied with a Hanning taper at a length of 200.0 s. This can be configured through `TAPER_MONOCHROMATIC_SOURCE` in `constants.h` file.
 
 -   The zero time of the simulation corresponds to the center of the triangle/Gaussian, or the centroid time of the earthquake. The start time of the simulation is \(t=-1.5*\texttt{half duration}\) (the 1.5 is to make sure the moment rate function is very close to zero when starting the simulation). To convert to absolute time \(t_{\mathrm{abs}}\), set
 
@@ -54,6 +58,9 @@ In the current version of the code, the solver can run with a non-zero `time shi
 [To-simulate-a]To simulate a kinematic rupture, i.e., a finite-source event, represented in terms of \(N_{\mathrm{sources}}\) point sources, provide a `CMTSOLUTION` file that has \(N_{\mathrm{sources}}\) entries, one for each subevent (i.e., concatenate \(N_{\mathrm{sources}}\) `CMTSOLUTION` files to a single `CMTSOLUTION` file). At least one entry (not necessarily the first) must have a zero `time shift`, and all the other entries must have non-negative `time shift`. If none of the entries has a zero `time shift` in the `CMTSOLUTION` file, the smallest `time shift` is subtracted from all sources to initiate the simulation. Each subevent can have its own half duration, latitude, longitude, depth, and moment tensor (effectively, the local moment-density tensor).
 
 Note that the zero in the synthetics does NOT represent the hypocentral time or centroid time in general, but the timing of the *center* of the source triangle with zero `time shift` (Fig [fig:source<sub>t</sub>iming]).
+
+![Example of timing for three sources. The center of the first source triangle is defined to be time zero. Note that this is NOT in general the hypocentral time, or the start time of the source (marked as tstart). The parameter `time shift` in the `CMTSOLUTION` file would be t1(=0), t2, t3 in this case, and the parameter `half duration` would be hdur1, hdur2, hdur3 for the sources 1, 2, 3 respectively.<span data-label="fig:sourcetiming"></span>](figures/source_timing.pdf)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Example of timing for three sources. The center of the first source triangle is defined to be time zero. Note that this is NOT in general the hypocentral time, or the start time of the source (marked as tstart). The parameter `time shift` in the `CMTSOLUTION` file would be t1(=0), t2, t3 in this case, and the parameter `half duration` would be hdur1, hdur2, hdur3 for the sources 1, 2, 3 respectively.<span data-label="fig:sourcetiming"></span></span></div>
 
 Although it is convenient to think of each source as a triangle, in the simulation they are actually Gaussians (as they have better frequency characteristics). The relationship between the triangle and the Gaussian used is shown in Fig [fig:gauss.vs.triangle]. For finite fault simulations it is usually not advisable to use a zero half duration and convolve afterwards, since the half duration is generally fixed by the finite fault model.
 
@@ -82,9 +89,6 @@ The `FORCESOLUTION` file should be edited in the following way:
 -   `component dir vect source Z_up:` Set the vertical component of a direction vector for the force source. Sign convnetion follows the positive upward drection.
 
 Where necessary, set a `FORCESOLUTION` file in the same way you configure a `CMTSOLUTION` file with \(N_{\mathrm{sources}}\) entries, one for each subevent (i.e., concatenate \(N_{\mathrm{sources}}\) `FORCESOLUTION` files to a single `FORCESOLUTION` file). At least one entry (not necessarily the first) must have a zero `time shift`, and all the other entries must have non-negative `time shift`. Each subevent can have its own set of parameters `latitude`, `longitude`, `depth:`, `half duration`, etc.
-
-![Example of timing for three sources. The center of the first source triangle is defined to be time zero. Note that this is NOT in general the hypocentral time, or the start time of the source (marked as tstart). The parameter `time shift` in the `CMTSOLUTION` file would be t1(=0), t2, t3 in this case, and the parameter `half duration` would be hdur1, hdur2, hdur3 for the sources 1, 2, 3 respectively.<span data-label="fig:sourcetiming"></span>](figures/source_timing.pdf)
-<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Example of timing for three sources. The center of the first source triangle is defined to be time zero. Note that this is NOT in general the hypocentral time, or the start time of the source (marked as tstart). The parameter `time shift` in the `CMTSOLUTION` file would be t1(=0), t2, t3 in this case, and the parameter `half duration` would be hdur1, hdur2, hdur3 for the sources 1, 2, 3 respectively.<span data-label="fig:sourcetiming"></span></span></div>
 
 The solver can calculate seismograms at any number of stations for basically the same numerical cost, so the user is encouraged to include as many stations as conceivably useful in the `STATIONS` file, which looks like this:
 
@@ -157,5 +161,5 @@ Komatitsch, D., and J. Tromp. 2002. “Spectral-Element Simulations of Global Se
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Jul 23, 2020)
+> (Feb 14, 2021)
 

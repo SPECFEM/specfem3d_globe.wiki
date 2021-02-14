@@ -74,13 +74,19 @@ Spherically symmetric isotropic AK135 model (Kennett, Engdahl, and Buland 1995) 
 <span>`1D_ref`</span>  
 A recent 1D Earth model developed by Kustowski, Dziewoński, and Ekstrom (2006). This model is the 1D background model for the 3D models s362ani, s362wmani, s362ani\_prem, and s29ea.
 
+<span>`1D_Sohl`</span>  
+1D Mars model developed by Sohl and Spohn (1997). This model is model A, mostly constrained by geophysical moment of inertia.
+
+<span>`VPREMOON`</span>  
+1D Moon model developed by Garcia et al. (2011). Uses modified seismic model, starting from table 6 (left side, not geodesic model) with velocity values for outer core and solid inner core based on Weber et al. (2011)
+
 For historical reasons and to provide benchmarks against normal-mode synthetics, the mesher accommodates versions of various 1D models with a single crustal layer with the properties of the original upper crust. These ‘one-crust’ models are:
 
-    1D_isotropic_prem_onecrust
-    1D_transversely_isotropic_prem_onecrust
-    1D_iasp91_onecrust
-    1D_1066a_onecrust
-    1D_ak135f_no_mud_onecrust
+      1D_isotropic_prem_onecrust
+      1D_transversely_isotropic_prem_onecrust
+      1D_iasp91_onecrust
+      1D_1066a_onecrust
+      1D_ak135f_no_mud_onecrust
 
   
 <span>`transversely_isotropic_prem_plus_3D_crust_2.0`</span>  
@@ -153,15 +159,24 @@ Choose the desired record length of the synthetic seismograms (in minutes). This
 <span>`PARTIAL_PHYS_DISPERSION_ONLY` or `UNDO_ATTENUATION`</span>  
 To undo attenuation for sensitivity kernel calculations or forward runs with `SAVE_FORWARD` use one (and only one) of the two flags below. `UNDO_ATTENUATION` is much better (it is exact) and is simpler to use but it requires a significant amount of disk space for temporary storage. It has the advantage of requiring only two simulations for adjoint tomography instead of three in the case of `PARTIAL_PHYS_DISPERSION_ONLY`, i.e. for adjoint tomography it is globally significantly less expensive (each run is slightly more expensive, but only two runs are needed instead of three).
 When using `PARTIAL_PHYS_DISPERSION_ONLY`, to make the approximation reasonably OK you need to take the following steps:
-1/ To calculate synthetic seismograms, do a forward simulation with full attenuation for the model of interest. The goal is to get synthetics that match the data as closely as possible.
-2a/ Make measurements and produce adjoint sources by comparing the resulting synthetics with the data. In the simplest case of a cross-correlation traveltime measurement, use the time-reversed synthetic in the window of interest as the adjoint source.
-2b/ Do a second forward calculation with `PARTIAL_PHYS_DISPERSION_ONLY = .true.` and save the last snapshot.
-3/ Do an adjoint calculation using the adjoint source calculated in 1/, the forward wavefield reconstructed based on 2b/, use `PARTIAL_PHYS_DISPERSION_ONLY = .true.` for the adjoint wavefield, and save the kernel.
+
+1.  To calculate synthetic seismograms, do a forward simulation with full attenuation for the model of interest. The goal is to get synthetics that match the data as closely as possible.
+
+2.  Make measurements and produce adjoint sources by comparing the resulting synthetics with the data. In the simplest case of a cross-correlation traveltime measurement, use the time-reversed synthetic in the window of interest as the adjoint source.
+
+3.  Do a second forward calculation with `PARTIAL_PHYS_DISPERSION_ONLY = .true.` and save the last snapshot.
+
+4.  Do an adjoint calculation using the adjoint source calculated in 1/, the forward wavefield reconstructed based on 2b/, use `PARTIAL_PHYS_DISPERSION_ONLY = .true.` for the adjoint wavefield, and save the kernel.
+
 Thus the kernel calculation uses `PARTIAL_PHYS_DISPERSION_ONLY = .true.` for both the forward and the adjoint wavefields. This is in the spirit of the banana-donut kernels. But the data that are assimilated are based on the full 3D synthetic with attenuation.
 Another, equivalent way of explaining it is:
-1/ Calculate synthetics with full attenuation for the current model. Compare these to the data and measure frequency-dependent traveltime anomalies \(\Delta \tau(\omega)\), e.g.. based upon multi-tapering.
-2/ Calculate synthetics with `PARTIAL_PHYS_DISPERSION_ONLY = .true.` and construct adjoint sources by combining the seismograms from this run with the measurements from 1/. So in the expressions for the multi-taper adjoint source you use the measurements from 1/, but synthetics calculated with `PARTIAL_PHYS_DISPERSION_ONLY = .true.`.
-3/ Construct a kernel by calculating an adjoint wavefield based on the sources constructed in 2/ and convolving it with a forward wavefield with `PARTIAL_PHYS_DISPERSION_ONLY = .true.`. Again, both the forward and adjoint calculations use `PARTIAL_PHYS_DISPERSION_ONLY = .true.`.
+
+1.  Calculate synthetics with full attenuation for the current model. Compare these to the data and measure frequency-dependent traveltime anomalies \(\Delta \tau(\omega)\), e.g.. based upon multi-tapering.
+
+2.  Calculate synthetics with `PARTIAL_PHYS_DISPERSION_ONLY = .true.` and construct adjoint sources by combining the seismograms from this run with the measurements from 1/. So in the expressions for the multi-taper adjoint source you use the measurements from 1/, but synthetics calculated with `PARTIAL_PHYS_DISPERSION_ONLY = .true.`.
+
+3.  Construct a kernel by calculating an adjoint wavefield based on the sources constructed in 2/ and convolving it with a forward wavefield with `PARTIAL_PHYS_DISPERSION_ONLY = .true.`. Again, both the forward and adjoint calculations use `PARTIAL_PHYS_DISPERSION_ONLY = .true.`.
+
 Note that if you replace multi-taper measurements with cross-correlation measurements you will measure a cross-correlation traveltime anomaly in 1/, i.e., some delay time \(\Delta T\). Then you would calculate an adjoint wavefield with `PARTIAL_PHYS_DISPERSION_ONLY = .true.` and use the resulting time-reversed seismograms weighted by \(\Delta T\) as the adjoint source. This wavefield interacts with a forward wavefield calculated with `PARTIAL_PHYS_DISPERSION_ONLY = .true.`. If \(\Delta T=1\) one gets a banana-donut kernel, i.e., a kernel for the case in which there are no observed seismograms (no data), as explained for instance on page 5 of Zhou, Liu, and Tromp (2011).
 
 <span>`MOVIE_SURFACE`</span>  
@@ -436,6 +451,8 @@ Dahlen, F. A., and J. Tromp. 1998. *Theoretical Global Seismology*. Princeton, N
 
 Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. Inter.* 25 (4): 297–356.
 
+Garcia, R.F., J. Gagnepain-Beyneix, S. Chevrot, and P. Lognonné. 2011. “Very Preliminary Reference Moon Model.” *Phys. Earth Planet. Inter.* 188: 96–113.
+
 Gilbert, F., and A. M. Dziewoński. 1975. “An Application of Normal Mode Theory to the Retrieval of Structural Parameters and Source Mechanisms from Seismic Spectra.” *Philos. Trans. R. Soc. London A* 278: 187–269.
 
 Kennett, B. L. N., and E. R. Engdahl. 1991. “Traveltimes for Global Earthquake Location and Phase Identification.” *Geophys. J. Int.* 105: 429–65.
@@ -468,12 +485,16 @@ Sadourny, R. 1972. “Conservative Finite-Difference Approximations of the Primi
 
 Seriani, G<span>é</span>za, and Saulo P. Oliveira. 2007. “Optimal Blended Spectral-Element Operators for Acoustic Wave Modeling.” *Geophysics* 72 (5): SM95–M106. doi:[10.1190/1.2750715](http://dx.doi.org/10.1190/1.2750715).
 
+Sohl, F., and T. Spohn. 1997. “The Interior Structure of Mars: Implications from SNC Meteorites.” *J. Geophys. Res.* 102: 1613–35.
+
 Tesauro, M., M. K. Kaban, and S. A. P. L. Cloetingh. 2008. “EuCrust-07: A New Reference Model for the European Crust.” *Geophys. Res. Lett.* 35: L05313. doi:[10.1029/2007GL032244](http://dx.doi.org/10.1029/2007GL032244).
+
+Weber, R. C., P.-Y. Lin, E.J. Garnero, Q. Williams, and P. Lognonné. 2011. “Seismic Detection of the Lunar Core.” *Science* 331: 309–12.
 
 Zhou, Ying, Qinya Liu, and Jeroen Tromp. 2011. “Surface Wave Sensitivity: Mode Summation Versus Adjoint SEM.” *Geophys. J. Int.* 187 (3): 1560–76. doi:[10.1111/j.1365-246X.2011.05212.x](http://dx.doi.org/10.1111/j.1365-246X.2011.05212.x).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Jul 23, 2020)
+> (Feb 14, 2021)
 
