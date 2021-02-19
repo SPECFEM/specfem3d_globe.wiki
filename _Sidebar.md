@@ -1,5 +1,6 @@
 **Development wiki**
 - [[Home]]
+- [[Using BOAST for generating kernels]]
 
 **User manual**
 - [[01_introduction]]
