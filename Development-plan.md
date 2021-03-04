@@ -7,7 +7,7 @@ last update: March, 2021
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
 | Mars Sohl&Spoon model B  implementation | medium | Q1 2021 | [10%] :wrench: | version 8.0 |
-| ShakeMap PGV/PGA | medium | Q1 2021 | [%50] :wrench: | version 8.0 |
+| ShakeMap PGV/PGA | medium | Q1 2021 | [50%] :wrench: | version 8.0 |
 | HIP version | medium | Q1 2021 | [50%] :wrench: | version 8.0 |
 | smoothing on GPU     | medium | - | :cloud_with_rain: :thumbsup: |
 | add dynamic allocation, remove static compilation | medium | Q2 2021 | :thumbsup: |
