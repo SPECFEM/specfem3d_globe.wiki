@@ -23,6 +23,76 @@ last update: March, 2021
 
 ***
 
+## Continuous testing
+
+[**Github Actions**](https://github.com/geodynamics/specfem3d_globe/actions)<br>
+OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
+- for Pull requests: 
+  - make
+
+[**Buildbot**](http://specfem3d-globe-buildbot.princeton.edu/waterfall)<br>
+OS: Linux (Springdale Linux release 6.10)<br>
+compiler: GCC, Intel (v13.0), CUDA (v5.5)
+
+- for Pull requests:
+  - make  
+  - make --with-mpi  
+  - make --enable-double-precision
+  - make --with-cuda=cuda5  
+  - make (w/ Intel) 
+
+- nightly builds:
+  - regional_Greece_small
+
+
+[**Travis-CI**](https://travis-ci.org/github/geodynamics/specfem3d_globe)<br>
+[![Build Status](https://travis-ci.org/geodynamics/specfem3d_globe.svg?branch=devel)](https://travis-ci.org/geodynamics/specfem3d_globe)
+<br>
+- for Pull requests: 
+  - 19 different tests compile and run a limited number of timesteps
+  - tests MPI version
+  - tests vectorization
+  - tests single & double precision
+  - tests NGLL 5 & NGLL 6
+  - tests CMTSOLUTION & FORCESOLUTION source
+  - tests Newmark & LDDRK time scheme
+  - tests OpenMP version
+  - tests OpenCL version
+  - tests Earth, Mars, Moon setups
+
+[**Code coverage**](https://app.codecov.io/gh/geodynamics/specfem3d)<br>
+[![codecov](https://codecov.io/gh/geodynamics/specfem3d_globe/branch/devel/graph/badge.svg)](https://codecov.io/gh/geodynamics/specfem3d_globe)
+<br>
+  - integrated through travis tests
+  - includes only CPU code tests
+
+**Jenkins**<br>
+OS: Linux (Ubuntu 16.04.7 LTS)<br>
+compiler: GCC (v5.4.0), CUDA (v10.1)<br>
+hardware: CPU Intel(R) Xeon(R) CPU E5-2680 v3, GPU Tesla K40c<br>
+
+- for Pull requests:
+  - make tests
+  - example regional_Greece_small GPU
+  - example global_small GPU
+  - example mars_regional GPU 
+  - example ADIOS1 regional_Greece_small GPU
+  - example ADIOS1 regional_Greece_small kernel GPU
+  - example ADIOS1 regional_Greece_small kernel undo_att GPU
+  - example ADIOS2 regional_Greece_small GPU
+  - example ADIOS2 regional_Greece_small kernel GPU
+  - example ADIOS2 regional_Greece_small kernel undo_att GPU
+  - example moon_global GPU
+  - example noise GPU
+  - example OpenCL regional_Greece_small
+  - example regional_sgloberani
+  - example LDDRK regional_Greece_small
+  - example 2-sources (switched ordering) regional_Greece_small
+  - example point_force
+
+***
+
+
 status  |legend|
 --------|------|
 :heavy_check_mark: | done |
