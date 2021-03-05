@@ -1,7 +1,7 @@
 **Development wiki**
 - [[Home]]
 - [[Development plan]]
-- [[Using BOAST for generating kernels]]
+- [[Using-BOAST-for-generating-kernels]]
 
 **User manual**
 - [[01_introduction]]
