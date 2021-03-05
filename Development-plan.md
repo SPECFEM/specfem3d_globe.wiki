@@ -82,13 +82,13 @@ hardware: CPU Intel(R) Xeon(R) CPU E5-2680 v3, GPU Tesla K40c<br>
   - example ADIOS2 regional_Greece_small GPU
   - example ADIOS2 regional_Greece_small kernel GPU
   - example ADIOS2 regional_Greece_small kernel undo_att GPU
+  - example regional_Greece_small OpenCL 
+  - example regional_Greece_small LDDRK GPU
+  - example regional_sgloberani GPU
   - example moon_global GPU
   - example noise GPU
-  - example OpenCL regional_Greece_small
-  - example regional_sgloberani
-  - example LDDRK regional_Greece_small
-  - example 2-sources (switched ordering) regional_Greece_small
-  - example point_force
+  - example 2-sources (switched ordering) regional_Greece_small GPU
+  - example point_force GPU
 
 ***
 
