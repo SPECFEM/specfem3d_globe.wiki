@@ -6,14 +6,20 @@ last update: March, 2021
 
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
+| **Models** |
 | Mars Sohl&Spoon model B  implementation | medium | Q1 2021 | [10%] :wrench: | version 8.0 |
+| **Code / Features** |
 | ShakeMap PGV/PGA | medium | Q1 2021 | [50%] :wrench: | version 8.0 |
-| HIP version | medium | Q1 2021 | [50%] :wrench: | version 8.0 |
-| smoothing on GPU     | medium | - | :cloud_with_rain: :thumbsup: |
 | add dynamic allocation, remove static compilation | medium | Q2 2021 | :thumbsup: |
+| **I/O** |
 | ADIOS complete post-process tools | medium | - | :cloud_with_rain: |
-| CUDA improvements: <ul><li>combine R_xz,R_xy,../epsilondev_xx,..;</li><li>comment() for ruby kernels;</li><li>compute_add_sources() without memcpy at each step;</li><li>decrease register usage in crust_mantle_..kernel;</li><li>use 2. compute stream for 2 passes inner/outer elements;</li><li>use event synchronization rather than stream sync;</li><li>use float4 for d.x,d.y,d.z,d.w and use as 3D x/y/z arrays</li></ul> | medium | - | :cloud_with_rain: |
+| **Time schemes** |
 | higher-order time scheme symplectic | low | - | - |
+| **GPU version** |
+| HIP version | medium | Q1 2021 | [100%] :heavy_check_mark: | version 8.0 |
+| CUDA-aware MPI | medium | Q1 2021 | [100%] :heavy_check_mark: | version 8.0 |
+| smoothing on GPU     | medium | - | :cloud_with_rain: :thumbsup: |
+| CUDA improvements: <ul><li>combine R_xz,R_xy,../epsilondev_xx,..;</li><li>comment() for ruby kernels;</li><li>compute_add_sources() without memcpy at each step;</li><li>decrease register usage in crust_mantle_..kernel;</li><li>use 2. compute stream for 2 passes inner/outer elements;</li><li>use event synchronization rather than stream sync;</li><li>use float4 for d.x,d.y,d.z,d.w and use as 3D x/y/z arrays</li></ul> | medium | - | :cloud_with_rain: |
 
 ***
 
@@ -28,29 +34,36 @@ last update: March, 2021
 [**Github Actions**](https://github.com/geodynamics/specfem3d_globe/actions)<br>
 ![Workflow](https://github.com/geodynamics/specfem3d_globe/actions/workflows/CI.yml/badge.svg)
 <br>
-OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
-- for Pull requests: 
+OS: Linux (Ubuntu-latest 20.04, Ubuntu 18.04), MacOS (v10.15 Catalina)<br>
+
+- for Pull requests:
+  - Intel OneAPI compiler latest (2021.3.0)
   - make
+  - make tests
+
 
 [**Buildbot**](http://specfem3d-globe-buildbot.princeton.edu/waterfall)<br>
 OS: Linux (Springdale Linux release 6.10)<br>
-compiler: GCC, Intel (v13.0), CUDA (v5.5)
+compiler: GCC, Intel (v13.0), CUDA (v5.5)<br>
 
 - for Pull requests:
   - make  
   - make --with-mpi  
   - make --enable-double-precision
   - make --with-cuda=cuda5  
-  - make (w/ Intel) 
+  - make (w/ Intel)
+
 
 - nightly builds:
   - regional_Greece_small
 
 
-[**Travis-CI**](https://travis-ci.org/github/geodynamics/specfem3d_globe)<br>
-[![Build Status](https://travis-ci.org/geodynamics/specfem3d_globe.svg?branch=devel)](https://travis-ci.org/geodynamics/specfem3d_globe)
+[**Travis-CI**](https://travis-ci.com/github/geodynamics/specfem3d_globe)<br>
+[![Build Status](https://travis-ci.com/geodynamics/specfem3d_globe.svg?branch=devel)](https://travis-ci.com/geodynamics/specfem3d_globe)
 <br>
-- for Pull requests: 
+Architecture: IBM Power, ARM<br>
+OS: Linux (Ubuntu 18.04 Bionic)<br>
+- for Pull requests:
   - 19 different tests compile and run a limited number of timesteps
   - tests MPI version
   - tests vectorization
@@ -61,6 +74,16 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
   - tests OpenMP version
   - tests OpenCL version
   - tests Earth, Mars, Moon setups
+
+
+[**Azure Pipelines**](https://dev.azure.com/danielpeter22/SPECFEM3D_GLOBE/_build)<br>
+[![Azure Status](https://dev.azure.com/danielpeter22/SPECFEM3D_GLOBE/_apis/build/status/geodynamics.specfem3d_globe?branchName=devel)](https://dev.azure.com/danielpeter22/SPECFEM3D_GLOBE/_build/latest?definitionId=2&branchName=devel)<br>
+OS: Linux (Ubuntu-latest 20.04, Ubuntu 18.04)<br>
+- for Pull requests:
+  - compilation tests for GCC 7/9/10
+  - compilation tests for CUDA 10/11
+
+
 
 [**Code coverage**](https://app.codecov.io/gh/geodynamics/specfem3d)<br>
 [![codecov](https://codecov.io/gh/geodynamics/specfem3d_globe/branch/devel/graph/badge.svg)](https://codecov.io/gh/geodynamics/specfem3d_globe)
@@ -77,14 +100,14 @@ hardware: CPU Intel(R) Xeon(R) CPU E5-2680 v3, GPU Tesla K40c<br>
   - make tests
   - example regional_Greece_small GPU
   - example global_small GPU
-  - example mars_regional GPU 
+  - example mars_regional GPU
   - example ADIOS1 regional_Greece_small GPU
   - example ADIOS1 regional_Greece_small kernel GPU
   - example ADIOS1 regional_Greece_small kernel undo_att GPU
   - example ADIOS2 regional_Greece_small GPU
   - example ADIOS2 regional_Greece_small kernel GPU
   - example ADIOS2 regional_Greece_small kernel undo_att GPU
-  - example regional_Greece_small OpenCL 
+  - example regional_Greece_small OpenCL
   - example regional_Greece_small LDDRK GPU
   - example regional_sgloberani GPU
   - example moon_global GPU
