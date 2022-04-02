@@ -7,10 +7,11 @@ last update: March, 2021
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
 | **Models** |
-| Mars Sohl&Spoon model B  implementation | medium | Q1 2021 | [10%] :wrench: | version 8.0 |
+| Mars Sohl&Spoon model B  implementation | medium | Q1 2022 | [50%] :wrench: | version 8.0 |
 | **Code / Features** |
-| ShakeMap PGV/PGA | medium | Q1 2021 | [50%] :wrench: | version 8.0 |
-| add dynamic allocation, remove static compilation | medium | Q2 2021 | :thumbsup: |
+| ShakeMap PGV/PGA | medium | Q2 2022 | [50%] :wrench: | version 8.0 |
+| add dynamic allocation, remove static compilation | medium | Q1 2022 | :thumbsup: |
+| adding Sponge ABC layers | medium | Q2 2022 | :cloud_with_rain: |
 | **I/O** |
 | ADIOS complete post-process tools | medium | - | :cloud_with_rain: |
 | **Time schemes** |
@@ -18,7 +19,7 @@ last update: March, 2021
 | **GPU version** |
 | HIP version | medium | Q1 2021 | [100%] :heavy_check_mark: | version 8.0 |
 | CUDA-aware MPI | medium | Q1 2021 | [100%] :heavy_check_mark: | version 8.0 |
-| smoothing on GPU     | medium | - | :cloud_with_rain: :thumbsup: |
+| smoothing on GPU | medium | Q1 2022 | [100%] :heavy_check_mark: | version 8.0
 | CUDA improvements: <ul><li>combine R_xz,R_xy,../epsilondev_xx,..;</li><li>comment() for ruby kernels;</li><li>compute_add_sources() without memcpy at each step;</li><li>decrease register usage in crust_mantle_..kernel;</li><li>use 2. compute stream for 2 passes inner/outer elements;</li><li>use event synchronization rather than stream sync;</li><li>use float4 for d.x,d.y,d.z,d.w and use as 3D x/y/z arrays</li></ul> | medium | - | :cloud_with_rain: |
 
 ***
