@@ -236,8 +236,9 @@ foreach $name (@objects) {
   #system("$pandoc -s $tmp -f latex -t $format -o $mkname --biblio $bib --filter pandoc-citeproc $addons");
   #
   # pandoc versions >= 2.x
-  # see https://pandoc.org/MANUAL.htm
+  # see: https://pandoc.org/MANUAL.htm
   # format 'markdown_github' is deprecated, using 'gfm' instead with extensions '-yaml_metadata_block-raw_html+hard_line_breaks'
+  # check list of extensions: pandoc --list-extensions=gfm
   #
   system("cp -v $tmp tmp.txt");
   system("$pandoc --from latex --to gfm-yaml_metadata_block-raw_html+hard_line_breaks --output=$mkname $addons --bibliography=$bib --citeproc --standalone $tmp");
