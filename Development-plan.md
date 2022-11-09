@@ -32,8 +32,8 @@ last update: March, 2021
 
 ## Continuous testing
 
-[**Github Actions**](https://github.com/geodynamics/specfem3d_globe/actions)<br>
-![Workflow](https://github.com/geodynamics/specfem3d_globe/actions/workflows/CI.yml/badge.svg)
+[**Github Actions**](https://github.com/SPECFEM/specfem3d_globe/actions)<br>
+![Workflow](https://github.com/SPECFEM/specfem3d_globe/actions/workflows/CI.yml/badge.svg)
 <br>
 OS: Linux (Ubuntu-latest 20.04, Ubuntu 18.04), MacOS (v10.15 Catalina)<br>
 
@@ -59,8 +59,8 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)<br>
   - regional_Greece_small
 
 
-[**Travis-CI**](https://travis-ci.com/github/geodynamics/specfem3d_globe)<br>
-[![Build Status](https://travis-ci.com/geodynamics/specfem3d_globe.svg?branch=devel)](https://travis-ci.com/geodynamics/specfem3d_globe)
+[**Travis-CI**](https://app.travis-ci.com/github/SPECFEM/specfem3d_globe)<br>
+[![Build Status](https://app.travis-ci.com/SPECFEM/specfem3d_globe.svg?branch=devel)](https://app.travis-ci.com/SPECFEM/specfem3d_globe)
 <br>
 Architecture: IBM Power, ARM<br>
 OS: Linux (Ubuntu 18.04 Bionic)<br>
@@ -86,8 +86,8 @@ OS: Linux (Ubuntu-latest 20.04, Ubuntu 18.04)<br>
 
 
 
-[**Code coverage**](https://app.codecov.io/gh/geodynamics/specfem3d)<br>
-[![codecov](https://codecov.io/gh/geodynamics/specfem3d_globe/branch/devel/graph/badge.svg)](https://codecov.io/gh/geodynamics/specfem3d_globe)
+[**Code coverage**](https://app.codecov.io/gh/SPECFEM/specfem3d_globe)<br>
+[![codecov](https://codecov.io/gh/SPECFEM/specfem3d_globe/branch/devel/graph/badge.svg)](https://codecov.io/gh/SPECFEM/specfem3d_globe)
 <br>
   - integrated through travis tests
   - includes only CPU code tests

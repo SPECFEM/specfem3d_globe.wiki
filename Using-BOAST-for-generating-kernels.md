@@ -36,7 +36,7 @@ Note that we do provide all generated CUDA and OpenCL kernels in `src/gpu/kernel
 ## Kernel generation
 
 The ruby source code files of our BOAST kernels are all here:   
-  [src/gpu/boast](https://github.com/geodynamics/specfem3d_globe/tree/master/src/gpu/boast)
+  [src/gpu/boast](https://github.com/SPECFEM/specfem3d_globe/tree/master/src/gpu/boast)
 
 To generate new CUDA and OpenCL kernels:
 

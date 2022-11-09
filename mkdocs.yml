@@ -10,11 +10,11 @@
 #
 
 site_name: SPECFEM3D_GLOBE
-site_url: https://geodynamics.org/cig/software/specfem3d_globe/
+site_url: https://geodynamics.org/resources/specfem3d
 site_description: Documentation for SPECFEM3D_GLOBE
 
-repo_url: https://github.com/geodynamics/specfem3d_globe
-copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem3d_globe">SPECFEM3D_GLOBE</a>
+repo_url: https://github.com/SPECFEM/specfem3d_globe
+copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem3d_globe">SPECFEM3D_GLOBE</a>
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...
