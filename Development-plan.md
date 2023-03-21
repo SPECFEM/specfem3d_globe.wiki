@@ -33,7 +33,7 @@ last update: March, 2021
 
 ### Version history
 - version 8.0, March 2023:<br>
-Wolfgang Bangerth, Stephen Beller, Ebru Bozdag, Caio Ciardelli, Congyue Cui, Armando Espindola-Carmona, Rene Gassmoeller, Sunny Gogar, Leopold Grinberg, Elodie Kendall, Wenjie Lei, Amanda McPherson, Ridvan Orsvuran, Daniel Peter, Norbert Podhorszki, Eduardo Valero Cano.
+Wolfgang Bangerth, Stephen Beller, Ebru Bozdag, Caio Ciardelli, Congyue Cui, Armando Espindola-Carmona, Rene Gassmoeller, Sunny Gogar, Leopold Grinberg, Quancheng Huang, Elodie Kendall, Wenjie Lei, Amanda McPherson, Yellapragada Meenakshi, Ridvan Orsvuran, Daniel Peter, Norbert Podhorszki, S.T.G. Raghukanth, Eduardo Valero Cano.
   * support for new Earth, Moon & Mars models
   * ADIOS2 file I/O support
   * GLL models for azimuthal anisotropy & Q
