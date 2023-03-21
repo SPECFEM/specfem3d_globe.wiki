@@ -7,11 +7,11 @@ last update: March, 2021
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
 | **Models** |
-| Mars Sohl&Spoon model B  implementation | medium | Q1 2022 | [50%] :wrench: | version 8.0 |
+| Mars Sohl&Spoon model B  implementation | medium | Q1 2022 | [50%] :wrench: |  |
 | **Code / Features** |
-| ShakeMap PGV/PGA | medium | Q2 2022 | [50%] :wrench: | version 8.0 |
-| add dynamic allocation, remove static compilation | medium | Q1 2022 | :thumbsup: |
-| adding Sponge ABC layers | medium | Q2 2022 | :cloud_with_rain: |
+| ShakeMap PGV/PGA | medium | Q2 2022 | [50%] :wrench: |  |
+| add dynamic allocation, remove static compilation | medium | Q1 2022 | [100%] :heavy_check_mark: | version 8.0 |
+| adding Sponge ABC layers | medium | Q2 2022 | [100%] :heavy_check_mark: | version 8.0 |
 | **I/O** |
 | ADIOS complete post-process tools | medium | - | :cloud_with_rain: |
 | **Time schemes** |
@@ -29,6 +29,22 @@ last update: March, 2021
 | check MPS GPU with simultaneous runs   | medium | - | [0%] :cloud_with_rain: |
 
 ***
+
+
+### Version history
+- version 8.0, March 2023:<br>
+Wolfgang Bangerth, Stephen Beller, Ebru Bozdag, Caio Ciardelli, Congyue Cui, Armando Espindola-Carmona, Rene Gassmoeller, Sunny Gogar, Leopold Grinberg, Elodie Kendall, Wenjie Lei, Amanda McPherson, Ridvan Orsvuran, Daniel Peter, Norbert Podhorszki, Eduardo Valero Cano.
+  * support for new Earth, Moon & Mars models
+  * ADIOS2 file I/O support
+  * GLL models for azimuthal anisotropy & Q
+  * LDDRK on GPU support
+  * Laplacian smoothing 
+  * monochromatic source time functions, sponge absorbing boundaries, steady-state kernels 
+  * mesh cut-off
+  * seismogram down-sampling 
+  * non-static compilation
+
+
 
 ## Continuous testing
 
