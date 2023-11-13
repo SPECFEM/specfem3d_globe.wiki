@@ -1,12 +1,13 @@
 # Development plan
 
 ## SPECFEM3D_GLOBE
-last update: March, 2021
+last update: November, 2023
 
 
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
 | **Models** |
+| EMC models | medium | Q4 2023 | [100%] :heavy_check_mark: | version 8.1 |
 | Mars Sohl&Spoon model B  implementation | medium | Q1 2022 | [50%] :wrench: |  |
 | **Code / Features** |
 | ShakeMap PGV/PGA | medium | Q2 2022 | [50%] :wrench: |  |
@@ -32,6 +33,11 @@ last update: March, 2021
 
 
 ### Version history
+- version 8.1, November 2023:<br>
+Daniel Peter, Julien Thurin, Lucas Sawade.
+  * adds EMC model support; minor fixes and code improvements; updates ADIOS2 and LIBXSMM calls
+
+
 - version 8.0, March 2023:<br>
 Wolfgang Bangerth, Stephen Beller, Ebru Bozdag, Caio Ciardelli, Congyue Cui, Armando Espindola-Carmona, Rene Gassmoeller, Sunny Gogar, Leopold Grinberg, Quancheng Huang, Elodie Kendall, Wenjie Lei, Amanda McPherson, Yellapragada Meenakshi, Ridvan Orsvuran, Daniel Peter, Norbert Podhorszki, S.T.G. Raghukanth, Eduardo Valero Cano.
   * support for new Earth, Moon & Mars models
