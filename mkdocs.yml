@@ -1,5 +1,5 @@
 #
-# readthedocs - user manual documentation for SPECFEM3D_GLOBE
+# readthedocs - user manual documentation for SPECFEM3D Globe
 #
 # see: http://specfem3d-globe.readthedocs.io/
 #
@@ -11,12 +11,12 @@
 #
 
 # site info
-site_name: SPECFEM3D_GLOBE
+site_name: SPECFEM3D Globe
 site_url: https://geodynamics.org/resources/specfem3d
-site_description: Documentation for SPECFEM3D_GLOBE
+site_description: Documentation for SPECFEM3D Globe
 
 repo_url: https://github.com/SPECFEM/specfem3d_globe
-copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem3d_globe">SPECFEM3D_GLOBE</a>
+copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem3d_globe">SPECFEM3D Globe</a>
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...

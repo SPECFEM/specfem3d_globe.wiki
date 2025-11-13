@@ -12,7 +12,7 @@
 Noise Cross-correlation Simulations
 ===================================
 
-The new version of SPECFEM3D_GLOBE includes functionality for seismic noise tomography. Users are recommended to familiarize themselves first with the procedures for running regular earthquake simulations (Chapters [\[cha:Running-the-Mesher\]](#cha:Running-the-Mesher)–[\[cha:Regional-Simulations\]](#cha:Regional-Simulations)) and adjoint simulations (Chapter [\[cha:Adjoint-Simulations\]](#cha:Adjoint-Simulations)). Also, make sure you read the paper ‘Noise cross-correlation sensitivity kernels’ (Tromp et al. 2010) in order to understand noise simulations from a theoretical perspective.
+The new version of SPECFEM3D Globe includes functionality for seismic noise tomography. Users are recommended to familiarize themselves first with the procedures for running regular earthquake simulations (Chapters [\[cha:Running-the-Mesher\]](#cha:Running-the-Mesher)–[\[cha:Regional-Simulations\]](#cha:Regional-Simulations)) and adjoint simulations (Chapter [\[cha:Adjoint-Simulations\]](#cha:Adjoint-Simulations)). Also, make sure you read the paper ‘Noise cross-correlation sensitivity kernels’ (Tromp et al. 2010) in order to understand noise simulations from a theoretical perspective.
 
 New Requirements on ‘Old’ Input Parameter Files
 -----------------------------------------------
@@ -23,7 +23,7 @@ As usual, the three main input files are crucial: `DATA/Par_file`, `DATA/CMTSOLU
 
 `DATA/STATIONS` remains the same as in previous earthquake simulations, except that the order of stations listed in `DATA/STATIONS` is now important. The order will be used later to identify the ‘main’ receiver, i.e., the one that simultaneously cross correlates with the others. Please be noted that the actual station file used in the simulation is `OUTPUT_FILES/STATIONS_FILTERED`, which is generated when you run your simulations. (e.g., in regional simulations we may have included stations out of the region of our interests in `DATA/STATIONS`, so we have to get rid of them.)
 
-`DATA/Par_file` also requires careful attention. New to this version of SPECFEM3D_GLOBE, a parameter called `NOISE_TOMOGRAPHY` has been added that specifies the type of simulation to be run. `NOISE_TOMOGRAPHY` is an integer with possible values 0, 1, 2 and 3. For example, when `NOISE_TOMOGRAPHY` equals 0, a regular earthquake simulation will be run. When `NOISE_TOMOGRAPHY` is equal to 1/2/3, you are about to run step 1/2/3 of the noise simulations respectively. Should you be confused by the three steps, refer to Tromp et al. (2010) for details.
+`DATA/Par_file` also requires careful attention. New to this version of SPECFEM3D Globe, a parameter called `NOISE_TOMOGRAPHY` has been added that specifies the type of simulation to be run. `NOISE_TOMOGRAPHY` is an integer with possible values 0, 1, 2 and 3. For example, when `NOISE_TOMOGRAPHY` equals 0, a regular earthquake simulation will be run. When `NOISE_TOMOGRAPHY` is equal to 1/2/3, you are about to run step 1/2/3 of the noise simulations respectively. Should you be confused by the three steps, refer to Tromp et al. (2010) for details.
 
 Another change to `DATA/Par_file` involves the parameter `RECORD_LENGTH_IN_MINUTES`. While for regular earthquake simulations this parameter specifies the length of synthetic seismograms generated, for noise simulations it specifies the length of the seismograms used to compute cross correlations. The actual cross correlations are thus twice this length. The code automatically makes modification accordingly, if `NOISE_TOMOGRAPHY` is not zero.
 
@@ -63,7 +63,7 @@ Proper parameters in those ‘old’ input files are not enough for noise simula
 
       NOISE_TOMOGRAPHY(NSTEP, dt, Tmin, Tmax, NOISE_MODEL)
 
-  `NSTEP` and `dt` have been given when compiling the specfem3D source code; `Tmin` and `Tmax` correspond to the period range you are interested in; `NOISE_MODEL` denotes the noise model you will be using. Details can be found in the Matlab script.
+  `NSTEP` and `dt` have been given when compiling the SPECFEM3D Globe source code; `Tmin` and `Tmax` correspond to the period range you are interested in; `NOISE_MODEL` denotes the noise model you will be using. Details can be found in the Matlab script.
 
   After running the Matlab script, you will be given the following information (plus a figure in Matlab):
 
@@ -71,17 +71,17 @@ Proper parameters in those ‘old’ input files are not enough for noise simula
       the source time function has been saved in:
       /data2/yangl/3D_NOISE/S_squared         (note this path must be different)
       S_squared should be put into directory:
-      ./NOISE_TOMOGRAPHY/ in the SPECFEM3D_GLOBE package
+      ./NOISE_TOMOGRAPHY/ in the SPECFEM3D Globe package
 
   In other words, the Matlab script creates a file called `S_squared`, which is the first ‘new’ input file we encounter for noise simulations.
 
   One may choose a flat noise spectrum rather than Peterson’s noise model. This can be done easily by modifying the Matlab script a little bit.
 
-- Create a new directory in the SPECFEM3D_GLOBE package, name it as `NOISE_TOMOGRAPHY`. In fact, this new directory should have been created already when checking out the package. We will add/replace some information needed in this folder.
+- Create a new directory in the SPECFEM3D Globe package, name it as `NOISE_TOMOGRAPHY`. In fact, this new directory should have been created already when checking out the package. We will add/replace some information needed in this folder.
 
 - Put the Matlab-generated-file `S_squared` in `NOISE_TOMOGRAPHY`.
 
-  That’s to say, you will have a file `NOISE_TOMOGRAPHY/S_squared` in the SPECFEM3D_GLOBE package.
+  That’s to say, you will have a file `NOISE_TOMOGRAPHY/S_squared` in the SPECFEM3D Globe package.
 
 - Create a file called `NOISE_TOMOGRAPHY/irec_main_noise`. Note that this file should be put in directory `NOISE_TOMOGRAPHY` as well. This file contains only one integer, which is the ID of the ‘main’ receiver. For example, if in this file shows 5, it means that the fifth receiver listed in `DATA/STATIONS` becomes the ‘main’. That’s why we mentioned previously that the order of receivers in `DATA/STATIONS` is important.
 
@@ -154,5 +154,5 @@ Tromp, Jeroen, Yang Luo, Shravan Hanasoge, and Daniel Peter. 2010. “Noise Cros
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Dec 20, 2023)
+> (Nov 13, 2025)
 

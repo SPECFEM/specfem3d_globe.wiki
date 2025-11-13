@@ -11,7 +11,7 @@ You are now ready to compile the mesher. In the directory with the source code, 
 
 Input for the mesher (and the solver) is provided through the parameter file `Par_file`, which resides in the subdirectory `DATA`. Before running the mesher, a number of parameters need to be set in the `Par_file`. This requires a basic understanding of how the SEM is implemented, and we encourage you to read Komatitsch and Vilotte (1998; Komatitsch and Tromp 1999, 2002a, 2002b; Chaljub 2000; Komatitsch, Ritsema, and Tromp 2002; Chaljub, Capdeville, and Vilotte 2003; Capdeville et al. 2003) and Chaljub and Valette (2004). A detailed theoretical analysis of the dispersion and stability properties of the SEM is available in Cohen (2002), De Basabe and Sen (2007) and Seriani and Oliveira (2007).
 
-In this chapter we will focus on simulations at the scale of the entire globe. Regional simulations will be addressed in Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations). The spectral-element mesh for a SPECFEM3D_GLOBE simulation is based upon a mapping from the cube to the sphere called the *cubed sphere* (Sadourny 1972; Ronchi, Ianoco, and Paolucci 1996). This cubed-sphere mapping breaks the globe into 6 chunks, each of which is further subdivided in terms of $n^{2}$ mesh slices, where $n\ge1$ is a positive integer, for a total of $6\times n^{2}$ slices (Figure [\[figure:mpi_slices\]](#figure:mpi_slices)). Thus the minimum number of processors required for a global simulation is 6 (although it is theoretically possible to run more than one slice per processor).
+In this chapter we will focus on simulations at the scale of the entire globe. Regional simulations will be addressed in Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations). The spectral-element mesh for a SPECFEM3D Globe simulation is based upon a mapping from the cube to the sphere called the *cubed sphere* (Sadourny 1972; Ronchi, Ianoco, and Paolucci 1996). This cubed-sphere mapping breaks the globe into 6 chunks, each of which is further subdivided in terms of $n^{2}$ mesh slices, where $n\ge1$ is a positive integer, for a total of $6\times n^{2}$ slices (Figure [\[figure:mpi_slices\]](#figure:mpi_slices)). Thus the minimum number of processors required for a global simulation is 6 (although it is theoretically possible to run more than one slice per processor).
 
 ![](figures/mpi_slices.jpg) ![](figures/fullmesh_18.jpg) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div>
 
@@ -80,6 +80,9 @@ A 1D Earth model developed by Ma and Tkalcic (2021) called CCREM: a new referenc
 
 `Ishii`  
 Combines the 1D transversely isotropic PREM with the anisotropic inner core model defined by Ishii et al. (2002).
+
+`1D_Berkeley`  
+A 1D transversely isotropic Earth model developed by French and Romanowicz (2014) as reference model for SEMUCB-WM1.
 
 for Mars:
 
@@ -154,6 +157,12 @@ A Block Mantle & Spherical Harmonics (BKMNS) expansion model developed by Ciarde
 `EMC_model`  
 Reads in an IRIS EMC model provided by the user. For more details how to compile and setup the code, please see the README info in folder `DATA/IRIS_EMC/`.
 
+`SEMUCB_A3d`  
+A global radially anisotropic shear velocity model from spectral-element waveform tomography developed by French and Romanowicz (2014) at Berkeley.
+
+`SEMUCB_A3d_3dQ`  
+The elastic global Berkeley model (SEMUCB) combined with the 3D attenuation model developed by Karaoglu and Romanowicz (2018).
+
 for Mars:
 
 `1D_Sohl_3d_crust`  
@@ -178,7 +187,7 @@ Set to `.true.` if the effect of the oceans on seismic wave propagation should b
 `ELLIPTICITY`  
 Set to `.true.` if the mesh should make the Earth model elliptical in shape according to Clairaut’s equation (Dahlen and Tromp 1998). This feature adds no cost to the simulation. After adding ellipticity, the mesh becomes elliptical and thus geocentric and geodetic/geographic latitudes and colatitudes differ (longitudes are unchanged). From (Dahlen and Tromp 1998): "Spherically-symmetric Earth models all have the same hydrostatic surface ellipticity 1/299.8. This is 0.5 percent smaller than observed flattening of best-fitting ellipsoid 1/298.3. The discrepancy is referred to as the "excess equatorial bulge of the Earth", an early discovery of artificial satellite geodesy." From Paul Melchior, IUGG General Assembly, Vienna, Austria, August 1991 Union lecture, available at www.agu.org/books: "It turns out that the spheroidal models constructed on the basis of the spherically-symmetric models (PREM, 1066A) by using the Clairaut differential equation to calculate the flattening in function of the radius vector imply hydrostaticity. These have surface ellipticity 1/299.8 and a corresponding dynamical flattening of .0033 (PREM). The actual ellipticty of the Earth for a best-fitting ellipsoid is 1/298.3 with a corresponding dynamical flattening of .0034."
 
-Thus, flattening f = 1/299.8 is what is used in SPECFEM3D_GLOBE, as it should. And eccentricity squared $e^2 = 1 - (1-f)^2 = 1 - (1 - 1/299.8)^2 = 0.00665998813529$, and the correction factor used in the code to convert geographic latitudes to geocentric is $1 - e^2 = (1-f)^2 = (1 - 1/299.8)^2 = 0.9933400118647$. As a comparison, the classical World Geodetic System reference ellipsoid WGS 84 (see e.g. <http://en.wikipedia.org/wiki/World_Geodetic_System>) has $f = 1/298.2572236$.
+Thus, flattening f = 1/299.8 is what is used in SPECFEM3D Globe, as it should. And eccentricity squared $e^2 = 1 - (1-f)^2 = 1 - (1 - 1/299.8)^2 = 0.00665998813529$, and the correction factor used in the code to convert geographic latitudes to geocentric is $1 - e^2 = (1-f)^2 = (1 - 1/299.8)^2 = 0.9933400118647$. As a comparison, the classical World Geodetic System reference ellipsoid WGS 84 (see e.g. <http://en.wikipedia.org/wiki/World_Geodetic_System>) has $f = 1/298.2572236$.
 
 For Mars, a flattening factor 1/169.8 is used (based on Smith et al. 1999, Science, 284). For Moon, a flattening factor 1/901.0 is currently taken. These values can be modified in file `setup/constants.h`.
 
@@ -460,16 +469,16 @@ Another file generated by the mesher is the header file `OUTPUT_FILES/values_fro
 
 For a given model, set of nodes, and set of parameters in `Par_file`, one only needs to run the mesher once and for all, even if one wants to run several simulations with different sources and/or receivers (the source and receiver information is used in the solver only).
 
-Please note that it is difficult to correctly sample S waves in the inner core of the Earth because S-wave velocity is very small there. Therefore, correctly sampling S waves in the inner core would require a very dense mesh, which in turn would drastically reduce the time step of the explicit time scheme because the P wave velocity is very high in the inner core (Poisson’s ratio is roughly equal to 0.44). Because shear wave attenuation is very high in the inner core ($Q_{\mu}$ is approximately equal to 85), we have therefore decided to design the inner core mesh such that P waves are very well sampled but S waves are right at the sampling limit or even slightly below. This works fine because spurious numerical oscillations due to S-wave subsampling are almost completely suppressed by attenuation. However, this implies that one should not use SPECFEM3D_GLOBE with the regular mesh and period estimates of Table [\[table:nex\]](#table:nex) to study the PKJKP phase very precisely. If one is interested in that phase, one should use typically 1.5 times to twice the number of elements NEX indicated in the table.
+Please note that it is difficult to correctly sample S waves in the inner core of the Earth because S-wave velocity is very small there. Therefore, correctly sampling S waves in the inner core would require a very dense mesh, which in turn would drastically reduce the time step of the explicit time scheme because the P wave velocity is very high in the inner core (Poisson’s ratio is roughly equal to 0.44). Because shear wave attenuation is very high in the inner core ($Q_{\mu}$ is approximately equal to 85), we have therefore decided to design the inner core mesh such that P waves are very well sampled but S waves are right at the sampling limit or even slightly below. This works fine because spurious numerical oscillations due to S-wave subsampling are almost completely suppressed by attenuation. However, this implies that one should not use SPECFEM3D Globe with the regular mesh and period estimates of Table [\[table:nex\]](#table:nex) to study the PKJKP phase very precisely. If one is interested in that phase, one should use typically 1.5 times to twice the number of elements NEX indicated in the table.
 
-Regarding fluid/solid coupling at the CMB and ICB, in SPECFEM3D_GLOBE we do not use the fluid-solid formulation of Komatitsch and Tromp (2002a) and Komatitsch and Tromp (2002b) anymore, we now use a displacement potential in the fluid (rather than a velocity potential as in Komatitsch and Tromp (2002a) and Komatitsch and Tromp (2002b)). This leads to the simpler fluid-solid matching condition introduced by Chaljub and Valette (2004) with no numerical iterations at the CMB and ICB.
+Regarding fluid/solid coupling at the CMB and ICB, in SPECFEM3D Globe we do not use the fluid-solid formulation of Komatitsch and Tromp (2002a) and Komatitsch and Tromp (2002b) anymore, we now use a displacement potential in the fluid (rather than a velocity potential as in Komatitsch and Tromp (2002a) and Komatitsch and Tromp (2002b)). This leads to the simpler fluid-solid matching condition introduced by Chaljub and Valette (2004) with no numerical iterations at the CMB and ICB.
 
 For accuracy reasons, in the mesher the coordinates of the mesh points (arrays xstore, ystore and zstore) are always created in double precision. If the solver is compiled in single precision mode, the mesh coordinates are converted to single precision before being saved in the local mesh files.
 
 Memory requirements
 -------------------
 
-The SPECFEM3D_GLOBE memory requirements can be estimated before or after running the mesher using the small serial program `./bin/xcreate_header_file`, which reads the input file `DATA/Par_file` and displays the total amount of memory that will be needed by the mesher and the solver to run it. This way, users can easily modify the parameters and check that their simulation will fit in memory on their machine. The file created by `xcreate_header_file` is called `OUTPUT_FILES/values_from_mesher.h` and contains even more details about the future simulation.
+The SPECFEM3D Globe memory requirements can be estimated before or after running the mesher using the small serial program `./bin/xcreate_header_file`, which reads the input file `DATA/Par_file` and displays the total amount of memory that will be needed by the mesher and the solver to run it. This way, users can easily modify the parameters and check that their simulation will fit in memory on their machine. The file created by `xcreate_header_file` is called `OUTPUT_FILES/values_from_mesher.h` and contains even more details about the future simulation.
 
 Please note that running these codes is optional because no information needed by the solver is generated.
 
@@ -498,11 +507,15 @@ De Basabe, Jonás D., and Mrinal K. Sen. 2007. “Grid Dispersion and Stability 
 
 Dziewoński, A. M., and D. L. Anderson. 1981. “Preliminary Reference Earth Model.” *Phys. Earth Planet. Inter.* 25 (4): 297–356.
 
+French, S. W., and B. A. Romanowicz. 2014. “Whole-Mantle Radially Anisotropic Shear Velocity Structure from Spectral-Element Waveform Tomography.” *Geophys. J. Int.* 199 (3): 1303–27.
+
 Garcia, R. F., J. Gagnepain-Beyneix, S. Chevrot, and P. Lognonné. 2011. “Very Preliminary Reference Moon Model.” *Phys. Earth Planet. Inter.* 188: 96–113.
 
 Gilbert, F., and A. M. Dziewoński. 1975. “An Application of Normal Mode Theory to the Retrieval of Structural Parameters and Source Mechanisms from Seismic Spectra.” *Philos. Trans. R. Soc. London A* 278: 187–269.
 
 Ishii, M., J. Tromp, A. M. Dziewoński, and G. Ekström. 2002. “Joint Inversion of Normal Mode and Body Wave Data for Inner Core Anisotropy - 1. Laterally Homogeneous Anisotropy.” *J. Geophys. Res. Solid Earth* 107 (B12): 2379.
+
+Karaoglu, H., and B. Romanowicz. 2018. “Global Seismic Attenuation Imaging Using Full-Waveform Inversion: A Comparative Assessment of Different Choices of Misfit Functionals.” *Geophys. J. Int.* 212 (2): 807–26.
 
 Kennett, B. L. N., and E. R. Engdahl. 1991. “Traveltimes for Global Earthquake Location and Phase Identification.” *Geophys. J. Int.* 105: 429–65.
 
@@ -553,5 +566,5 @@ Zhou, Ying, Qinya Liu, and Jeroen Tromp. 2011. “Surface Wave Sensitivity: Mode
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Dec 20, 2023)
+> (Nov 13, 2025)
 
