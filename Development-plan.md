@@ -1,6 +1,6 @@
 # Development plan
 
-## SPECFEM3D_GLOBE
+## SPECFEM3D Globe
 last update: November, 2023
 
 
