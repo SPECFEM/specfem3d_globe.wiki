@@ -19,29 +19,29 @@ One-Chunk Simulations
 
 For a one-chunk regional simulation the following parameters need to be set in the `Par_file`:
 
-`NCHUNKS`  
+`NCHUNKS`
 Must be set to 1.
 
-`ANGULAR_WIDTH_XI_IN_DEGREES`  
+`ANGULAR_WIDTH_XI_IN_DEGREES`
 Denotes the width of one side of the chunk ($90^{\circ}$ is a classical value, but you can make it more or less if you want).
 
-`ANGULAR_WIDTH_ETA_IN_DEGREES`  
+`ANGULAR_WIDTH_ETA_IN_DEGREES`
 Denotes the width of the second side of the chunk ($90^{\circ}$ is a classical value, but you can make it more or less if you want). Note that this value may be different from `ANGULAR_WIDTH_XI_IN_DEGREES`.
 
-`CENTER_LATITUDE_IN_DEGREES`  
+`CENTER_LATITUDE_IN_DEGREES`
 Defines the latitude of the center of the chunk (degrees).
 
-`CENTER_LONGITUDE_IN_DEGREES`  
+`CENTER_LONGITUDE_IN_DEGREES`
 Defines the longitude of the center of the chunk (degrees).
 
-`GAMMA_ROTATION_AZIMUTH`  
+`GAMMA_ROTATION_AZIMUTH`
 Defines the rotation angle of the chunk about its center measured counter clockwise from due North (degrees). The corners of the mesh are output in `OUTPUT_FILES/values_from_mesher.h`. The output corner progression in `OUTPUT_FILES/values_from_mesher.h` is bottom left, bottom right, top left, top right. The rotation azimuth can be changed in the `Par_file` and the corners output `(``OUTPUT_FILES/`
 `values_from_mesher.h``)` by using `xcreate_header_file`. It is important to note that the mesher or the solver does not need to be run to determine the limits of a 1-chunk simulation.
 
-`NEX_XI`  
+`NEX_XI`
 The number of spectral elements along the $\xi$ side of the chunk. This number *must* be 8 $\times$ a multiple of $\nprocxi$ defined below. For a $90^{\circ}$ chunk, we do not recommend using $\nexxi$ less than 64 because the curvature of the Earth cannot be honored if one uses too few elements, which results in inaccurate and unstable simulations.
 
-`NEX_ETA`  
+`NEX_ETA`
 The number of spectral elements along the $\eta$ side of the chunk. This number *must* be 8 $\times$ a multiple of $\nproceta$ defined below. Note that in order to get elements that are close to square on the Earth’s surface, the following ratios should be similar:
 
     ANGULAR_WIDTH_XI_IN_DEGREES / NEX_XI
@@ -49,10 +49,10 @@ The number of spectral elements along the $\eta$ side of the chunk. This number 
 
 Because of the geometry of the cubed sphere, the option of having different values for $\nexxi$ and $\nexeta$ is available only for regional simulations when $\nchunks=1$ (1/6th of the sphere).
 
-`NPROC_XI`  
+`NPROC_XI`
 The number of processors or mesh slices along the $\xi$ side of the chunk. To accommodate the mesh doubling layers, we must have $\nexxi=8\times c\times\nprocxi$, where $c\ge1$ is a positive integer. See Table [\[table:nex\]](#table:nex) for various suitable choices.
 
-`NPROC_ETA`  
+`NPROC_ETA`
 The number of processors or slices along the $\eta$ side of the chunk; we must have $\nexeta=8\times c\times\nproceta$, where $c\ge1$ is a positive integer. $\nprocxi$ and $\nproceta$ must be equal when $\nchunks=6$.
 
 ![S-wave velocity anomalies from the global tomographic model s20rts (Ritsema and Van Heijst 2000) are superimposed on the mesh. For parallel computing purposes, the one-chunk SEM simulation is subdivided in terms of 64 slices. The center of the chunk is at (38.5$^{\circ}$ N, 137.5$^{\circ}$ E), and the lateral dimensions are 30$^{\circ}$ $\times$ 30$^{\circ}$. Two doubling layers are indicated at a depth of 25 km (PREM Moho depth) and a depth of about 1650 km. Shows full view of 25 neighboring slices; see Figure [1.2](#fig:Close-up-view-of) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: S-wave velocity anomalies from the global tomographic model s20rts (Ritsema and Van Heijst 2000) are superimposed on the mesh. For parallel computing purposes, the one-chunk SEM simulation is subdivided in terms of 64 slices. The center of the chunk is at (38.5$^{\circ}$ N, 137.5$^{\circ}$ E), and the lateral dimensions are 30$^{\circ}$ $\times$ 30$^{\circ}$. Two doubling layers are indicated at a depth of 25 km (PREM Moho depth) and a depth of about 1650 km. Shows full view of 25 neighboring slices; see Figure [1.2</span></div> for close-up of upper mantle mesh.](figures/fig5a.jpg)
@@ -65,54 +65,54 @@ By default, the mesher will create a full one-chunk mesh, i.e., for all three re
 
 To create more specific local meshes, an additional option `REGIONAL_MESH_CUTOFF` together with accompanying parameters have been been added to the `Par_file`:
 
-`REGIONAL_MESH_CUTOFF`  
+`REGIONAL_MESH_CUTOFF`
 For regional simulations, choosing this flag will cut-off the mesh at a mesh layer below the given input depth, specified by `REGIONAL_MESH_CUTOFF_DEPTH`.
 
-`REGIONAL_MESH_CUTOFF_DEPTH`  
+`REGIONAL_MESH_CUTOFF_DEPTH`
 For cutoff meshes, determines the cutoff depth in km (possible selections are 24.4, 80, 220, 400, 600, 670, 771)
 
-`REGIONAL_MESH_ADD_2ND_DOUBLING`  
+`REGIONAL_MESH_ADD_2ND_DOUBLING`
 Setting the flag to `.true.` will move the second doubling layer below the 220-km depth layer, to also have a second mesh coarsening possibility for the cut-off mesh.
 
 With these mesh cutoffs parameters, the mesher will remove elements from a standard one-chunk mesh below the cut-off depth. To further tweak and define local meshes, for example by adding multiple doubling layers (similar to the SPECFEM3D Cartesian mesher), the following parameters can be added to the `Par_file` which only take effect if the flag `REGIONAL_MESH_CUTOFF` has been turned on:
 
-`USE_LOCAL_MESH`  
+`USE_LOCAL_MESH`
 Setting this flag to `.true.` will turn on the local mesh layout.
 
-`NUMBER_OF_LAYERS_CRUST`  
+`NUMBER_OF_LAYERS_CRUST`
 For the local mesh layout, determines the number of element layers in the crust. The crustal Moho depth used will be the ficticious Moho depth, i.e., at either 40 or 35 km depth depending on the `RMOHO_STRETCH_ADJUSTMENT` setting in file `setup/constants.h`.
 
-`NUMBER_OF_LAYERS_MANTLE`  
+`NUMBER_OF_LAYERS_MANTLE`
 For the local mesh layout, determines the number of element layers in the mantle. The mantle depth is given by the `REGIONAL_MESH_CUTOFF_DEPTH` setting.
 
-`NDOUBLINGS`  
+`NDOUBLINGS`
 Sets the number of doubling layers in the local mesh. A maximum of 5 doubling layers is accepted. For each doubling layer, the element layer number must be specified.
 
-`NZ_DOUBLING_1`  
+`NZ_DOUBLING_1`
 Sets the position of the first doubling layer (counting the mesh element layers from top down). Additional doubling layer position can be specified by adding `NZ_DOUBLING_2`, `NZ_DOUBLING_3`, .. up to `NZ_DOUBLING_5`.
 
 Applying such a local mesh layout will affect the time step size, and therefore requires the selection of an appropriate time step size. To override the default time step size estimation, one can explicitly specify the size by adding the `DT` parameter:
 
-`DT`  
+`DT`
 A user-specified value for the time step size (in seconds). This setting will override the meshers estimated time step size. To set an appropriate value, one can check in file `OUTPUT_FILES/output_mesher.txt` the output given by the mesher, where you will find a section on the verification of mesh parameters with a maximum suggested time step for the crust/mantle region.
 
 ### Absorbing boundaries
 
 For regional simulations, the following options in the `Par_file` will add absorbing boundary conditions:
 
-`ABSORBING_CONDITIONS`  
+`ABSORBING_CONDITIONS`
 Set to `.true.` for regional simulations. For instance, see Komatitsch and Tromp (1999) for a description of the paraxial boundary conditions used. Note that these conditions are never perfect, and in particular surface waves may partially reflect off the artificial boundaries. Note also that certain arrivals, e.g., PKIKPPKIKP, will be missing from the synthetics.
 
-`ABSORB_USING_GLOBAL_SPONGE`  
+`ABSORB_USING_GLOBAL_SPONGE`
 An alternative to `ABSORBING_CONDITIONS`. Set to `.true.` to run a global simulation with sponge layers applied. See Figure [\[fig:Sponge-illustration\]](#fig:Sponge-illustration) for an illustration. Enabling this flag will result in a simulation that has less reflected waves from the boundaries compared with enabling `ABSORBING_CONDITIONS`, but with significant higher computational costs.
 
-`SPONGE_LATITUDE_IN_DEGREES`  
+`SPONGE_LATITUDE_IN_DEGREES`
 Latitide of the sponge center.
 
-`SPONGE_LONGITUDE_IN_DEGREES`  
+`SPONGE_LONGITUDE_IN_DEGREES`
 Longitude of the sponge center.
 
-`SPONGE_RADIUS_IN_DEGREES`  
+`SPONGE_RADIUS_IN_DEGREES`
 Radius of the sponge region.
 
 ![An illustration of running simulation with sponge. This is a regional simulation that happens in the simulation region, the quality factor in the sponge region gradually transits to 30.](figures/fig6.jpg)
@@ -152,5 +152,5 @@ Ritsema, J., and H. J. Van Heijst. 2000. “Seismic Imaging of Structural Hetero
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 18, 2025)
 

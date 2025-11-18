@@ -44,10 +44,10 @@ Wolfgang Bangerth, Stephen Beller, Ebru Bozdag, Caio Ciardelli, Congyue Cui, Arm
   * ADIOS2 file I/O support
   * GLL models for azimuthal anisotropy & Q
   * LDDRK on GPU support
-  * Laplacian smoothing 
-  * monochromatic source time functions, sponge absorbing boundaries, steady-state kernels 
+  * Laplacian smoothing
+  * monochromatic source time functions, sponge absorbing boundaries, steady-state kernels
   * mesh cut-off
-  * seismogram down-sampling 
+  * seismogram down-sampling
   * non-static compilation
 
 
@@ -70,10 +70,10 @@ OS: Linux (Springdale Linux release 6.10)<br>
 compiler: GCC, Intel (v13.0), CUDA (v5.5)<br>
 
 - for Pull requests:
-  - make  
-  - make --with-mpi  
+  - make
+  - make --with-mpi
   - make --enable-double-precision
-  - make --with-cuda=cuda5  
+  - make --with-cuda=cuda5
   - make (w/ Intel)
 
 

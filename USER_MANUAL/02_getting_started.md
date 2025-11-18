@@ -30,16 +30,16 @@ You can replace the GNU compilers above (gfortran and gcc) with other compilers 
 
 Before running the `configure` script, you should probably edit file `flags.guess` to make sure that it contains the best compiler options for your system. Known issues or things to check are:
 
-`GCC gfortran compiler`  
+`GCC gfortran compiler`
 The code makes use of Fortran 2008 features, e.g., the `contiguous` array attribute. We thus recommend using a gfortran version 4.6.0 or higher.
 
-`Intel ifort compiler`  
+`Intel ifort compiler`
 See if you need to add `-assume byterecl` for your machine. In the case of that compiler, we have noticed that initial release versions sometimes have bugs or issues that can lead to wrong results when running the code, thus we *strongly* recommend using a version for which at least one service pack or update has been installed. In particular, for version 17 of that compiler, users have reported problems (making the code crash at run time) with the `-assume buffered_io` option; if you notice problems, remove that option from file `flags.guess` or change it to `-assume nobuffered_io` and try again.
 
-`IBM compiler`  
+`IBM compiler`
 See if you need to add `-qsave` or `-qnosave` for your machine.
 
-`Mac OS`  
+`Mac OS`
 You will probably need to install `XCODE`.
 
 When compiling on an IBM machine with the `xlf` and `xlc` compilers, we suggest running the `configure` script with the following options:
@@ -118,10 +118,10 @@ Both CUDA and OpenCL environments can be compiled simultaneously by merging thes
       GPU_PLATFORM = filter|*
       GPU_DEVICE = filter|*
 
-`GPU_RUNTIME`  
+`GPU_RUNTIME`
 sets the runtime environments: $1$ for CUDA, $2$ for OpenCL, $3$ for HIP and $0$ for compile-time decision (hence, SPECFEM3D Globe should have been compiled with only one of `--with-cuda`, `--with-opencl` or `--with-hip`).
 
-`GPU_PLATFORM` and `GPU_DEVICE`  
+`GPU_PLATFORM` and `GPU_DEVICE`
 are both (case-insensitive) filters on the platform and device name in OpenCL, device name only in CUDA. In multiprocessor (MPI)runs, each process will pick a GPU in this filtered subset, in round-robin. The star filter (`*`) will match the first platform and all its devices.
 
 `GPU_RUNTIME`, `GPU_PLATFORM` and `GPU_DEVICE` are not read if `GPU_MODE` is not activated. Regarding the code, `--with-opencl` defines the macro-processor flag `USE_OPENCL`, `--with-cuda` defines `USE_CUDA`, and `--with-hip` defines `USE_HIP`; and `GPU_RUNTIME` set the global variable `run_cuda`, `run_opencl` or `run_hip`. Texture support has not been validated in OpenCL, but works as expected in CUDA.
@@ -146,33 +146,33 @@ Configuration summary
 
 A summary of the most important configuration variables follows.
 
-`FC`  
+`FC`
 Fortran compiler command name. By default, `configure` will execute the command names of various well-known Fortran compilers in succession, picking the first one it finds that works.
 
-`MPIFC`  
+`MPIFC`
 MPI Fortran command name. The default is `mpif90`. This must correspond to the same underlying compiler specified by `FC`; otherwise, you will encounter compilation or link errors when you attempt to build the code. If you are unsure about this, it is usually safe to set both `FC` and `MPIFC` to the MPI compiler command for your system:
 
       ./configure FC=mpif90 MPIFC=mpif90
 
 &nbsp;
 
-`FLAGS_CHECK`  
+`FLAGS_CHECK`
 Compiler flags.
 
-`LOCAL_PATH_IS_ALSO_GLOBAL`  
+`LOCAL_PATH_IS_ALSO_GLOBAL`
 If you want the parallel mesher to write a parallel (i.e., split) database for the solver on the local disks of each of the compute nodes, set this flag to `.false.`. Some systems have no local disks (e.g., BlueGene) and other systems have a fast parallel file system (LUSTRE, GPFS) that is easy and reliable to use, in which case this variable should be set to `.true.`. Note that this flag is not used by the mesher nor the solver; it is only used for some of the (optional) post-processing. If you do not know what is best on your system, setting it to `.true.` is usually fine; or else, ask your system administrator.
 
 In addition to reading configuration variables, `configure` accepts the following options:
 
-`--enable-double-precision`  
+`--enable-double-precision`
 The package can run either in single or in double precision mode. The default is single precision because for almost all calculations performed using the spectral-element method using single precision is sufficient and gives the same results (i.e. the same seismograms); and the single precision code is faster and requires exactly half as much memory. To specify double precision mode, simply provide `--enable-double-precision` as a command-line argument to `configure`. On many current processors (e.g., Intel, AMD, IBM Power), single precision calculations are significantly faster; the difference can typically be 10% to 25%. It is therefore better to use single precision. What you can do once for the physical problem you want to study is run the same calculation in single precision and in double precision on your system and compare the seismograms. If they are identical (and in most cases they will), you can select single precision for your future runs.
 
-`--help`  
+`--help`
 Directs `configure` to print a usage screen which provides a short description of all configuration variables and options. Note that the options relating to installation directories (e.g., `--prefix`) do not apply to SPECFEM3D Globe.
 
 The `configure` script runs a brief series of checks. Upon successful completion, it generates the files `Makefile`, `constants.h`, and `precision.h` in the working directory.
 
-Note:  
+Note:
 If the `configure` script fails, and you don’t know what went wrong, examine the log file `config.log`. This file contains a detailed transcript of all the checks `configure` performed. Most importantly, it includes the error output (if any) from your compiler.
 
 The `configure` script automatically runs the script `flags.guess`. This helper script contains a number of suggested flags for various compilers; e.g., Portland, Intel, Absoft, NAG, Lahey, NEC, IBM and SGI. The software has run on a wide variety of compute platforms, e.g., various PC clusters and machines from Sun, SGI, IBM, Compaq, and NEC. The `flags.guess` script attempts to guess which compiler you are using (based upon the compiler command name) and choose the related optimization flags. The `configure` script then automatically inserts the suggested flags into `Makefile`. Note that `flags.guess` may fail to identify your compiler; and in any event, the default flags chosen by `flags.guess` are undoubtedly not optimal for your system. So, we encourage you to experiment with these flags (by editing the generated `Makefile` by hand) and to solicit advice from your system administrator. Selecting the right compiler and compiler flags can make a tremendous difference in terms of performance. We welcome feedback on your experience with various compilers and flags.
@@ -307,5 +307,5 @@ Videau, B., V. Marangozova-Martin, and J. Cronsioe. 2013. “BOAST: Bringing Opt
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 18, 2025)
 

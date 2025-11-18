@@ -26,36 +26,36 @@ The call to the 3D crustal routine is of the form
 
 Input to this routine consists of:
 
-`lat`  
+`lat`
 Latitude in degrees.
 
-`lon`  
+`lon`
 Longitude in degrees.
 
-`r`  
+`r`
 Non-dimensionalized radius ($0<\texttt{r}<1$).
 
 Output from the routine consists of:
 
-`vp`  
+`vp`
 Non-dimensionalized compressional wave speed at location (`lat`,`lon`,`r`).
 
-`vs`  
+`vs`
 Non-dimensionalized shear wave speed.
 
-`rho`  
+`rho`
 Non-dimensionalized density.
 
-`moho`  
+`moho`
 Non-dimensionalized Moho depth.
 
-`found_crust`  
+`found_crust`
 Logical that is set to `.true.` only if crust exists at location (`lat`,`lon`,`r`), i.e., `.false.` for radii `r` in the mantle. This flags determines whether or not a particular location is in the crust and, if so, what parameters to assign to the mesh at this location.
 
-`CM_V`  
+`CM_V`
 Fortran structure that contains the parameters, variables and arrays that describe the model.
 
-`elem_in_crust`  
+`elem_in_crust`
 Logical that is used to force the routine to return crustal values, even if the location would be below the crust.
 
 All output needs to be non-dimensionalized according to the convention summarized in Appendix [\[cha:Non-Dimensionalization-Conventions\]](#cha:Non-Dimensionalization-Conventions). You can replace this subroutine by your own routine *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required, properly non-dimensionalized output.
@@ -88,27 +88,27 @@ The 3D mantle model S20RTS (Ritsema, Van Heijst, and Woodhouse 1999) is superimp
 
 Input to this routine consists of:
 
-`radius`  
+`radius`
 Non-dimensionalized radius ($\texttt{RCMB/R\_ EARTH}<\texttt{r}<\texttt{RMOHO/R\_ EARTH}$; for a given 1D reference model, the constants `RCMB` and `RMOHO` are set in the `get_model_parameters``.f90` file). The code expects the isotropic mantle model to be defined between the Moho (with radius `RMOHO` in m) and the core-mantle boundary (CMB; radius `RCMB` in m) of a 1D reference model. When a 3D crustal model is superimposed, as will usually be the case, the 3D mantle model is stretched to fill any potential gap between the radius of the Moho in the 1D reference model and the Moho in the 3D crustal model. Thus, when the Moho in the 3D crustal model is shallower than the Moho in the reference model, e.g., typically below the oceans, the mantle model is extended to fill this gap.
 
-`theta`  
+`theta`
 Colatitude in radians.
 
-`phi`  
+`phi`
 Longitude in radians.
 
 Output from the routine are the following non-dimensional perturbations:
 
-`dvs`  
+`dvs`
 Relative shear-wave speed perturbations $\delta\beta/\beta$ at location (`radius`,`theta`,`phi`).
 
-`dvp`  
+`dvp`
 Relative compressional-wave speed perturbations $\delta\alpha/\alpha$.
 
-`drho`  
+`drho`
 Relative density perturbations $\delta\rho/\rho$.
 
-`D3MM_V`  
+`D3MM_V`
 Fortran structure that contains the parameters, variables and arrays that describe the model.
 
 You can replace the `model_s20rts.f90` file with your own version *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required relative output.
@@ -143,24 +143,24 @@ The key call is to the subroutine
 
 Input to this routine consists of:
 
-`r`  
+`r`
 Non-dimensionalized radius ($\texttt{RCMB/R\_ EARTH}<\texttt{r}<\texttt{RMOHO/R\_ EARTH}$; for a given 1D reference model, the constants `RCMB` and `RMOHO` are set in the `get_model_parameters``.f90` file). The code expects the anisotropic mantle model to be defined between the Moho and the core-mantle boundary (CMB). When a 3D crustal model is superimposed, as will usually be the case, the 3D mantle model is stretched to fill any potential gap between the radius of the Moho in the 1D reference model and the Moho in the 3D crustal model. Thus, when the Moho in the 3D crustal model is shallower than the Moho in the reference model, e.g., typically below the oceans, the mantle model is extended to fill this gap.
 
-`theta`  
+`theta`
 Colatitude in radians.
 
-`phi`  
+`phi`
 Longitude in radians.
 
 Output from the routine consists of the following non-dimensional model parameters:
 
-`rho`  
+`rho`
 Non-dimensionalized density $\rho$.
 
-`c11`,  
+`c11`,
 **$\cdots$,** **`c66`** 21 non-dimensionalized anisotropic elastic parameters.
 
-`AMM_V`  
+`AMM_V`
 Fortran structure that contains the parameters, variables and arrays that describe the model.
 
 You can replace the `model_aniso_mantle.f90` file by your own version *provided you do not change the call structure of the routine*, i.e., the new routine should take exactly the same input and produce the required relative output. Part of the file `model_aniso_mantle.f90` is the subroutine `model_aniso_mantle_broadcast`. The call to this routine takes argument `AMM_V` and is used to once-and-for-all read in the static databases related to the anisotropic model. When you choose to replace the file `model_aniso_mantle.f90` with your own implementation you *must* provide a `model_aniso_mantle_broadcast` routine, even if it does nothing. Model constants and variables read by the routine `model_aniso_mantle_broadcast` are passed through the structure `AMM_V`. An alternative anisotropic mantle model should use the same construct.
@@ -199,24 +199,24 @@ Three-dimensional anelastic (attenuation) models may be superimposed onto the me
 
 Input to this routine consists of:
 
-`radius`  
+`radius`
 scaled radius of the earth: $0\,(\mathrm{center})<=r\,<=1$(surface)
 
-`latitude`  
+`latitude`
 Colatitude in degrees: $0^{\circ}<=\theta<=180^{\circ}$
 
-`longitude`  
+`longitude`
 Longitude in degrees: $-180^{\circ}<=\phi<=180^{\circ}$
 
-`QRFSI12_Q`  
+`QRFSI12_Q`
 Fortran structure that contains the parameters, variables and arrays that describe the model
 
-`idoubling`  
+`idoubling`
 value of the doubling index flag in each radial region of the mesh
 
 Output to this routine consists of:
 
-`Qmu`  
+`Qmu`
 Shear wave quality factor: $0<Q_{\mu}<5000$
 
 A 3-D attenuation model QRFSI12 (Dalton, Ekström, and Dziewoński 2008) is provided, as well as 1-D models with a PREM and a 1DREF attenuation structure. By default the PREM attenuation model is taken, using the routine `model_attenuation_1D_PREM`, found in `model_attenuation.f90`.
@@ -238,5 +238,5 @@ Ritsema, J., H. J. Van Heijst, and J. H. Woodhouse. 1999. “Complex Shear Veloc
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 18, 2025)
 

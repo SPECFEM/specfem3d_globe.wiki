@@ -2,6 +2,7 @@
 
 - [Running the Mesher `xmeshfem3D`](#cha:Running-the-Mesher)
   - [Memory requirements](#memory-requirements)
+  - [Scattering perturbations](#sec:Scattering-perturbations)
   - [References](#references)
 
 Running the Mesher `xmeshfem3D`
@@ -17,87 +18,87 @@ In this chapter we will focus on simulations at the scale of the entire globe. R
 
 To run the mesher for a global simulation, the following parameters need to be set in the `Par_file` (the list below might be slightly obsolete or incomplete; for an up-to-date version, see comments in the default `Par_file` located in directory `DATA`:
 
-`SIMULATION_TYPE`  
+`SIMULATION_TYPE`
 is set to 1 for forward simulations, 2 for adjoint simulations for sources (see Section [\[sec:Adjoint-simulation-sources\]](#sec:Adjoint-simulation-sources)) and 3 for kernel simulations (see Section [\[sec:Finite-Frequency-Kernels\]](#sec:Finite-Frequency-Kernels)).
 
-`SAVE_FORWARD`  
+`SAVE_FORWARD`
 is only set to `.true.` for a forward simulation with the last frame of the simulation saved, as part of the finite-frequency kernel calculations (see Section [\[sec:Finite-Frequency-Kernels\]](#sec:Finite-Frequency-Kernels)). For a regular forward simulation, leave `SIMULATION_TYPE` and `SAVE_FORWARD` at their default values.
 
-`NCHUNKS`  
+`NCHUNKS`
 must be set to 6 for global simulations.
 
-`ANGULAR_WIDTH_XI_IN_DEGREES`  
+`ANGULAR_WIDTH_XI_IN_DEGREES`
 Not needed for a global simulation. (See Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations) for regional simulations.)
 
-`ANGULAR_WIDTH_ETA_IN_DEGREES`  
+`ANGULAR_WIDTH_ETA_IN_DEGREES`
 Not needed for a global simulation. (See Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations) for regional simulations.)
 
-`CENTER_LATITUDE_IN_DEGREES`  
+`CENTER_LATITUDE_IN_DEGREES`
 Not needed for a global simulation. (See Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations) for regional simulations.)
 
-`CENTER_LONGITUDE_IN_DEGREES`  
+`CENTER_LONGITUDE_IN_DEGREES`
 Not needed for a global simulation. (See Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations) for regional simulations.)
 
-`GAMMA_ROTATION_AZIMUTH`  
+`GAMMA_ROTATION_AZIMUTH`
 Not needed for a global simulation. (See Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations) for regional simulations.)
 
-`NEX_XI`  
+`NEX_XI`
 The number of spectral elements along one side of a chunk in the cubed sphere (see Figure [\[figure:mpi_slices\]](#figure:mpi_slices)); this number *must* be a multiple of 16 and 8 $\times$ a multiple of $\nprocxi$ defined below. We do not recommend using $\nexxi$ less than 64 because the curvature of the Earth cannot be honored if one uses too few elements, and distorted elements can lead to inaccurate and unstable simulations, i.e., smaller values of $\nexxi$ are likely to result in spectral elements with a negative Jacobian, in which case the mesher will exit with an error message. Table [\[table:nex\]](#table:nex) summarizes various suitable choices for $\nexxi$ and the related values of $\nprocxi$. Based upon benchmarks against semi-analytical normal-mode synthetic seismograms, Komatitsch and Tromp (2002a, 2002b) determined that a $\nexxi=256$ run is accurate to a shortest period of roughly 17 s. Therefore, since accuracy is determined by the number of grid points per shortest wavelength, for any particular value of $\nexxi$ the simulation will be accurate to a shortest period determined approximately by $$\mbox{shortest period (s)}\simeq(256/\nexxi)\times17.\label{eq:shortest_period}$$ The number of grid points in each orthogonal direction of the reference element, i.e., the number of Gauss-Lobatto-Legendre points, is determined by `NGLLX` in the `constants.h` file. In the globe we use $\mbox{\texttt{NGLLX}}=5$, for a total of $5^{3}=125$ points per elements. We suggest not to change this value.
 
-`NEX_ETA`  
+`NEX_ETA`
 For global simulations $\nexeta$ must be set to the same value as $\nexxi$.
 
-`NPROC_XI`  
+`NPROC_XI`
 The number of processors or slices along one chunk of the cubed sphere (see Figure [\[figure:mpi_slices\]](#figure:mpi_slices)); we must have $\nexxi=8\times c\times\nprocxi$, where $c\ge1$ is a positive integer. See Table [\[table:nex\]](#table:nex) for various suitable choices.
 
-`NPROC_ETA`  
+`NPROC_ETA`
 For global simulations $\nproceta$ must be set to the same value as $\nprocxi$.
 
-`MODEL`  
+`MODEL`
 Must be set to one of the following:
 
-1D models with real structure:  
-`1D_isotropic_prem`  
+1D models with real structure:
+`1D_isotropic_prem`
 Isotropic version of the spherically symmetric Preliminary Reference Earth Model (PREM) (Dziewoński and Anderson 1981).
 
-`1D_transversely_isotropic_prem`  
+`1D_transversely_isotropic_prem`
 Transversely isotropic version of PREM.
 
-`1D_iasp91`  
+`1D_iasp91`
 Spherically symmetric isotropic IASP91 model (Kennett and Engdahl 1991).
 
-`1D_1066a`  
+`1D_1066a`
 Spherically symmetric earth model 1066A (Gilbert and Dziewoński 1975). When `ATTENTUATION` is on, it uses an unpublished 1D attenuation model from Scripps.
 
-`1D_ak135f_no_mud`  
+`1D_ak135f_no_mud`
 Spherically symmetric isotropic AK135 model (Kennett, Engdahl, and Buland 1995) modified to use the density and Q attenuation models of (Montagner and Kennett 1995). That modified model is traditionally called AK135-F, see <http://rses.anu.edu.au/seismology/ak135/ak135f.html> for more details. As we do not want to use the 300 m-thick mud layer from that model nor the ocean layer, above the d120 discontinuity we switch back to the classical AK135 model of (Kennett, Engdahl, and Buland 1995), i.e., we use AK135-F below and AK135 above.
 
-`1D_ref`  
+`1D_ref`
 A 1D Earth model developed by Kustowski, Dziewoński, and Ekstrom (2006). This model is the 1D background model for the 3D models s362ani, s362wmani, s362ani_prem, and s29ea.
 
-`1D_CCREM`  
+`1D_CCREM`
 A 1D Earth model developed by Ma and Tkalcic (2021) called CCREM: a new reference Earth model from the global coda-correlation wavefield.
 
-`Ishii`  
+`Ishii`
 Combines the 1D transversely isotropic PREM with the anisotropic inner core model defined by Ishii et al. (2002).
 
-`1D_Berkeley`  
+`1D_Berkeley`
 A 1D transversely isotropic Earth model developed by French and Romanowicz (2014) as reference model for SEMUCB-WM1.
 
 for Mars:
 
-`1D_Sohl`  
+`1D_Sohl`
 1D Mars model developed by Sohl and Spohn (1997). This model is model A, mostly constrained by geophysical moment of inertia.
 
-`1D_case65TAY`  
+`1D_case65TAY`
 1D Mars reference model developed by Plesa et al. (2021). The model is the 1D reference model for case 65 with a compositional model by Taylor.
 
-`mars_1D`  
+`mars_1D`
 1D Mars model as defined in file `mars_1D.dat` in folder `DATA/mars`.
 
 for Moon:
 
-`VPREMOON`  
+`VPREMOON`
 1D Moon model developed by Garcia et al. (2011). Uses modified seismic model, starting from table 6 (left side, not geodesic model) with velocity values for outer core and solid inner core based on Weber et al. (2011)
 
 For historical reasons and to provide benchmarks against normal-mode synthetics, the mesher accommodates versions of various 1D models with a single crustal layer with the properties of the original upper crust. These ‘one-crust’ models are:
@@ -108,108 +109,108 @@ For historical reasons and to provide benchmarks against normal-mode synthetics,
       1D_1066a_onecrust
       1D_ak135f_no_mud_onecrust
 
-Fully 3D models:  
-`transversely_isotropic_prem_plus_3D_crust_2.0`  
+Fully 3D models:
+`transversely_isotropic_prem_plus_3D_crust_2.0`
 This model has CRUST2.0 (Bassin, Laske, and Masters 2000) on top of a transversely isotropic PREM. We first extrapolate PREM mantle velocity up to the surface, then overwrite the model with CRUST2.0
 
-`s20rts`  
+`s20rts`
 By default, the code uses 3D mantle model S20RTS (Ritsema, Van Heijst, and Woodhouse 1999) and 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000). Note that S20RTS uses transversely isotropic PREM as a background model, and that we use the PREM radial attenuation model when `ATTENUATION` is incorporated. See Chapter [\[cha:-Changing-the\]](#cha:-Changing-the) for a discussion on how to change 3D models.
 
-`s40rts`  
+`s40rts`
 A global 3D mantle model (Ritsema et al. 2011) succeeding S20RTS with a higher resolution. S40RTS uses transversely isotropic PREM as a backgroun model and the 3D crustal model Crust2.0 (Bassin, Laske, and Masters 2000). We use the PREM radial attenuation model when `ATTENUATION` is incorporated.
 
-`s362ani`  
+`s362ani`
 A global shear-wave speed model developed by Kustowski, Dziewoński, and Ekstrom (2006). In this model, radial anisotropy is confined to the uppermost mantle. The model (and the corresponding mesh) incorporate tomography on the 650 km and 410 km discontinuities in the 1D reference model REF.
 
-`s362wmani`  
+`s362wmani`
 A version of S362ANI with anisotropy allowed throughout the mantle.
 
-`s362ani_prem`  
+`s362ani_prem`
 A version of S362ANI calculated using PREM as the 1D reference model.
 
-`s29ea`  
+`s29ea`
 A global model with higher resolution in the upper mantle beneath Eurasia calculated using REF as the 1D reference model.
 
-`3D_anisotropic`  
+`3D_anisotropic`
 See Chapter [\[cha:-Changing-the\]](#cha:-Changing-the) for a discussion on how to specify your own 3D anisotropic model.
 
-`3D_attenuation`  
+`3D_attenuation`
 See Chapter [\[cha:-Changing-the\]](#cha:-Changing-the) for a discussion on how to specify your own 3D attenuation model.
 
-`PPM`  
+`PPM`
 For a user-specified 3D model (Point-Profile-Model) given as ASCII-table, specifying Vs-perturbations with respect to PREM. See Chapter [\[cha:-Changing-the\]](#cha:-Changing-the) for a discussion on how to specify your own 3D model.
 
-`full_sh`  
+`full_sh`
 For a user-specified, transversely isotropic 3D model given in spherical harmonics. Coefficients for the crustal model (up to degree 40) are stored in files named `C**.dat` and `MOHO.dat`, coefficients for the mantle model (up to degree 20) are stored in files named `M**.dat`. All model files reside in directory `DATA/full_sphericalharmonic_model/`. Note that to use the crustal model, one has to set the crustal type value `ITYPE_CRUSTAL_MODEL = ICRUST_CRUST_SH` in file `setup/constants.h`. This crustal model can be transversely isotropic as well.
 
-`sgloberani_iso`  
+`sgloberani_iso`
 By default, the code uses 3D *isotropic* mantle model SGLOBE-rani (Chang et al. 2015) and the 3D crustal model includes perturbations from Crust2.0 (Bassin, Laske, and Masters 2000) as discussed in (Chang et al. 2015). The model is parametrised horizontally in spherical harmonics up to `lmax=35` and with 21 depth splines for the radial direction. Note that SGLOBE-rani uses transversely isotropic PREM as a background model, and that we use the PREM radial attenuation model when `ATTENUATION` is incorporated.
 
-`sgloberani_aniso`  
+`sgloberani_aniso`
 By default, the code uses 3D *anisotropic* mantle model SGLOBE-rani (Chang et al. 2015) and the 3D crustal model includes perturbations from Crust2.0 (Bassin, Laske, and Masters 2000) as discussed in (Chang et al. 2015). Note that SGLOBE-rani uses transversely isotropic PREM as a background model, and that we use the PREM radial attenuation model when `ATTENUATION` is incorporated.
 
-`SPiRaL`  
+`SPiRaL`
 A multiresolution global tomography model of seismic wave speeds and radial anisotropy variations in the crust and mantle developed by Simmons et al. (2021). Please see folder `DATA/spiral1.4` for further information on how to install the corresponding model files.
 
-`GLAD_bkmns`  
+`GLAD_bkmns`
 A Block Mantle & Spherical Harmonics (BKMNS) expansion model developed by Ciardelli et al. (submitted.) for global crust/mantle 3D models GLAD-M25 and GLAD-M15. Please see folder `DATA/gladm25` for further information on how to install the corresponding model files.
 
-`EMC_model`  
+`EMC_model`
 Reads in an IRIS EMC model provided by the user. For more details how to compile and setup the code, please see the README info in folder `DATA/IRIS_EMC/`.
 
-`SEMUCB_A3d`  
+`SEMUCB_A3d`
 A global radially anisotropic shear velocity model from spectral-element waveform tomography developed by French and Romanowicz (2014) at Berkeley.
 
-`SEMUCB_A3d_3dQ`  
+`SEMUCB_A3d_3dQ`
 The elastic global Berkeley model (SEMUCB) combined with the 3D attenuation model developed by Karaoglu and Romanowicz (2018).
 
 for Mars:
 
-`1D_Sohl_3d_crust`  
+`1D_Sohl_3d_crust`
 This model adds a 3D crust on top of the 1D Mars model developed by Sohl and Spohn (1997). The crustal model is defined by the files in folder `DATA/crustmaps/marscrust*.cmap`
 
-`1D_case65TAY_3d_crust`  
+`1D_case65TAY_3d_crust`
 This model adds a 3D crust on top of the 1D Mars model developed by Plesa et al. (2021). The crustal model is defined by the files in folder `DATA/crustmaps/marscrust*.cmap`
 
-`mars_SH_model`  
+`mars_SH_model`
 For a user-specified 3D Mars model given in spherical harmonics and provided in folder `DATA/mars/SH_model/`. The model files need to be specified in file `SH_model_files.dat`. The spherical harmonic file format follows the Mars evolution model outputs developed by Plesa et al. (2021). SH models define both crustal and mantle depths, with an isotropic seismic model description (Vp, Vs, and density).
 
-Note:  
+Note:
 When a 3D mantle model is chosen in `Par_file`, the simulations are performed together with the associated 3D crustal model. For example, model `s362ani` would use by default crustal model Crust2.0. To select the higher-resolution Crust1.0 crustal model instead, one can append it as an ending to the model name, i.e., `***<3D mantle>***_crust1.0`, as for example `s362ani_crust1.0`. In a similar way, various 3D crustal models defined such as `***_crust1.0`, `***_crust2.0`, `***_crustmaps`, `***_epcrust`, `***_eucrust`, `***_crustSH`, `***_sglobecrust` and `***_crustSPiRaL` can be combined with different mantle models. Regional higher-resolution models, such as the European crustal models EPcrust (Molinari and Morelli 2011) and EUCrust-07 (Tesauro, Kaban, and Cloetingh 2008) are embedded by default into the global crustal model Crust1.0.
 
 It is also possible to run simulations using a 3D mantle model with a 1D crustal model on top. This can be done by setting the model in `Par_file` to `***<3D mantle>***_1Dcrust`, e.g., `s20rts_1Dcrust, s362ani_1Dcrust`, etc. In this case, the 1D crustal model will be the one that is used in the 3D mantle model as a reference model (e.g., transversely isotropic PREM for s20rts, REF for s362ani, etc.).
 
 Currently, the only anisotropic inner core model implemented is the one defined by Ishii et al. (2002). To use this anisotropic inner core model, one can append the ending `***<3D mantle>***_AIC` to the mantle model name. With the above crustal ending, as an example one could use `s362ani_crust1.0_AIC`.
 
-`OCEANS`  
+`OCEANS`
 Set to `.true.` if the effect of the oceans on seismic wave propagation should be incorporated based upon the approximate treatment discussed in Komatitsch and Tromp (2002b). This feature is inexpensive from a numerical perspective, both in terms of memory requirements and CPU time. This approximation is accurate at periods of roughly 20 s and longer. At shorter periods the effect of water phases/reverberations is not taken into account, even when the flag is on.
 
-`ELLIPTICITY`  
+`ELLIPTICITY`
 Set to `.true.` if the mesh should make the Earth model elliptical in shape according to Clairaut’s equation (Dahlen and Tromp 1998). This feature adds no cost to the simulation. After adding ellipticity, the mesh becomes elliptical and thus geocentric and geodetic/geographic latitudes and colatitudes differ (longitudes are unchanged). From (Dahlen and Tromp 1998): "Spherically-symmetric Earth models all have the same hydrostatic surface ellipticity 1/299.8. This is 0.5 percent smaller than observed flattening of best-fitting ellipsoid 1/298.3. The discrepancy is referred to as the "excess equatorial bulge of the Earth", an early discovery of artificial satellite geodesy." From Paul Melchior, IUGG General Assembly, Vienna, Austria, August 1991 Union lecture, available at www.agu.org/books: "It turns out that the spheroidal models constructed on the basis of the spherically-symmetric models (PREM, 1066A) by using the Clairaut differential equation to calculate the flattening in function of the radius vector imply hydrostaticity. These have surface ellipticity 1/299.8 and a corresponding dynamical flattening of .0033 (PREM). The actual ellipticty of the Earth for a best-fitting ellipsoid is 1/298.3 with a corresponding dynamical flattening of .0034."
 
 Thus, flattening f = 1/299.8 is what is used in SPECFEM3D Globe, as it should. And eccentricity squared $e^2 = 1 - (1-f)^2 = 1 - (1 - 1/299.8)^2 = 0.00665998813529$, and the correction factor used in the code to convert geographic latitudes to geocentric is $1 - e^2 = (1-f)^2 = (1 - 1/299.8)^2 = 0.9933400118647$. As a comparison, the classical World Geodetic System reference ellipsoid WGS 84 (see e.g. <http://en.wikipedia.org/wiki/World_Geodetic_System>) has $f = 1/298.2572236$.
 
 For Mars, a flattening factor 1/169.8 is used (based on Smith et al. 1999, Science, 284). For Moon, a flattening factor 1/901.0 is currently taken. These values can be modified in file `setup/constants.h`.
 
-`TOPOGRAPHY`  
+`TOPOGRAPHY`
 Set to `.true.` if topography and bathymetry should be incorporated based upon model ETOPO4 (NOAA 1988). This feature adds no cost to the simulation. If you want to use other topographic models, please see folder `DATA/topo_bathy/` for further infos and change the name of the topographic model to use in file `setup/constants.h` before re-compiling the code.
 
-`GRAVITY`  
+`GRAVITY`
 Set to `.true.` if self-gravitation should be incorporated in the Cowling approximation (Komatitsch and Tromp 2002b; Dahlen and Tromp 1998). Turning this feature on is relatively inexpensive, both from the perspective of memory requirements as well as in terms of computational speed.
 
-`ROTATION`  
+`ROTATION`
 Set to `.true.` if the Coriolis effect should be incorporated. Turning this feature on is relatively cheap numerically.
 
-`ATTENUATION`  
+`ATTENUATION`
 Set to `.true.` if attenuation should be incorporated. Turning this feature on increases the memory requirements significantly (roughly by a factor of 2), and is numerically fairly expensive. Of course for realistic simulations this flag should be turned on. See Komatitsch and Tromp (1999, 2002a) for a discussion on the implementation of attenuation based upon standard linear solids.
 
-`ABSORBING_CONDITIONS`  
+`ABSORBING_CONDITIONS`
 Set to `.false.` for global simulations. See Chapter [\[cha:Regional-Simulations\]](#cha:Regional-Simulations) for regional simulations.
 
-`RECORD_LENGTH_IN_MINUTES`  
+`RECORD_LENGTH_IN_MINUTES`
 Choose the desired record length of the synthetic seismograms (in minutes). This controls the length of the numerical simulation, i.e., twice the record length requires twice as much CPU time. This feature is not used at the time of meshing but is required for the solver, i.e., you may change this parameter after running the mesher.
 
-`PARTIAL_PHYS_DISPERSION_ONLY` or `UNDO_ATTENUATION`  
+`PARTIAL_PHYS_DISPERSION_ONLY` or `UNDO_ATTENUATION`
 To undo attenuation for sensitivity kernel calculations or forward runs with `SAVE_FORWARD` use one (and only one) of the two flags below. `UNDO_ATTENUATION` is much better (it is exact) and is simpler to use but it requires a significant amount of disk space for temporary storage. It has the advantage of requiring only two simulations for adjoint tomography instead of three in the case of `PARTIAL_PHYS_DISPERSION_ONLY`, i.e. for adjoint tomography it is globally significantly less expensive (each run is slightly more expensive, but only two runs are needed instead of three).
 
 When using `PARTIAL_PHYS_DISPERSION_ONLY`, to make the approximation reasonably OK you need to take the following steps:
@@ -232,70 +233,70 @@ Thus the kernel calculation uses `PARTIAL_PHYS_DISPERSION_ONLY = .true.` for bot
 
 Note that if you replace multi-taper measurements with cross-correlation measurements you will measure a cross-correlation traveltime anomaly in 1/, i.e., some delay time $\Delta T$. Then you would calculate an adjoint wavefield with `PARTIAL_PHYS_DISPERSION_ONLY = .true.` and use the resulting time-reversed seismograms weighted by $\Delta T$ as the adjoint source. This wavefield interacts with a forward wavefield calculated with `PARTIAL_PHYS_DISPERSION_ONLY = .true.`. If $\Delta T=1$ one gets a banana-donut kernel, i.e., a kernel for the case in which there are no observed seismograms (no data), as explained for instance on page 5 of (Zhou, Liu, and Tromp 2011).
 
-`MOVIE_SURFACE`  
+`MOVIE_SURFACE`
 Set to `.false.`, unless you want to create a movie of seismic wave propagation on the Earth’s surface. Turning this option on generates large output files. See Section [\[sec:Movies\]](#sec:Movies) for a discussion on the generation of movies. This feature is not used at the time of meshing but is relevant for the solver.
 
-`MOVIE_VOLUME`  
+`MOVIE_VOLUME`
 Set to `.false.`, unless you want to create a movie of seismic wave propagation in the Earth’s interior. Turning this option on generates huge output files. See Section [\[sec:Movies\]](#sec:Movies) for a discussion on the generation of movies. This feature is not used at the time of meshing but is relevant for the solver.
 
-`NTSTEP_BETWEEN_FRAMES`  
+`NTSTEP_BETWEEN_FRAMES`
 Determines the number of timesteps between movie frames. Typically you want to save a snapshot every 100 timesteps. The smaller you make this number the more output will be generated! See Section [\[sec:Movies\]](#sec:Movies) for a discussion on the generation of movies. This feature is not used at the time of meshing but is relevant for the solver.
 
-`HDUR_MOVIE`  
+`HDUR_MOVIE`
 determines the half duration of the source time function for the movie simulations. When this parameter is set to be 0, a default half duration that corresponds to the accuracy of the simulation is provided.
 
-`SAVE_MESH_FILES`  
+`SAVE_MESH_FILES`
 Set this flag to `.true``.` to save [AVS](http://www.avs.com), [OpenDX](http://www.opendx.org), or [ParaView](http://www.paraview.org) mesh files for subsequent viewing. Turning the flag on generates large (distributed) files in the `LOCAL_PATH` directory. See Section [\[sec:Meshes\]](#sec:Meshes) for a discussion of mesh viewing features.
 
-`NUMBER_OF_RUNS`  
+`NUMBER_OF_RUNS`
 On machines with a run-time limit, for instance for a batch/queue system, a simulation may need to be completed in stages. This option allows you to select the number of stages in which the simulation will be completed (1, 2 or 3). Choose 1 for a run without restart files. This feature is not used at the time of meshing but is required for the solver. At the end of the first or second stage of a multi-stage simulation, large files are written to the file system to save the current state of the simulation. This state is read back from the file system at the beginning of the next stage of the multi-stage run. Reading and writing the states can be very time consuming depending on the nature of the network and the file system (in this case writing to the local file system, i.e., the disk on a node, is preferable).
 
-`NUMBER_OF_THIS_RUN`  
+`NUMBER_OF_THIS_RUN`
 If you choose to perform the run in stages, you need to tell the solver what stage run to perform. This feature is not used at the time of meshing but is required for the solver.
 
-`LOCAL_PATH`  
+`LOCAL_PATH`
 Directory in which the databases generated by the mesher will be written. Generally one uses a directory on the local disk of the compute nodes, although on some machines these databases are written on a parallel (global) file system (see also the earlier discussion of the `LOCAL_PATH_IS_ALSO_GLOBAL` flag in Chapter [\[cha:Getting-Started\]](#cha:Getting-Started)). The mesher generates the necessary databases in parallel, one set for each of the $6\times\nprocxi^{2}$ slices that constitutes the mesh (see Figure [\[figure:mpi_slices\]](#figure:mpi_slices)). After the mesher finishes, you can log in to one of the compute nodes and view the contents of the `LOCAL_PATH` directory to see the (many) files generated by the mesher.
 
-`NTSTEP_BETWEEN_OUTPUT_INFO`  
+`NTSTEP_BETWEEN_OUTPUT_INFO`
 This parameter specifies the interval at which basic information about a run is written to the file system (`timestamp``*` files in the `OUTPUT_FILES` directory). If you have access to a fast machine, set `NTSTEP_BETWEEN_OUTPUT_INFO` to a relatively high value (e.g., at least 100, or even 1000 or more) to avoid writing output text files too often. This feature is not used at the time of meshing. One can set this parameter to a larger value than the number of time steps to avoid writing output during the run.
 
-`NTSTEP_BETWEEN_OUTPUT_SEISMOS`  
+`NTSTEP_BETWEEN_OUTPUT_SEISMOS`
 This parameter specifies the interval at which synthetic seismograms are written in the `LOCAL_PATH` directory. The seismograms can be created in three different formats by setting the parameters `OUTPUT_SEISMOS_ASCII_TEXT`, `OUTPUT_SEISMOS_SAC_ALPHANUM` and `OUTPUT_SEISMOS_SAC_BINARY`. One can choose any combination of these parameters (details on the formats follow in the description of each parameter). [SAC](http://www.iris.edu/software/sac/) is a signal-processing software package. If a run crashes, you may still find usable (but shorter than requested) seismograms in this directory. On a fast machine set `NTSTEP_BETWEEN_OUTPUT_SEISMOS` to a relatively high value to avoid writing to the seismograms too often. This feature is not used at the time of meshing.
 
-`NTSTEP_BETWEEN_READ_ADJSRC`  
+`NTSTEP_BETWEEN_READ_ADJSRC`
 The number of adjoint sources read in each time for an adjoint simulation.
 
-`USE_FORCE_POINT_SOURCE`  
+`USE_FORCE_POINT_SOURCE`
 Turn this flag on to use a (tilted) `FORCESOLUTION` force point source instead of a `CMTSOLUTION` moment-tensor source. When the force source does not fall exactly at a grid point, the solver interpolates the force between grid points using Lagrange interpolants. This option can be useful for vertical force, normal force, tilted force, impact force, etc. Note that in the `FORCESOLUTION` file, you will need to edit the East, North and vertical components of an arbitrary (not necessarily unitary, the code will normalize it automatically) direction vector of the force vector; thus refer to Appendix [\[cha:Reference-Frame-Convention\]](#cha:Reference-Frame-Convention) for the orientation of the reference frame. This vector is made unitary internally in the solver and thus only its direction matters here; its norm is ignored and the norm of the force used is the factor force source times the source-time function.
 
-`OUTPUT_SEISMOS_ASCII_TEXT`  
+`OUTPUT_SEISMOS_ASCII_TEXT`
 Set this flag to `.true.` if you want to have the synthetic seismograms written in two-column ASCII format (the first column contains time in seconds and the second column the displacement in meters of the recorded signal, no header information). Files will be named with extension `.ascii`, e.g., `NT.STA.?X?.sem.ascii` where NT and STA are the network and station codes given in `STATIONS` file, and `?X?` is the channel code (see Appendix [\[cha:channel-codes\]](#cha:channel-codes)).
 
-`OUTPUT_SEISMOS_SAC_ALPHANUM`  
+`OUTPUT_SEISMOS_SAC_ALPHANUM`
 Set this flag to `.true.` if you want to have the synthetic seismograms written in alphanumeric (human readable) SAC format, which includes header information on the source and receiver parameters (e.g., source/receiver coordinates, station name, etc., see Appendix [\[cha:SAC-headers\]](#cha:SAC-headers)). For details on the format, please check the [SAC webpage](http://www.iris.edu/software/sac/). Files will be named with extension `.sacan`.
 
-`OUTPUT_SEISMOS_SAC_BINARY`  
+`OUTPUT_SEISMOS_SAC_BINARY`
 Set this flag to `.true.` if you want to have the synthetic seismograms written in binary SAC format. The header information included is the same as for the alphanumeric SAC format (see Appendix [\[cha:SAC-headers\]](#cha:SAC-headers)). Using this format requires the least disk space, which may be particulary important if you have a large number of stations. For details on the binary format please also check the [SAC webpage](http://www.iris.edu/software/sac/) and Appendix [\[cha:SAC-headers\]](#cha:SAC-headers). Files will be named with extension `.sac`.
 
-`ROTATE_SEISMOGRAMS_RT`  
+`ROTATE_SEISMOGRAMS_RT`
 Set this flag to `.true.` if you want to have radial (R) and transverse (T) horizontal components of the synthetic seismograms (default is `.false.` $\rightarrow$ East (E) and North (N) components).
 
-`WRITE_SEISMOGRAMS_BY_MAIN`  
+`WRITE_SEISMOGRAMS_BY_MAIN`
 Set this flag to `.true.` if you want to have all the seismograms written by the main process (no need to collect them on the nodes after the run).
 
-`SAVE_ALL_SEISMOS_IN_ONE_FILE`  
+`SAVE_ALL_SEISMOS_IN_ONE_FILE`
 Set this flag to `.true.` if you want to have all the seismograms saved in one large combined file instead of one file per seismogram to avoid overloading shared non-local file systems such as GPFS for instance.
 
-`USE_BINARY_FOR_LARGE_FILE`  
+`USE_BINARY_FOR_LARGE_FILE`
 Set this flag to `.true.` if you want to use binary instead of ASCII for that large file (not used if SAVE_ALL_SEISMOS_IN \_ONE_FILE = .false.)
 
-`RECEIVERS_CAN_BE_BURIED`  
+`RECEIVERS_CAN_BE_BURIED`
 This flag accommodates stations with instruments that are buried, i.e., the solver will calculate seismograms at the burial depth specified in the `STATIONS` file. This feature is not used at the time of meshing.
 
-`PRINT_SOURCE_TIME_FUNCTION`  
+`PRINT_SOURCE_TIME_FUNCTION`
 Turn this flag on to print information about the source-time function in the file `OUTPUT_FILES/plot_source_time_function.txt`. This feature is not used at the time of meshing.
 
-`NUMBER_OF_SIMULTANEOUS_RUNS`  
+`NUMBER_OF_SIMULTANEOUS_RUNS`
 adds the ability to run several calculations (several earthquakes) in an embarrassingly-parallel fashion from within the same run; this can be useful when using a very large supercomputer to compute many earthquakes in a catalog, in which case it can be better from a batch job submission point of view to start fewer and much larger jobs, each of them computing several earthquakes in parallel.
 
 To turn that option on, set parameter NUMBER_OF_SIMULTANEOUS_RUNS to a value greater than 1. To implement that, we create NUMBER_OF_SIMULTANEOUS_RUNS MPI sub-communicators, each of them being labeled "my_local_mpi_comm_world", and we use them in all the routines in "src/shared/parallel.f90", except in MPI_ABORT() because in that case we need to kill the entire run.
@@ -312,10 +313,10 @@ Imagine you have 10 independent calculations to do, each of them on 100 cores; y
 
 The option NUMBER_OF_SIMULTANEOUS_RUNS implements 3/.
 
-`BROADCAST_SAME_MESH_AND_MODEL`  
+`BROADCAST_SAME_MESH_AND_MODEL`
 : if we perform simultaneous runs in parallel, if only the source and receivers vary between these runs but not the mesh nor the model (velocity and density) then we can also read the mesh and model files from a single run in the beginning and broadcast them to all the others; for a large number of simultaneous runs for instance when solving inverse problems iteratively this can DRASTICALLY reduce I/Os to disk in the solver (by a factor equal to NUMBER_OF_SIMULTANEOUS_RUNS), and reducing I/Os is crucial in the case of huge runs. Thus, always set this option to .true. if the mesh and the model are the same for all simultaneous runs. In that case there is no need to duplicate the mesh and model file database (the content of the DATABASES_MPI directories) in each of the run0001, run0002,... directories, it is sufficient to have one in run0001 and the code will broadcast it to the others).
 
-`USE_FAILSAFE_MECHANISM`  
+`USE_FAILSAFE_MECHANISM`
 : if one or a few of these simultaneous runs fail, kill all the runs or let the others finish using a fail-safe mechanism (in most cases, should be set to true).
 
 TODO / future work to do: currently the BROADCAST_SAME_MESH_AND_MODEL option assumes to have the (main) mesh files in run0001/DATABASES_MPI or run0001/OUTPUT_FILES/DATABASES_MPI. However, for adjoint runs you still need a DATABASES_MPI folder in each of the sub-runs directories, e.g. run0002/DATABASES_MPI, etc. to store the forward wavefields, kernels etc. of each sub-run. This would not be needed for forward simulations.
@@ -482,6 +483,32 @@ The SPECFEM3D Globe memory requirements can be estimated before or after running
 
 Please note that running these codes is optional because no information needed by the solver is generated.
 
+Scattering perturbations
+------------------------
+
+SPECFEM3D Globe also allows to add optional scattering perturbations to the elastic model parameters. The 3D random perturbations follow a von Kármán distribution, characterized by a perturbation strength and spatial correlation factor. As an example, to apply these perturbations to the model parameters, you can add the following parameters to the `Par_file`:
+
+    ## scattering
+    # adds scattering perturbations to velocity model
+    SCATTERING_PERTURBATIONS        = .true.
+    # perturbation strength
+    SCATTERING_STRENGTH             = 0.3d0
+    # correlation factor
+    SCATTERING_CORRELATION          = 1.d0
+
+These optional parameters are:
+
+`ADD_SCATTERING_PERTURBATIONS`
+Set to `.true.` to enable adding von Kármán type scattering perturbations to the elastic model.
+
+`SCATTERING_STRENGTH`
+Defines the maximum amplitude of the perturbations, e.g., a value of 0.3 will result in 30% perturbations.
+
+`SCATTERING_CORRELATION`
+Specifies the correlation factor for the von Kármán distribution. A value of 1.0 corresponds to a correlation length $a$ where $k \times a \approx 1.0$, with $k$ being the wavenumber.
+
+The current implementation sets up the 3D von Kármán power spectral density in wavenumber space, using a Hurst exponent of 0.3 and a 10% standard deviation. The algorithm then uses a temporary regular 3D grid for the FFTs with a grid spacing determined by the smallest element size of the mesh. These 3D FFTs are computationally costly and the temporary mesh requires substantial, additional memory on all processes, especially for small-scale meshes as it scales with $N^3$. By default, the 3D perturbations are applied to density and the elastic model parameters in crust and mantle region only (no attenuation Q-factor perturbations are applied).
+
 References
 ----------
 
@@ -566,5 +593,5 @@ Zhou, Ying, Qinya Liu, and Jeroen Tromp. 2011. “Surface Wave Sensitivity: Mode
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Nov 13, 2025)
+> (Nov 18, 2025)
 
